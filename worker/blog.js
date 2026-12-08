@@ -1,9 +1,13 @@
 const COURSES = [
-  { prefix: "/python-study", title: "Python 学习课", brand: "PIEMM · Python" },
-  { prefix: "/ts-study", title: "TypeScript 语法课", brand: "PIEMM · TypeScript" },
-  { prefix: "/rust-study", title: "Rust 语法课", brand: "PIEMM · Rust" },
+  { prefix: "/cpp-study", title: "C++ 交互课程", brand: "PIEMM · C++" },
+  { prefix: "/python-study", title: "Python 交互课程", brand: "PIEMM · Python" },
+  { prefix: "/ts-study", title: "TypeScript 交互课程", brand: "PIEMM · TypeScript" },
+  { prefix: "/rust-study", title: "Rust 交互课程", brand: "PIEMM · Rust" },
+  { prefix: "/clrs-study", title: "CLRS · 算法导论", brand: "PIEMM · CLRS" },
+  { prefix: "/csapp-study", title: "CSAPP · 深入理解计算机系统", brand: "PIEMM · CSAPP" },
 ];
 const RUST_RUN_PATH = "/api/rust-run";
+const CPP_RUN_PATH = "/api/cpp-run";
 const cookieName = "__Secure-python_course";
 const sessionSeconds = 12 * 60 * 60;
 const encoder = new TextEncoder();
@@ -100,7 +104,7 @@ function loginPage(status = 200, error = "", courseInfo = COURSES[0]) {
   <main id="top">
     <div class="intro"><div class="wrap">
       <h1>${courseInfo.title}</h1>
-      <p>输入访问密码后即可进入课程（三门语法课通用）。</p>
+      <p>输入访问密码后即可进入课程（全站交互课程通用）。</p>
     </div></div>
     <div class="wrap">
       <form class="login" method="post">
@@ -146,19 +150,111 @@ async function hasSession(request, key, password) {
   return verify(key, signature, sessionMessage(expires, password));
 }
 
+async function runCppUpstream(code) {
+  try {
+    const wandbox = await fetch("https://wandbox.org/api/compile.json", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        compiler: "gcc-13.2.0",
+        options: "c++20,warning,optimize",
+        code,
+        save: false,
+      }),
+    });
+    if (wandbox.ok) {
+      const wb = await wandbox.json();
+      if (wb && (typeof wb.status === "string" || typeof wb.status === "number")) {
+        const success = String(wb.status) === "0" && !wb.signal;
+        const stdout = wb.program_output || "";
+        const stderrParts = [wb.compiler_error, wb.program_error];
+        if (wb.signal) stderrParts.push(`Terminated by signal ${wb.signal}`);
+        return {
+          ok: true,
+          status: 200,
+          payload: {
+            success,
+            stdout,
+            stderr: stderrParts.filter(Boolean).join("\n").trim(),
+            provider: "wandbox",
+          },
+        };
+      }
+    }
+  } catch {
+    // Fall through to Godbolt backup.
+  }
+
+  try {
+    const godbolt = await fetch("https://godbolt.org/api/compiler/g142/compile", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        source: code,
+        lang: "c++",
+        options: {
+          userArguments: "-std=c++20 -O2 -Wall -pthread",
+          filters: { execute: true },
+        },
+      }),
+    });
+    if (godbolt.ok) {
+      const gb = await godbolt.json();
+      const compileStderr = Array.isArray(gb?.stderr)
+        ? gb.stderr.map((x) => x.text).join("\n")
+        : "";
+      const exec = gb?.execResult;
+      const execStdout = Array.isArray(exec?.stdout)
+        ? exec.stdout.map((x) => x.text).join("\n")
+        : "";
+      const execStderr = Array.isArray(exec?.stderr)
+        ? exec.stderr.map((x) => x.text).join("\n")
+        : "";
+      const compiled = gb?.code === 0 && (!exec || exec.didExecute !== false);
+      const execOk = exec ? exec.code === 0 : false;
+      return {
+        ok: true,
+        status: 200,
+        payload: {
+          success: Boolean(compiled && execOk),
+          stdout: execStdout,
+          stderr: [compileStderr, execStderr].filter(Boolean).join("\n").trim(),
+          provider: "godbolt",
+        },
+      };
+    }
+    return {
+      ok: false,
+      status: godbolt.status,
+      payload: { error: "C++ 编译沙盒返回异常状态，请稍后重试。" },
+    };
+  } catch {
+    return {
+      ok: false,
+      status: 502,
+      payload: { error: "C++ 编译沙盒请求失败，请稍后重试。" },
+    };
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = pathForAccessCheck(url.pathname);
     const courseInfo = matchCourse(path);
     const isRustApi = path === RUST_RUN_PATH;
+    const isCppApi = path === CPP_RUN_PATH;
+    const isRunApi = isRustApi || isCppApi;
 
-    if (!courseInfo && !isRustApi) {
+    if (!courseInfo && !isRunApi) {
       return env.ASSETS.fetch(request);
     }
 
     if (!env.HANDOUTS_PASSWORD || !env.HANDOUTS_SESSION_KEY) {
-      return isRustApi
+      return isRunApi
         ? privateResponse(JSON.stringify({ error: "暂时无法验证课程密码。" }), {
             status: 503,
             headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -171,7 +267,7 @@ export default {
       { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"],
     );
 
-    if (isRustApi) {
+    if (isRunApi) {
       if (request.method !== "POST") {
         return privateResponse(JSON.stringify({ error: "Method Not Allowed" }), {
           status: 405,
@@ -179,7 +275,7 @@ export default {
         });
       }
       if (!await hasSession(request, key, env.HANDOUTS_PASSWORD)) {
-        return privateResponse(JSON.stringify({ error: "请先登录语法课后再运行 Rust 代码。" }), {
+        return privateResponse(JSON.stringify({ error: `请先登录课程后再运行 ${isCppApi ? "C++" : "Rust"} 代码。` }), {
           status: 401,
           headers: { "Content-Type": "application/json; charset=utf-8" },
         });
@@ -204,6 +300,13 @@ export default {
       if (!code.trim() || code.length > 24000) {
         return privateResponse(JSON.stringify({ error: "代码内容为空或超出限制。" }), {
           status: 400,
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+        });
+      }
+      if (isCppApi) {
+        const res = await runCppUpstream(code);
+        return privateResponse(JSON.stringify(res.payload), {
+          status: res.status,
           headers: { "Content-Type": "application/json; charset=utf-8" },
         });
       }

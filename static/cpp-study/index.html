@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C++ · PIEMM</title>
+  <link rel="stylesheet" href="../study-common/course-base.css">
+</head>
+<body class="handout-index">
+  <header class="index-header">
+    <div class="course-wrap">
+      <a class="site-brand" href="#top">PIEMM · C++</a>
+      <nav aria-label="相关页面">
+        <a href="../python-study/">Python</a>
+        <a href="../ts-study/">TypeScript</a>
+        <a href="../rust-study/">Rust</a>
+        <a href="../clrs-study/">CLRS</a>
+        <a href="../csapp-study/">CSAPP</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="index-intro">
+      <div class="course-wrap">
+        <span class="lang-pill">C++20 · 现代语法与产品工程开发（11 章）</span>
+        <h1>C++ 交互课程</h1>
+        <p>聚焦现代 C++20 语法本身与真实产品/工业级工程实践（内存布局、RAII、Concepts、Ranges、并发、PIMPL 与 C ABI 互操作）。每章均可在线用 GCC C++20 编译运行并自动判题。</p>
+        <div class="total-progress-bar">
+          <span id="course-total-label">总进度：0 / 99 题（0 / 11 章完成）</span>
+          <span class="total-progress-track"><i class="total-progress-fill" id="course-total-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="course-wrap parts-wrap">
+      <section class="part-section" data-part-sec="part1">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part 1 · Ch1–Ch4</span>
+            <h2 class="part-title">现代 C++ 核心语法与内存基石</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part1">0 / 4 章完成</span>
+          <p class="part-sub">定宽类型、值语义、Lambda 闭包、内存对齐与面向对象多态接口。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="现代 C++ 核心语法与内存基石章节">
+          <li><a href="ch1/" data-ch="cpp-ch1" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 1 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>基础类型、值语义与现代控制流</span><span class="chapter-desc">&lt;cstdint&gt; 定宽整数、enum class、{} 防窄化、constexpr/constinit 与结构化绑定。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch2/" data-ch="cpp-ch2" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 2 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>函数、引用、重载与 Lambda 闭包</span><span class="chapter-desc">值/引用/string_view 传参策略、重载决议、Lambda 移动捕获与 std::function 开销。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch3/" data-ch="cpp-ch3" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 3 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>指针、对象内存布局与生命周期</span><span class="chapter-desc">原始指针/std::span、栈堆存储期、sizeof/alignof/offsetof 对齐、std::bit_cast 与严格别名 UB。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch4/" data-ch="cpp-ch4" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 4 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>面向对象、多态与接口设计</span><span class="chapter-desc">explicit 构造、成员初始化列表、vtable 动态多态、override/final、虚析构函数与组合优于继承。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part2">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part 2 · Ch5–Ch8</span>
+            <h2 class="part-title">资源管理、泛型与标准库实战</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part2">0 / 4 章完成</span>
+          <p class="part-sub">RAII 移动语义与智能指针、C++20 Concepts、Ranges 管道、variant 状态机与无异常建模。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="资源管理、泛型与标准库实战章节">
+          <li><a href="ch5/" data-ch="cpp-ch5" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 5 章 · 核心</span><span class="chapter-progress">0 / 9</span></div><span>RAII、移动语义与智能指针</span><span class="chapter-desc">Rule of Zero / Five、右值引用与 std::move、unique_ptr/shared_ptr/weak_ptr 与自定义删除器。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch6/" data-ch="cpp-ch6" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 6 章 · 泛型</span><span class="chapter-progress">0 / 9</span></div><span>模板、完美转发与 C++20 Concepts</span><span class="chapter-desc">变参模板与折叠表达式、万能引用 T&amp;&amp; 与 std::forward、C++20 concept/requires 约束接口。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch7/" data-ch="cpp-ch7" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 7 章 · 标准库</span><span class="chapter-progress">0 / 9</span></div><span>标准库容器、视图与 Ranges 管道</span><span class="chapter-desc">vector 扩容与 reserve/emplace_back、迭代器失效规则、string_view 零拷贝、透明查找与 std::ranges。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch8/" data-ch="cpp-ch8" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 8 章 · 错误与建模</span><span class="chapter-progress">0 / 9</span></div><span>现代错误处理与类型安全建模</span><span class="chapter-desc">异常安全三等级与 noexcept、std::optional 消灭哨兵值、std::variant 状态机与无异常 Expected&lt;T,E&gt;。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part3">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part 3 · Ch9–Ch11</span>
+            <h2 class="part-title">产品与工业工程开发实践</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part3">0 / 3 章完成</span>
+          <p class="part-sub">多线程并发同步、PIMPL 稳固 ABI、consteval 编译期编程、CRTP 与 C 生态互操作。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="产品与工业工程开发实践章节">
+          <li><a href="ch9/" data-ch="cpp-ch9" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 9 章 · 工程并发</span><span class="chapter-progress">0 / 9</span></div><span>多线程并发与异步工程语法</span><span class="chapter-desc">std::jthread、std::scoped_lock 防死锁、std::condition_variable 队列、std::atomic 与 future/promise。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch10/" data-ch="cpp-ch10" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 10 章 · 工程组织</span><span class="chapter-progress">0 / 9</span></div><span>模块化组织、PIMPL 与编译期编程</span><span class="chapter-desc">头文件卫生与匿名命名空间、PIMPL 稳固 ABI 与加速编译、inline 变量、consteval 编译期查表与 static_assert。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch11/" data-ch="cpp-ch11" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 11 章 · 产品实战</span><span class="chapter-progress">0 / 9</span></div><span>产品级架构模式与 C 生态互操作</span><span class="chapter-desc">依赖注入与工厂、CRTP 零开销静态多态、extern &quot;C&quot; 封装 C 库句柄与 Sanitizers / 工程告警基线。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const partStats = new Map();
+      let doneEx = 0, totalEx = 0, doneCh = 0, totalCh = 0;
+      document.querySelectorAll("[data-ch]").forEach((link) => {
+        totalCh++;
+        const pid = link.dataset.part;
+        if (!partStats.has(pid)) partStats.set(pid, { done: 0, total: 0 });
+        const ps = partStats.get(pid);
+        ps.total++;
+        let correct = 0, total = 9;
+        try {
+          const raw = localStorage.getItem("study-summary:" + link.dataset.ch);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.correct === "number") correct = parsed.correct;
+            if (typeof parsed.total === "number" && parsed.total > 0) total = parsed.total;
+          }
+        } catch {}
+        doneEx += correct;
+        totalEx += total;
+        const badge = link.querySelector(".chapter-progress");
+        const isDone = total > 0 && correct === total;
+        if (isDone) { doneCh++; ps.done++; }
+        if (badge) {
+          badge.textContent = isDone ? `${correct} / ${total} ✓` : `${correct} / ${total}`;
+          badge.classList.toggle("is-done", isDone);
+        }
+      });
+      partStats.forEach((ps, pid) => {
+        const el = document.querySelector(`[data-part-progress="${pid}"]`);
+        if (el) {
+          el.textContent = `${ps.done} / ${ps.total} 章完成`;
+          el.classList.toggle("is-done", ps.total > 0 && ps.done === ps.total);
+        }
+      });
+      const lbl = document.getElementById("course-total-label");
+      const fill = document.getElementById("course-total-fill");
+      if (lbl) lbl.textContent = `总进度：${doneEx} / ${totalEx} 题（${doneCh} / ${totalCh} 章完成）`;
+      if (fill && totalEx > 0) fill.style.width = ((doneEx / totalEx) * 100).toFixed(1) + "%";
+    })();
+  </script>
+</body>
+</html>

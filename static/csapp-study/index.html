@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSAPP · 深入理解计算机系统 · PIEMM</title>
+  <link rel="stylesheet" href="../study-common/course-base.css">
+</head>
+<body class="handout-index">
+  <header class="index-header">
+    <div class="course-wrap">
+      <a class="site-brand" href="#top">PIEMM · CSAPP</a>
+      <nav aria-label="相关页面">
+        <a href="../cpp-study/">C++</a>
+        <a href="../python-study/">Python</a>
+        <a href="../ts-study/">TypeScript</a>
+        <a href="../rust-study/">Rust</a>
+        <a href="../clrs-study/">CLRS</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="index-intro">
+      <div class="course-wrap">
+        <span class="lang-pill">CSAPP 第 3 版 · 3 大部分 12 章全覆盖（C++20 实测实现）</span>
+        <h1>CSAPP · 深入理解计算机系统</h1>
+        <p>严格对照机械工业出版社《深入理解计算机系统》（第 3 版）原书 3 大部分 12 章顺序编排。每章把底层硬件机制、模拟器与实验全部用 C++20 写出真实可运行代码并配自动判题。</p>
+        <div class="total-progress-bar">
+          <span id="course-total-label">总进度：0 / 108 题（0 / 12 章完成）</span>
+          <span class="total-progress-track"><i class="total-progress-fill" id="course-total-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="course-wrap parts-wrap">
+      <section class="part-section" data-part-sec="part1">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">第一部分 · Ch1–Ch6</span>
+            <h2 class="part-title">程序结构和执行</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part1">0 / 6 章完成</span>
+          <p class="part-sub">原书 Ch1–Ch6：漫游与 Amdahl、信息表示与 IEEE 754、机器级表示、五级流水线、CPE 优化与高速缓存模拟器。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="程序结构和执行章节">
+          <li><a href="ch1/" data-ch="csapp-ch1" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 1 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>计算机系统漫游</span><span class="chapter-desc">信息=位+上下文、编译系统四阶段、存储层次与 Amdahl 定律量化加速计算。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch2/" data-ch="csapp-ch2" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 2 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>信息的表示和处理</span><span class="chapter-desc">大小端字节序、补码/TMin 与无符号混算陷阱、IEEE 754 位域全解剖、向偶数舍入与 Booth 补码一位乘。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch3/" data-ch="csapp-ch3" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 3 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>程序的机器级表示</span><span class="chapter-desc">调用约定与栈帧布局、条件码与 cmov 条件传送消除分支预测惩罚、结构体/联合体对齐填充。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch4/" data-ch="csapp-ch4" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 4 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>处理器体系结构与五级流水线</span><span class="chapter-desc">Y86-64/RISC 五级流水线（IF/ID/EX/MEM/WB）、RAW 数据冒险与旁路转发、Load-Use 气泡停顿、控制冒险冲刷。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch5/" data-ch="csapp-ch5" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 5 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>优化程序性能</span><span class="chapter-desc">CPE（Cycles Per Element）模型、消除循环低效与内存别名、k×k 循环展开释放 ILP、2-bit/GShare 分支预测器与 SWAR。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch6/" data-ch="csapp-ch6" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 6 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>存储器层次结构与高速缓存</span><span class="chapter-desc">局部性与存储器山、(S, E, B) 组相联 Cache 模拟器（LRU/Dirty/Conflict Miss）、分块矩阵乘与 Eytzinger 缓存友好二分。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part2">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">第二部分 · Ch7–Ch9</span>
+            <h2 class="part-title">在系统上运行程序</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part2">0 / 3 章完成</span>
+          <p class="part-sub">原书 Ch7–Ch9：ELF 链接重定位、异常控制流与信号屏蔽、四级页表 TLB 与 Boundary-Tag 动态内存分配器。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="在系统上运行程序章节">
+          <li><a href="ch7/" data-ch="csapp-ch7" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 7 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>链接（ELF 符号解析与重定位）</span><span class="chapter-desc">ELF 节表、强弱符号三条解析规则、重定位 R_X86_64_PC32 / 32 修补算法、静态库扫描顺序与 PIC/GOT/PLT。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch8/" data-ch="csapp-ch8" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 8 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>异常控制流（ECF、进程与信号）</span><span class="chapter-desc">四类异常（中断/陷阱/故障/终止）、进程逻辑控制流与上下文切换调度、信号 Pending/Blocked 位图状态机。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch9/" data-ch="csapp-ch9" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 9 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>虚拟内存与动态内存分配器</span><span class="chapter-desc">x86-64 四级页表与 TLB 地址翻译模拟器、写时复制与缺页，以及手写 Boundary-Tag 堆分配器（malloc lab 精髓）。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part3">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">第三部分 · Ch10–Ch12</span>
+            <h2 class="part-title">程序间的交互和通信</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part3">0 / 3 章完成</span>
+          <p class="part-sub">原书 Ch10–Ch12：三级文件表与 RIO 健壮 I/O、网络字节序与 Tiny Web 状态机、并发模型/伪共享/内存序与硬件校验码。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="程序间的交互和通信章节">
+          <li><a href="ch10/" data-ch="csapp-ch10" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 10 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>系统级 I/O（文件表与 RIO）</span><span class="chapter-desc">描述符表/打开文件表/v-node 三级内核映射、dup2 共享文件偏移与 CSAPP RIO 健壮带缓冲读包实现。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch11/" data-ch="csapp-ch11" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 11 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>网络编程（字节序与 HTTP 状态机）</span><span class="chapter-desc">网络大端字节序 htonl/ntohl、IPv4 与 CIDR 子网匹配、HTTP/1.1 请求解析与 Tiny Web 路由构造器。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch12/" data-ch="csapp-ch12" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 12 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>并发编程、伪共享与硬件校验</span><span class="chapter-desc">三大并发模型、信号量 PV 与死锁检测、64B Cache Line 伪共享、atomic 内存序、CRC-32 与 SECDED 海明码。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const partStats = new Map();
+      let doneEx = 0, totalEx = 0, doneCh = 0, totalCh = 0;
+      document.querySelectorAll("[data-ch]").forEach((link) => {
+        totalCh++;
+        const pid = link.dataset.part;
+        if (!partStats.has(pid)) partStats.set(pid, { done: 0, total: 0 });
+        const ps = partStats.get(pid);
+        ps.total++;
+        let correct = 0, total = 9;
+        try {
+          const raw = localStorage.getItem("study-summary:" + link.dataset.ch);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.correct === "number") correct = parsed.correct;
+            if (typeof parsed.total === "number" && parsed.total > 0) total = parsed.total;
+          }
+        } catch {}
+        doneEx += correct;
+        totalEx += total;
+        const badge = link.querySelector(".chapter-progress");
+        const isDone = total > 0 && correct === total;
+        if (isDone) { doneCh++; ps.done++; }
+        if (badge) {
+          badge.textContent = isDone ? `${correct} / ${total} ✓` : `${correct} / ${total}`;
+          badge.classList.toggle("is-done", isDone);
+        }
+      });
+      partStats.forEach((ps, pid) => {
+        const el = document.querySelector(`[data-part-progress="${pid}"]`);
+        if (el) {
+          el.textContent = `${ps.done} / ${ps.total} 章完成`;
+          el.classList.toggle("is-done", ps.total > 0 && ps.done === ps.total);
+        }
+      });
+      const lbl = document.getElementById("course-total-label");
+      const fill = document.getElementById("course-total-fill");
+      if (lbl) lbl.textContent = `总进度：${doneEx} / ${totalEx} 题（${doneCh} / ${totalCh} 章完成）`;
+      if (fill && totalEx > 0) fill.style.width = ((doneEx / totalEx) * 100).toFixed(1) + "%";
+    })();
+  </script>
+</body>
+</html>

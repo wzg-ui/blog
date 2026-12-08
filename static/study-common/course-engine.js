@@ -7,8 +7,18 @@
   const cfg = window.COURSE_CHAPTER;
   if (!cfg) return;
 
-  const runner = cfg.lang === "rust" ? window.RustRunner : window.TsRunner;
-  const langLabel = cfg.lang === "rust" ? "Rust 代码" : "TypeScript 代码";
+  const runner =
+    cfg.lang === "rust"
+      ? window.RustRunner
+      : cfg.lang === "cpp"
+        ? window.CppRunner
+        : window.TsRunner;
+  const langLabel =
+    cfg.lang === "rust"
+      ? "Rust 代码"
+      : cfg.lang === "cpp"
+        ? "C++20 代码"
+        : "TypeScript 代码";
   const storageKey = `study-exercises:${cfg.chapterKey}`;
   const summaryKey = `study-summary:${cfg.chapterKey}`;
   const exerciseState = {};
@@ -263,7 +273,7 @@
         const old = btnRun.textContent;
         btnRun.textContent = "⏳ 运行中…";
         out.className = "code-output is-shown";
-        out.innerHTML = `<span class="out-label">▶</span>${cfg.lang === "rust" ? "正在编译运行…" : "正在检查类型并运行…"}`;
+        out.innerHTML = `<span class="out-label">▶</span>${cfg.lang === "rust" || cfg.lang === "cpp" ? "正在编译运行…" : "正在检查类型并运行…"}`;
         try {
           const res = await runner.runCode(ta.value);
           if (!res.ok) {
@@ -299,7 +309,9 @@
     ex.forEach((e) => { if (counts[e.type] !== undefined) counts[e.type]++; });
     const runnerNote = cfg.lang === "rust"
       ? "编程题通过官方 Rust 沙盒（<code>rustc</code>）真实编译检查所有权与类型，并逐条验证测试用例。"
-      : "编程题会先由官方 TypeScript 编译器检查类型，再在沙盒中运行并比对全部测试用例输出。";
+      : cfg.lang === "cpp"
+        ? "编程题通过 C++20 沙盒（<code>g++ -std=c++20 -O2</code>）真实编译并逐条验证测试用例。"
+        : "编程题会先由官方 TypeScript 编译器检查类型，再在沙盒中运行并比对全部测试用例输出。";
 
     let html = `<div class="tip tip-info">
       <div class="tip-title">练习题说明</div>

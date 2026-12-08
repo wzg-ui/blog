@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Python 语法讲义 · PIEMM</title>
+  <title>Python · PIEMM</title>
   <style>
     :root {
       color-scheme: light;
@@ -27,12 +27,24 @@
     .site a { color: inherit; text-decoration: none; }
     .site a:first-child { font-weight: 750; }
     .site a:last-child { color: var(--muted); font-size: .88rem; }
+    .site nav { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .site nav a { color: var(--muted); font-size: .88rem; font-weight: 500; }
     header { background: var(--card); border-bottom: 1px solid var(--line); }
     .intro { padding: 34px 0 37px; background: #112f27; color: #f4faf5; }
     .intro h1 { font-size: clamp(1.9rem, 3.8vw, 3.3rem); margin: 0; line-height: 1.22; letter-spacing: -.025em; }
     .intro p { color: #c7dcd0; margin: 12px 0 0; }
+    .course-bar { position: sticky; top: 0; z-index: 2; }
+    .course-tabs { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: 10px; }
+    .course-tabs a { display: inline-block; padding: 8px 0; border-bottom: 3px solid transparent; text-decoration: none; color: var(--muted); }
+    .course-tabs a[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 750; }
+    .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .note { padding: .65rem .8rem; background: #fff5de; border-radius: 6px; }
+    .answer-form { border: 0; margin: 0 0 .65rem; padding: 0; }
+    .answer-form label.choice { font-weight: 450; padding: .2rem 0; white-space: pre-wrap; cursor: pointer; }
+    .grade-button { border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: white; font: inherit; padding: 4px 10px; cursor: pointer; }
+    .run-plot { display: block; max-width: 100%; height: auto; margin-block: 12px; }
     .layout { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 36px; padding-block: 32px 64px; }
-    .sidebar { align-self: start; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
+    .sidebar { align-self: start; position: sticky; top: 66px; max-height: calc(100vh - 84px); overflow: auto; }
     .sidebar strong { display: block; margin: 0 0 8px 8px; }
     .sidebar a { display: flex; align-items: baseline; gap: .65rem; text-decoration: none; padding: 7px 8px; border-radius: 6px; color: var(--text); }
     .sidebar a:hover, .sidebar a[aria-current="page"] { background: var(--soft); color: var(--accent); }
@@ -46,7 +58,7 @@
     h2 { margin: 0 0 .6rem; font-size: clamp(1.5rem, 4vw, 2.05rem); line-height: 1.25; }
     h3 { font-size: 1.1rem; margin: 0 0 .65rem; }
     p { margin: .5rem 0 .85rem; }
-    [id] { scroll-margin-top: 18px; }
+    [id] { scroll-margin-top: 64px; }
     .topic + .topic { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
     .subnav { display: flex; flex-wrap: wrap; gap: 4px 17px; margin-bottom: 18px; font-size: .89rem; }
     figure { margin: 13px 0; }
@@ -110,22 +122,21 @@
   </style>
 </head>
 <body>
-  <header><div class="wrap site"><a href="#top">PIEMM · Python</a><a href="https://blog.piemm.net/">博客 ↗</a></div></header>
+  <header><div class="wrap site"><a href="#top">PIEMM · Python</a><nav aria-label="相关页面">
+    <a href="../cpp-study/">C++</a><a href="../ts-study/">TypeScript</a><a href="../rust-study/">Rust</a><a href="../clrs-study/">CLRS</a><a href="../csapp-study/">CSAPP</a><a href="/">返回博客 ↗</a>
+  </nav></div></header>
   <div id="top" class="intro"><div class="wrap">
-    <h1>Python 语法讲义</h1>
+    <h1>Python</h1>
     <p>照着写或从空白写，都可以运行并检查答案。首次运行 Python 需要联网。</p>
+    <p>互动课件提供章节讲解、动画演示和在线练习。</p>
   </div></div>
+  <header class="course-bar"><nav class="wrap course-tabs" aria-label="课程板块">
+    <a href="#basics" data-course-tab="syntax">语法讲义</a>
+    <a href="handouts/">互动课件</a>
+  </nav></header>
   <div class="wrap layout">
-    <aside class="sidebar"><strong>目录</strong><nav aria-label="章节目录"><details class="chapter-group"><summary>基础语法</summary><div><a href="#basics" data-chapter-link>变量、类型与输入输出</a><a href="#basics-control" data-chapter-link>判断与循环</a><a href="#basics-trials" data-chapter-link>原文试炼</a></div></details>
-<details class="chapter-group"><summary>容器</summary><div><a href="#containers" data-chapter-link>列表</a><a href="#containers-tuples" data-chapter-link>元组</a><a href="#containers-sets" data-chapter-link>集合</a><a href="#containers-dicts" data-chapter-link>字典</a><a href="#containers-comprehensions" data-chapter-link>推导式和字节序列</a><a href="#containers-sequences" data-chapter-link>容器、序列与可哈希</a></div></details>
-<details class="chapter-group"><summary>函数与模块</summary><div><a href="#functions" data-chapter-link>定义、参数与返回值</a><a href="#functions-scope" data-chapter-link>作用域和函数对象</a><a href="#functions-modules" data-chapter-link>模块与递归</a></div></details>
-<details class="chapter-group"><summary>字符串与正则</summary><div><a href="#strings-regex" data-chapter-link>字符串</a><a href="#regex" data-chapter-link>正则表达式</a></div></details>
-<details class="chapter-group"><summary>类</summary><div><a href="#class" data-chapter-link>类、实例和方法</a><a href="#class-protocols" data-chapter-link>表示、相等和成员查询</a><a href="#class-inheritance" data-chapter-link>继承与重写</a><a href="#class-linked-list" data-chapter-link>类的应用</a></div></details>
-<details class="chapter-group"><summary>文件与异常</summary><div><a href="#files" data-chapter-link>打开、读写和定位</a><a href="#files-formats" data-chapter-link>四种文件格式</a><a href="#files-paths" data-chapter-link>路径与目录</a><a href="#files-exceptions" data-chapter-link>捕获和抛出异常</a></div></details>
-<details class="chapter-group"><summary>装饰器与生成器</summary><div><a href="#decorators" data-chapter-link>闭包和装饰器</a><a href="#generators" data-chapter-link>生成器与 with</a></div></details>
-<a href="#extra" data-chapter-link>选读 · 数据结构与排序</a>
-<a href="#application" data-chapter-link>综合应用 · 成绩簿</a>
-<a href="#supplement" data-chapter-link>补充</a></nav></aside>
+    <aside class="sidebar"><strong>目录</strong><nav aria-label="章节目录"><div data-course-nav="syntax"><details class="chapter-group"><summary>基础语法</summary><div><a href="#basics" data-chapter-link>变量、类型与输入输出</a><a href="#basics-control" data-chapter-link>判断与循环</a><a href="#basics-trials" data-chapter-link>原文试炼</a></div></details><details class="chapter-group"><summary>容器</summary><div><a href="#containers" data-chapter-link>列表</a><a href="#containers-tuples" data-chapter-link>元组</a><a href="#containers-sets" data-chapter-link>集合</a><a href="#containers-dicts" data-chapter-link>字典</a><a href="#containers-comprehensions" data-chapter-link>推导式和字节序列</a><a href="#containers-sequences" data-chapter-link>容器、序列与可哈希</a></div></details><details class="chapter-group"><summary>函数与模块</summary><div><a href="#functions" data-chapter-link>定义、参数与返回值</a><a href="#functions-scope" data-chapter-link>作用域和函数对象</a><a href="#functions-modules" data-chapter-link>模块与递归</a></div></details><details class="chapter-group"><summary>字符串与正则</summary><div><a href="#strings-regex" data-chapter-link>字符串</a><a href="#regex" data-chapter-link>正则表达式</a></div></details><details class="chapter-group"><summary>类</summary><div><a href="#class" data-chapter-link>类、实例和方法</a><a href="#class-protocols" data-chapter-link>表示、相等和成员查询</a><a href="#class-inheritance" data-chapter-link>继承与重写</a><a href="#class-linked-list" data-chapter-link>类的应用</a></div></details><details class="chapter-group"><summary>文件与异常</summary><div><a href="#files" data-chapter-link>打开、读写和定位</a><a href="#files-formats" data-chapter-link>四种文件格式</a><a href="#files-paths" data-chapter-link>路径与目录</a><a href="#files-exceptions" data-chapter-link>捕获和抛出异常</a></div></details><details class="chapter-group"><summary>装饰器与生成器</summary><div><a href="#decorators" data-chapter-link>闭包和装饰器</a><a href="#generators" data-chapter-link>生成器与 with</a></div></details><a href="#extra" data-chapter-link>选读 · 数据结构与排序</a><a href="#application" data-chapter-link>综合应用 · 成绩簿</a><a href="#supplement" data-chapter-link>补充</a></div>
+</nav></aside>
     <main><article id="basics" class="chapter" data-chapter><p class="chapter-theme">基础语法</p><h2 tabindex="-1">变量、类型与输入输出</h2>
 <section class="topic">
 <details class="worksheet pair" id="names"><summary>标识符、关键字和常量约定</summary><div class="walkthrough-body"><p>合法标识符可以用 isidentifier 查看，但关键字不能当普通变量名。大写常量名是程序员约定。</p><figure class="practice-example"><figcaption>完整例子</figcaption><pre class="code"><code>import keyword
@@ -137,7 +148,7 @@ import keyword
 
 for name in [&quot;points_3&quot;, &quot;3points&quot;, &quot;while&quot;]:
     # 在这一行下面写：同时校验形状和关键字
-&#32;&#32;&#32;&#32;
+    
     print(name, usable)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-names-code">下载 .py</button><span class="source" id="practice-names-status" role="status"></span></div></div><div id="practice-names-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>同时校验形状和关键字</li></ul><label for="practice-names-blank-code">从空白写 · 标识符、关键字和常量约定</label><textarea id="practice-names-blank-code" data-draft="practice-names-blank" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-names-blank-code">下载 .py</button><span class="source" id="practice-names-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;points_3 True\n3points False\nwhile False&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>points_3 True
@@ -278,7 +289,7 @@ if points &gt;= 90:
     print(&quot;优秀&quot;)
 elif points &gt;= 60:
     # 在这一行下面写：写出恰好 60 分所属的分支输出
-&#32;&#32;&#32;&#32;
+    
 else:
     print(&quot;待提升&quot;)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-branch-code">下载 .py</button><span class="source" id="practice-branch-status" role="status"></span></div></div><div id="practice-branch-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>写出恰好 60 分所属的分支输出</li></ul><label for="practice-branch-blank-code">从空白写 · if、elif 与 else</label><textarea id="practice-branch-blank-code" data-draft="practice-branch-blank" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -308,7 +319,7 @@ left = int(input())
 while left &gt; 0:
     print(left)
     # 在这一行下面写：每轮减一
-&#32;&#32;&#32;&#32;
+    
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-while-code">下载 .py</button><span class="source" id="practice-while-status" role="status"></span></div></div><div id="practice-while-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>每轮减一</li></ul><label for="practice-while-blank-code">从空白写 · while 与循环状态</label><textarea id="practice-while-blank-code" data-draft="practice-while-blank" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-while-blank-code">下载 .py</button><span class="source" id="practice-while-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;1&quot;, &quot;output&quot;: &quot;1&quot;}, {&quot;input&quot;: &quot;3&quot;, &quot;output&quot;: &quot;3\n2\n1&quot;}, {&quot;input&quot;: &quot;0&quot;, &quot;output&quot;: &quot;&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>1</code></pre><p class="source">参考写法</p><pre class="code"><code>left = int(input())
 while left &gt; 0:
@@ -323,10 +334,10 @@ while left &gt; 0:
 for n in range(1, 12):
     if n == 8:
         # 在这一行下面写：提前结束循环
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     if n % 2 == 0:
         # 在这一行下面写：跳过偶数
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     print(n)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-control-break-code">下载 .py</button><span class="source" id="practice-control-break-status" role="status"></span></div></div><div id="practice-control-break-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>提前结束循环</li><li>跳过偶数</li></ul><label for="practice-control-break-blank-code">从空白写 · 循环 · break 和 continue</label><textarea id="practice-control-break-blank-code" data-draft="practice-control-break-blank" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-control-break-blank-code">下载 .py</button><span class="source" id="practice-control-break-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;1\n3\n5\n7&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>1
@@ -350,7 +361,7 @@ for factor in range(2, n):
     if n % factor == 0:
         print(factor)
         # 在这一行下面写：找到因数后退出
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 else:
     print(&quot;没有非平凡因数&quot;)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-loop-else-code">下载 .py</button><span class="source" id="practice-loop-else-status" role="status"></span></div></div><div id="practice-loop-else-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>找到因数后退出</li></ul><label for="practice-loop-else-blank-code">从空白写 · 循环的 else</label><textarea id="practice-loop-else-blank-code" data-draft="practice-loop-else-blank" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -386,7 +397,7 @@ a, b = map(int, input().split())
 product = a * b
 while b:
     # 在这一行下面写：同时更新除数和余数
-&#32;&#32;&#32;&#32;
+    
 # 在这一行下面写：输出最大公约数和最小公倍数
 
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-gcd-loop-code">下载 .py</button><span class="source" id="practice-gcd-loop-status" role="status"></span></div></div><div id="practice-gcd-loop-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>同时更新除数和余数</li><li>输出最大公约数和最小公倍数</li></ul><label for="practice-gcd-loop-blank-code">从空白写 · 原文试炼 · 最大公约数和最小公倍数</label><textarea id="practice-gcd-loop-blank-code" data-draft="practice-gcd-loop-blank" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -415,7 +426,7 @@ for n in range(limit, 1, -1):
     for divisor in range(2, n):
         if n % divisor == 0:
             # 在这一行下面写：找到因数就退出内层循环
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+            
     else:
         total += n
         count += 1
@@ -445,10 +456,10 @@ print(f&quot;{s:.4f}&quot;)</code></pre></figure><div class="mode-switch" data-e
 i, f, s = 1, 1, 0.0
 for _ in range(4):
     # 在这一行下面写：加上本项带符号的分数
-&#32;&#32;&#32;&#32;
+    
     i += 3
     # 在这一行下面写：翻转符号
-&#32;&#32;&#32;&#32;
+    
 print(f&quot;{s:.4f}&quot;)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-alternating-series-code">下载 .py</button><span class="source" id="practice-alternating-series-status" role="status"></span></div></div><div id="practice-alternating-series-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>加上本项带符号的分数</li><li>翻转符号</li></ul><p class="sample">题目数据 <code>i, f, s = 1, 1, 0.0</code></p><label for="practice-alternating-series-blank-code">从空白写 · 交错级数 · 分母、符号和累计</label><textarea id="practice-alternating-series-blank-code" data-draft="practice-alternating-series-blank" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-alternating-series-blank-code">下载 .py</button><span class="source" id="practice-alternating-series-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;0.7929&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>0.7929</code></pre><p class="source">参考写法</p><pre class="code"><code>i, f, s = 1, 1, 0.0
@@ -963,7 +974,7 @@ orders = [&quot;rice&quot;, &quot;flour&quot;, &quot;rice&quot;]
 counts = {}
 for drink in orders:
     # 在这一行下面写：读取旧次数并加一
-&#32;&#32;&#32;&#32;
+    
 print(counts)
 # 在这一行下面写：用 Counter 统计同一批数据
 
@@ -1224,7 +1235,7 @@ labels = {}
 print(double(5))</code></pre></figure><div class="mode-switch" data-exercise="practice-def-return" role="group" aria-label="练习方式"><button type="button" data-mode="fill" aria-pressed="true" aria-controls="practice-def-return-fill">照着写</button><button type="button" data-mode="blank" aria-pressed="false" aria-controls="practice-def-return-blank">从空白写</button></div><div id="practice-def-return-fill" data-panel="fill"><label for="practice-def-return-code">照着写 · def、调用与 return</label><textarea id="practice-def-return-code" data-draft="practice-def-return" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off">
 def double(value):
     # 在这一行下面写：把两倍的数返回给调用方
-&#32;&#32;&#32;&#32;
+    
 
 print(double(8))
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-def-return-code">下载 .py</button><span class="source" id="practice-def-return-status" role="status"></span></div></div><div id="practice-def-return-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>把两倍的数返回给调用方</li></ul><label for="practice-def-return-blank-code">从空白写 · def、调用与 return</label><textarea id="practice-def-return-blank-code" data-draft="practice-def-return-blank" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -1260,7 +1271,7 @@ print(collect(&quot;Amy&quot;), collect(&quot;Bob&quot;))</code></pre></figure><
 def collect(name, values=None):
     if values is None:
         # 在这一行下面写：为这次调用创建一个列表
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     values.append(name)
     return values
 
@@ -1300,7 +1311,7 @@ small, large = limits([3, 7, 2])
 print(small, large)</code></pre></figure><div class="mode-switch" data-exercise="practice-return-pair" role="group" aria-label="练习方式"><button type="button" data-mode="fill" aria-pressed="true" aria-controls="practice-return-pair-fill">照着写</button><button type="button" data-mode="blank" aria-pressed="false" aria-controls="practice-return-pair-blank">从空白写</button></div><div id="practice-return-pair-fill" data-panel="fill"><label for="practice-return-pair-code">照着写 · 函数 · 返回多个值</label><textarea id="practice-return-pair-code" data-draft="practice-return-pair" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off">
 def limits(values):
     # 在这一行下面写：返回最小值和最大值
-&#32;&#32;&#32;&#32;
+    
 
 # 在这一行下面写：拆包两个结果
 
@@ -1329,14 +1340,14 @@ append_value(data)
 print(data)</code></pre></figure><div class="mode-switch" data-exercise="practice-scope" role="group" aria-label="练习方式"><button type="button" data-mode="fill" aria-pressed="true" aria-controls="practice-scope-fill">照着写</button><button type="button" data-mode="blank" aria-pressed="false" aria-controls="practice-scope-blank">从空白写</button></div><div id="practice-scope-fill" data-panel="fill"><label for="practice-scope-code">照着写 · 作用域与参数绑定</label><textarea id="practice-scope-code" data-draft="practice-scope" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
 def update(values):
     # 在这一行下面写：刚进入函数时比较形参和实参
-&#32;&#32;&#32;&#32;
+    
     # 在这一行下面写：让形参指向另一份列表
-&#32;&#32;&#32;&#32;
+    
     print(values, data)
 
 def append_value(values):
     # 在这一行下面写：原地修改传进来的列表
-&#32;&#32;&#32;&#32;
+    
 
 data = [2]
 update(data)
@@ -1374,11 +1385,11 @@ visits = 0
 
 def update():
     # 在这一行下面写：指向模块中的 visits
-&#32;&#32;&#32;&#32;
+    
     local_count = 0
     def add_one():
         # 在这一行下面写：指向 update 的局部变量
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
         local_count += 1
     add_one()
     visits += 1
@@ -1507,7 +1518,7 @@ print(factorial(int(input())))</code></pre></figure><p class="sample">仿写输�
 def factorial(n):
     if n == 0:
         # 在这一行下面写：写出 0! 的值
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     return n * factorial(n - 1)
 
 print(factorial(int(input())))
@@ -2143,7 +2154,7 @@ class Point:
 
     def __init__(self, x):
         # 在这一行下面写：把 x 保存到这个实例
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 first = Point(5)
 second = Point(9)
@@ -2213,7 +2224,7 @@ class Temperature:
     @classmethod
     def from_f(cls, f):
         # 在这一行下面写：用 cls 生成实例
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
     @property
     def f(self):
@@ -2258,12 +2269,12 @@ class Square:
 
     def area(self):
         # 在这一行下面写：使用当前实例的边长
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
     @staticmethod
     def valid(side):
         # 在这一行下面写：判断尺寸是否有效
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 def label(value):
     return f&quot;面积 {value}&quot;
@@ -2309,7 +2320,7 @@ print(42 in Box(), 7 in Box())</code></pre></figure><div class="mode-switch" dat
 class Box:
     def __contains__(self, value):
         # 在这一行下面写：只让 17 通过成员检查
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 print(18 in Box(), 8 in Box())
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-protocol-code">下载 .py</button><span class="source" id="practice-protocol-status" role="status"></span></div></div><div id="practice-protocol-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>只让 17 通过成员检查</li></ul><label for="practice-protocol-blank-code">从空白写 · 魔法方法与成员查询</label><textarea id="practice-protocol-blank-code" data-draft="practice-protocol-blank" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -2353,12 +2364,12 @@ print(20 in FromIter(), 99 in FromIndex())</code></pre></figure><div class="mode
 class FromIter:
     def __iter__(self):
         # 在这一行下面写：返回一个迭代器
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 class FromIndex:
     def __getitem__(self, i):
         # 在这一行下面写：通过下标返回元素
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 print(40 in FromIter(), 99 in FromIndex())
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-protocol-fallback-code">下载 .py</button><span class="source" id="practice-protocol-fallback-status" role="status"></span></div></div><div id="practice-protocol-fallback-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>返回一个迭代器</li><li>通过下标返回元素</li></ul><label for="practice-protocol-fallback-blank-code">从空白写 · 类 · in 的迭代和下标后备</label><textarea id="practice-protocol-fallback-blank-code" data-draft="practice-protocol-fallback-blank" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -2395,11 +2406,11 @@ class Point:
 
     def __repr__(self):
         # 在这一行下面写：给调试输出保留类名
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
     def __str__(self):
         # 在这一行下面写：给读者显示坐标
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
     def __eq__(self, other):
         if isinstance(other, Point):
@@ -2472,11 +2483,11 @@ print(card.name, card._memo, card.reveal(), sorted(vars(card)))</code></pre></fi
 class Card:
     def __init__(self):
         # 在这一行下面写：写一个普通属性
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
         # 在这一行下面写：写一个按约定供内部使用的属性
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
         # 在这一行下面写：写一个双下划线属性
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
     def reveal(self):
         return self.__pin
@@ -2538,7 +2549,7 @@ class Animal:
 class Cat(Animal):
     def speak(self):
         # 在这一行下面写：调用父类方法，再接上猫叫
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 print(Cat().speak())
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-inheritance-code">下载 .py</button><span class="source" id="practice-inheritance-status" role="status"></span></div></div><div id="practice-inheritance-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>调用父类方法，再接上猫叫</li></ul><label for="practice-inheritance-blank-code">从空白写 · 继承、重写与 super</label><textarea id="practice-inheritance-blank-code" data-draft="practice-inheritance-blank" rows="11" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -2576,7 +2587,7 @@ class B:
 class Child(B, A):
     def show(self):
         # 在这一行下面写：让 super 按 MRO 找下一项
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 print(Child().show())
 print([cls.__name__ for cls in Child.__mro__])
@@ -2618,7 +2629,7 @@ class Robot:
 
 def greet(obj):
     # 在这一行下面写：调用传进来的对象所提供的方法
-&#32;&#32;&#32;&#32;
+    
 
 print(greet(Bird()), greet(Robot()))
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-duck-typing-code">下载 .py</button><span class="source" id="practice-duck-typing-status" role="status"></span></div></div><div id="practice-duck-typing-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>调用传进来的对象所提供的方法</li></ul><label for="practice-duck-typing-blank-code">从空白写 · 类 · 鸭子类型</label><textarea id="practice-duck-typing-blank-code" data-draft="practice-duck-typing-blank" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -2651,13 +2662,13 @@ class Node:
     def __init__(self, value, next_node=None):
         self.value = value
         # 在这一行下面写：保存下一个结点
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 head = Node(&quot;X&quot;, Node(&quot;Y&quot;, Node(&quot;Z&quot;)))
 while head is not None:
     print(head.value)
     # 在这一行下面写：移到下一个结点
-&#32;&#32;&#32;&#32;
+    
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-node-links-code">下载 .py</button><span class="source" id="practice-node-links-status" role="status"></span></div></div><div id="practice-node-links-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>保存下一个结点</li><li>移到下一个结点</li></ul><label for="practice-node-links-blank-code">从空白写 · 类 · 搭建和遍历链表结点</label><textarea id="practice-node-links-blank-code" data-draft="practice-node-links-blank" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-node-links-blank-code">下载 .py</button><span class="source" id="practice-node-links-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;X\nY\nZ&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>X
 Y
@@ -2715,10 +2726,10 @@ with TemporaryDirectory() as folder:
         path = Path(folder) / f&quot;{mode}.txt&quot;
         path.write_text(&quot;123&quot;, encoding=&quot;utf-8&quot;)
         # 在这一行下面写：按当前 mode 打开同类测试文件
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
             f.write(&quot;Z&quot;)
             # 在这一行下面写：回到开头再读
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+            
             print(mode, f.read())
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-update-modes-code">下载 .py</button><span class="source" id="practice-file-update-modes-status" role="status"></span></div></div><div id="practice-file-update-modes-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>按当前 mode 打开同类测试文件</li><li>回到开头再读</li></ul><label for="practice-file-update-modes-blank-code">从空白写 · 文件模式 · r+、w+ 和 a+</label><textarea id="practice-file-update-modes-blank-code" data-draft="practice-file-update-modes-blank" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-update-modes-blank-code">下载 .py</button><span class="source" id="practice-file-update-modes-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;r+ Z23\nw+ Z\na+ 123Z&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>r+ Z23
@@ -2744,7 +2755,7 @@ with open(&quot;names.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as s
     stream.write(&quot;丙\n丁\n&quot;)
 with open(&quot;names.txt&quot;, encoding=&quot;utf-8&quot;) as stream:
     # 在这一行下面写：只读取第一行
-&#32;&#32;&#32;&#32;
+    
     print(first.strip())
 print(stream.closed)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-read-code">下载 .py</button><span class="source" id="practice-file-read-status" role="status"></span></div></div><div id="practice-file-read-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>只读取第一行</li></ul><label for="practice-file-read-blank-code">从空白写 · 读取与关闭</label><textarea id="practice-file-read-blank-code" data-draft="practice-file-read-blank" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -2772,16 +2783,16 @@ from io import StringIO
 text = &quot;春\n夏\n&quot;
 with StringIO(text) as f:
     # 在这一行下面写：一次读完，并展示换行符
-&#32;&#32;&#32;&#32;
+    
 with StringIO(text) as f:
     # 在这一行下面写：只读第一行
-&#32;&#32;&#32;&#32;
+    
 with StringIO(text) as f:
     # 在这一行下面写：把所有行读成列表
-&#32;&#32;&#32;&#32;
+    
 with StringIO(text) as f:
     # 在这一行下面写：按行遍历
-&#32;&#32;&#32;&#32;
+    
         print(line.strip())
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-read-choices-code">下载 .py</button><span class="source" id="practice-file-read-choices-status" role="status"></span></div></div><div id="practice-file-read-choices-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>一次读完，并展示换行符</li><li>只读第一行</li><li>把所有行读成列表</li><li>按行遍历</li></ul><p class="sample">题目数据 <code>text = &quot;春\n夏\n&quot;</code></p><label for="practice-file-read-choices-blank-code">从空白写 · 文件 · read、readline、readlines 与逐行遍历</label><textarea id="practice-file-read-choices-blank-code" data-draft="practice-file-read-choices-blank" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-read-choices-blank-code">下载 .py</button><span class="source" id="practice-file-read-choices-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;&#x27;春\\n夏\\n&#x27;\n春\n[&#x27;春\\n&#x27;, &#x27;夏\\n&#x27;]\n春\n夏&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>&#x27;春\n夏\n&#x27;
@@ -2811,7 +2822,7 @@ with StringIO(text) as f:
 with open(&quot;replay.txt&quot;, &quot;w+&quot;, encoding=&quot;utf-8&quot;) as stream:
     stream.write(&quot;X\nY\n&quot;)
     # 在这一行下面写：先回到开头再读
-&#32;&#32;&#32;&#32;
+    
     print(stream.readline().strip())
     pos = stream.tell()
     print(stream.readline().strip())
@@ -2889,12 +2900,12 @@ with TemporaryDirectory() as folder:
     path = Path(folder) / &quot;journal.txt&quot;
     with path.open(&quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
         # 在这一行下面写：写入甲文字和换行
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
         # 在这一行下面写：接着写入两行
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     with path.open(&quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
         # 在这一行下面写：逐行读取
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
             print(line.rstrip(&quot;\n&quot;))
     print(f.closed)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-txt-code">下载 .py</button><span class="source" id="practice-file-txt-status" role="status"></span></div></div><div id="practice-file-txt-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>写入甲文字和换行</li><li>接着写入两行</li><li>逐行读取</li></ul><label for="practice-file-txt-blank-code">从空白写 · TXT · 写入纯文本，再逐行读取</label><textarea id="practice-file-txt-blank-code" data-draft="practice-file-txt-blank" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -2936,10 +2947,10 @@ with TemporaryDirectory() as folder:
     path = Path(folder) / &quot;grades.csv&quot;
     with path.open(&quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
         # 在这一行下面写：把表头和数据写进 CSV
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     with path.open(&quot;r&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
         # 在这一行下面写：把 CSV 的各行读成列表
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     print(data[0])
     print(data[1][0], int(data[1][1]) + 1)
     print(type(data[1][1]).__name__)
@@ -2982,10 +2993,10 @@ with TemporaryDirectory() as folder:
     path = Path(folder) / &quot;scores.json&quot;
     with path.open(&quot;w&quot;, encoding=&quot;utf-8&quot;) as stream:
         # 在这一行下面写：写入 JSON 并保留中文
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     with path.open(&quot;r&quot;, encoding=&quot;utf-8&quot;) as stream:
         # 在这一行下面写：从打开的文件读回 JSON
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     print(data[&quot;姓名&quot;], data[&quot;成绩&quot;][&quot;语文&quot;])
     print(type(data[&quot;成绩&quot;][&quot;语文&quot;]).__name__)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-formats-code">下载 .py</button><span class="source" id="practice-file-formats-status" role="status"></span></div></div><div id="practice-file-formats-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>写入 JSON 并保留中文</li><li>从打开的文件读回 JSON</li></ul><p class="sample">题目数据 <code>config = {&quot;姓名&quot;: &quot;小明&quot;, &quot;成绩&quot;: {&quot;语文&quot;: 75}}</code></p><label for="practice-file-formats-blank-code">从空白写 · JSON · 保存并恢复字典</label><textarea id="practice-file-formats-blank-code" data-draft="practice-file-formats-blank" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -3024,10 +3035,10 @@ with TemporaryDirectory() as folder:
     path = Path(folder) / &quot;seasons.bin&quot;
     with path.open(&quot;wb&quot;) as f:
         # 在这一行下面写：原样写入 bytes
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     with path.open(&quot;rb&quot;) as f:
         # 在这一行下面写：读取开头 6 个字节
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
         rest = f.read()
     print(first.hex(), first.decode(&quot;utf-8&quot;))
     print(rest.decode(&quot;utf-8&quot;))
@@ -3113,13 +3124,13 @@ with TemporaryDirectory() as folder:
     root = Path(folder)
     work = root / &quot;logs&quot;
     # 在这一行下面写：建立子目录
-&#32;&#32;&#32;&#32;
+    
     path = work / &quot;week.txt&quot;
     path.write_text(&quot;hello&quot;, encoding=&quot;utf-8&quot;)
     print(Path.cwd().is_dir(), path.exists(), path.is_file(), work.is_dir())
     print(path.name, path.suffix, path.parent.name)
     # 在这一行下面写：列出子目录的条目
-&#32;&#32;&#32;&#32;
+    
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-path-inspect-code">下载 .py</button><span class="source" id="practice-file-path-inspect-status" role="status"></span></div></div><div id="practice-file-path-inspect-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>建立子目录</li><li>列出子目录的条目</li></ul><label for="practice-file-path-inspect-blank-code">从空白写 · 路径 · 创建、列出与查看属性</label><textarea id="practice-file-path-inspect-blank-code" data-draft="practice-file-path-inspect-blank" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-path-inspect-blank-code">下载 .py</button><span class="source" id="practice-file-path-inspect-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;True True True True\nweek.txt .txt logs\n[&#x27;week.txt&#x27;]&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>True True True True
 week.txt .txt logs
@@ -3166,12 +3177,12 @@ with TemporaryDirectory() as folder:
     source.write_text(&quot;memo&quot;, encoding=&quot;utf-8&quot;)
     copy = root / &quot;copy.txt&quot;
     # 在这一行下面写：复制自己创建的文件
-&#32;&#32;&#32;&#32;
+    
     # 在这一行下面写：改名
-&#32;&#32;&#32;&#32;
+    
     print(moved.name, moved.read_text(encoding=&quot;utf-8&quot;))
     # 在这一行下面写：删除改名后的副本
-&#32;&#32;&#32;&#32;
+    
     empty = root / &quot;empty&quot;
     empty.mkdir()
     empty.rmdir()
@@ -3179,7 +3190,7 @@ with TemporaryDirectory() as folder:
     branch.mkdir()
     (branch / &quot;leaf.txt&quot;).touch()
     # 在这一行下面写：清理刚创建的练习目录树
-&#32;&#32;&#32;&#32;
+    
     print(source.exists(), moved.exists(), empty.exists(), branch.exists())
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-path-change-code">下载 .py</button><span class="source" id="practice-file-path-change-status" role="status"></span></div></div><div id="practice-file-path-change-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>复制自己创建的文件</li><li>改名</li><li>删除改名后的副本</li><li>清理刚创建的练习目录树</li></ul><label for="practice-file-path-change-blank-code">从空白写 · 路径 · 复制、改名和清理临时文件</label><textarea id="practice-file-path-change-blank-code" data-draft="practice-file-path-change-blank" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-file-path-change-blank-code">下载 .py</button><span class="source" id="practice-file-path-change-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;done.txt memo\nTrue False False False&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>done.txt memo
@@ -3306,7 +3317,7 @@ with TemporaryDirectory() as folder:
     try:
         print((Path(folder) / &quot;absent.txt&quot;).read_text(encoding=&quot;utf-8&quot;))
     # 在这一行下面写：捕获文件不存在
-&#32;&#32;&#32;&#32;
+    
         print(&quot;FileNotFoundError&quot;)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-exception-types-code">下载 .py</button><span class="source" id="practice-exception-types-status" role="status"></span></div></div><div id="practice-exception-types-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>捕获类型错误</li><li>捕获下标错误</li><li>捕获缺键</li><li>捕获除零</li><li>捕获文件不存在</li></ul><label for="practice-exception-types-blank-code">从空白写 · 异常 · 类型、下标、键、除数与文件</label><textarea id="practice-exception-types-blank-code" data-draft="practice-exception-types-blank" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-exception-types-blank-code">下载 .py</button><span class="source" id="practice-exception-types-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;TypeError\nIndexError\nKeyError\nZeroDivisionError\nFileNotFoundError&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>TypeError
@@ -3361,7 +3372,7 @@ def make_greet(name):
     def greet():
         return &quot;你好，&quot; + name
     # 在这一行下面写：返回函数本身
-&#32;&#32;&#32;&#32;
+    
 
 print(make_greet(&quot;Ada&quot;)(), make_greet(&quot;Ben&quot;)())
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-closure-code">下载 .py</button><span class="source" id="practice-closure-status" role="status"></span></div></div><div id="practice-closure-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>返回函数本身</li></ul><label for="practice-closure-blank-code">从空白写 · 闭包与函数返回函数</label><textarea id="practice-closure-blank-code" data-draft="practice-closure-blank" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -3392,7 +3403,7 @@ def traced(func):
     def wrapper(*args, **kwargs):
         print(&quot;调用&quot;)
         # 在这一行下面写：转发参数并交回结果
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     return wrapper
 
 @traced
@@ -3474,7 +3485,7 @@ print(list(numbers), list(numbers))</code></pre></figure><div class="mode-switch
 def count():
     for number in range(2, 5):
         # 在这一行下面写：逐个交出三个数
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 numbers = count()
 print(next(numbers))
@@ -3519,7 +3530,7 @@ class Session:
     def __enter__(self):
         print(&quot;进入&quot;)
         # 在这一行下面写：给 as 后面的名字一个值
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
     def __exit__(self, exc_type, exc_value, traceback):
         print(&quot;退出&quot;)
@@ -3560,9 +3571,9 @@ class Trace:
 
     def __exit__(self, exc_type, exc_value, traceback):
         # 在这一行下面写：输出本次异常的类型
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
         # 在这一行下面写：让异常继续抛出
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
 
 try:
     with Trace():
@@ -3684,7 +3695,7 @@ i = 1
 while i != -1:
     print(values[i])
     # 在这一行下面写：移到下一结点
-&#32;&#32;&#32;&#32;
+    
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-array-links-code">下载 .py</button><span class="source" id="practice-array-links-status" role="status"></span></div></div><div id="practice-array-links-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>移到下一结点</li></ul><p class="sample">题目数据 <code>values = [&quot;Y&quot;, &quot;X&quot;, &quot;Z&quot;]</code> · <code>next_index = [2, 0, -1]</code> · <code>i = 1</code></p><label for="practice-array-links-blank-code">从空白写 · 用两个数组表示链表</label><textarea id="practice-array-links-blank-code" data-draft="practice-array-links-blank" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-array-links-blank-code">下载 .py</button><span class="source" id="practice-array-links-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;X\nY\nZ&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>X
 Y
@@ -3708,7 +3719,7 @@ answer = [-1] * len(values)
 for i, value in enumerate(values):
     while pending and values[pending[-1]] &lt; value:
         # 在这一行下面写：填答案并移走已解决的下标
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     pending.append(i)
 print(answer)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-monotone-stack-code">下载 .py</button><span class="source" id="practice-monotone-stack-status" role="status"></span></div></div><div id="practice-monotone-stack-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>填答案并移走已解决的下标</li></ul><p class="sample">题目数据 <code>values = [4, 2, 6]</code> · <code>pending = []</code></p><label for="practice-monotone-stack-blank-code">从空白写 · 单调栈 · 下一个更大元素</label><textarea id="practice-monotone-stack-blank-code" data-draft="practice-monotone-stack-blank" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -3744,10 +3755,10 @@ out = []
 for i, value in enumerate(values):
     while q and q[0] &lt;= i - k:
         # 在这一行下面写：删掉出窗口的队首下标
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     while q and values[q[-1]] &lt; value:
         # 在这一行下面写：删掉比新值小的队尾候选
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     q.append(i)
     if i &gt;= k - 1:
         out.append(values[q[0]])
@@ -3779,7 +3790,7 @@ for end in range(len(numbers) - 1, 0, -1):
     for i in range(end):
         if numbers[i] &gt; numbers[i + 1]:
             # 在这一行下面写：交换逆序的相邻元素
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+            
 print(numbers)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-bubble-sort-code">下载 .py</button><span class="source" id="practice-bubble-sort-status" role="status"></span></div></div><div id="practice-bubble-sort-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>交换逆序的相邻元素</li></ul><p class="sample">题目数据 <code>numbers = [8, 4, 6, 2]</code></p><label for="practice-bubble-sort-blank-code">从空白写 · 原文试炼 · 冒泡排序</label><textarea id="practice-bubble-sort-blank-code" data-draft="practice-bubble-sort-blank" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off">
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-bubble-sort-blank-code">下载 .py</button><span class="source" id="practice-bubble-sort-blank-status" role="status"></span></div></div><pre class="run-output" role="status" aria-live="polite" data-checks="[{&quot;input&quot;: &quot;&quot;, &quot;output&quot;: &quot;[2, 4, 6, 8]&quot;}]" hidden></pre><details class="pair-answer"><summary>核对输出与参考写法</summary><p class="source">预期输出</p><pre class="code"><code>[2, 4, 6, 8]</code></pre><p class="source">参考写法</p><pre class="code"><code>numbers = [8, 4, 6, 2]
@@ -3802,7 +3813,7 @@ for start in range(len(numbers) - 1):
     for j in range(start + 1, len(numbers)):
         if numbers[j] &lt; numbers[best]:
             # 在这一行下面写：更新最小项的下标
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+            
     numbers[start], numbers[best] = numbers[best], numbers[start]
 print(numbers)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-selection-sort-code">下载 .py</button><span class="source" id="practice-selection-sort-status" role="status"></span></div></div><div id="practice-selection-sort-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>更新最小项的下标</li></ul><p class="sample">题目数据 <code>numbers = [7, 8, 5, 6]</code></p><label for="practice-selection-sort-blank-code">从空白写 · 原文试炼 · 选择排序</label><textarea id="practice-selection-sort-blank-code" data-draft="practice-selection-sort-blank" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -3883,7 +3894,7 @@ row = int(input())
 total = 0
 for values in grid:
     # 在这一行下面写：遍历每一行的各项
-&#32;&#32;&#32;&#32;
+    
         total += value
 print(total)
 </textarea><div class="worksheet-actions"><button type="button" data-run="sample">运行</button><button type="button" data-run="check">检查答案</button><button type="button" data-download="practice-extra-nested-list-code">下载 .py</button><span class="source" id="practice-extra-nested-list-status" role="status"></span></div></div><div id="practice-extra-nested-list-blank" data-panel="blank" hidden><p class="source">根据题目数据和要求，从头写出程序。</p><ul class="blank-tasks"><li>打印指定行的首项</li><li>遍历每一行的各项</li></ul><p class="sample">题目数据 <code>grid = [[2, 5], [7, 4]]</code> · <code>total = 0</code></p><label for="practice-extra-nested-list-blank-code">从空白写 · 嵌套列表 · 行列访问和双层循环</label><textarea id="practice-extra-nested-list-blank-code" data-draft="practice-extra-nested-list-blank" rows="11" spellcheck="false" autocomplete="off" autocapitalize="off">
@@ -4008,7 +4019,7 @@ except AssertionError as error:
 number = int(input())
 try:
     # 在这一行下面写：设置断言及失败时的文字
-&#32;&#32;&#32;&#32;
+    
     print(&quot;通过&quot;)
 except AssertionError as error:
     print(error)
@@ -4037,7 +4048,7 @@ score = int(input())
 try:
     if not 0 &lt;= score &lt;= 100:
         # 在这一行下面写：主动抛出自定义异常
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
+        
     print(score)
 except ScoreError as error:
     print(error)
@@ -4073,14 +4084,17 @@ result = 0.1 + 0.2
 target = 0.3
 print(math.isclose(result, target))
 print(result == target)</code></pre></details></div></details>
-</section></article></main>
+</section></article>
+</main>
   </div>
   <script>
     const pythonWorker = String.raw`
 const base = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 let python;
 const harness = [
-  "import builtins, contextlib, io, os, sys, tempfile, traceback, types",
+  "import base64, builtins, contextlib, gc, io, json, os, sys, tempfile, traceback, types",
+  "from pathlib import Path",
+  "os.environ['MPLBACKEND'] = 'Agg'",
   "",
   "class ExerciseOutput(io.StringIO):",
   "    def write(self, text):",
@@ -4090,10 +4104,12 @@ const harness = [
   "            raise RuntimeError('输出超出长度限制')",
   "        return super().write(text)",
   "",
-  "def run_exercise(code, sample):",
-  "    lines = iter(sample.splitlines())",
+  "def run_exercise(code, raw_case, show_plot):",
+  "    case = json.loads(raw_case)",
+  "    lines = iter(case.get('input', '').splitlines())",
   "    def read(prompt=''):",
-  "        print(prompt, end='')",
+  "        if not case.get('quietInput'):",
+  "            print(prompt, end='')",
   "        try:",
   "            return next(lines)",
   "        except StopIteration:",
@@ -4103,12 +4119,48 @@ const harness = [
   "    previous = sys.modules.get('__main__')",
   "    cwd = os.getcwd()",
   "    out = ExerciseOutput()",
+  "    image = None",
+  "    written = {}",
   "    with tempfile.TemporaryDirectory() as work:",
   "        os.chdir(work)",
   "        sys.modules['__main__'] = module",
   "        try:",
-  "            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):",
-  "                exec(compile(code, '<练习>', 'exec'), module.__dict__)",
+  "            for name, content in case.get('filesIn', {}).items():",
+  "                destination = Path(name)",
+  "                destination.parent.mkdir(parents=True, exist_ok=True)",
+  "                destination.write_text(content, encoding='utf-8', newline='')",
+  "            if case.get('plot'):",
+  "                import matplotlib.pyplot as plt",
+  "                plt.close('all')",
+  "                show = plt.show",
+  "                plt.show = lambda *args, **kwargs: None",
+  "            try:",
+  "                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):",
+  "                    exec(compile(code, '<练习>', 'exec'), module.__dict__)",
+  "                if case.get('plot'):",
+  "                    figures = [plt.figure(n) for n in plt.get_fignums()]",
+  "                    if not any(ax.has_data() for fig in figures for ax in fig.axes):",
+  "                        raise ValueError('请绘制题目要求的图形')",
+  "                    if show_plot:",
+  "                        from matplotlib import font_manager",
+  "                        font_file = Path('/tmp/piemm-plot-noto-sc.ttf')",
+  "                        if not font_file.exists():",
+  "                            font_file.write_bytes(base64.b64decode('AAEAAAASAQAABAAgQkFTRWlCe0IAAMwoAAAA0kdQT1O9SrDjAADM/AAAEgJHU1VCSG06XwAA3wAAAAFST1MvMlVNWgIAAAGoAAAAYFNUQVR4kmzdAADgVAAAAC5jbWFw5oSgvAAABpQAAAV0Z2FzcAAAABAAAMwgAAAACGdseWb11bGyAAAOYAAAuixoZWFkJptQkAAAASwAAAA2aGhlYQgwA8gAAAFkAAAAJGhtdHikCEWkAAACCAAABIpsb2Nh7jIbwAAADBAAAAJQbWF4cAE4ALQAAAGIAAAAIG5hbWVLiWu0AADIjAAAA3Rwb3N0/4YAMgAAzAAAAAAgcHJlcGgGjIUAAAwIAAAAB3ZoZWEGfxFWAADghAAAACR2bXR4SdxBKAAA4KgAAAJQAAEAAAACAQb+3S1tXw889QADA+gAAAAA3LAkpwAAAADnLeen/9T+6QPRA3AAAAAGAAIAAAAAAAAAAQAABIj+4AAAA+j/1P/hA9EAAQAAAAAAAAAAAAAAAAAAAR4AAQAAAScAswAQAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAEA94BkAAFAAACigJYAAAASwKKAlgAAAFeADIBRQAAAgsCAAAAAAAAAAAAAAEIAQAAAAAAEAAAAABBREJPAEAAIP8fA3D/iAAABIgBIAAAAAEAAAAAAh8C3QAAACAABgPoAGQA4AAAAUMAXwHaAFoCKwAoAisAOgOZACcCqAAkARYAWgFSAFwBUgAqAdMAQQIrACYBFgA1AVsALgEWAEkBiAALAisAMgIrAFgCKwAoAisAHQIrABQCKwAbAisAOAIrADECKwAuAisALAEWAEkBFgA1AisAJgIrACYCKwAmAdoAKwOyADgCYAAEApEAZQJ+ADoCsABlAk0AZQIoAGUCsQA6AtgAZQElAGUCFwAjAoYAZQIfAGUDLABlAtMAZQLmADoCeQBlAuYAOgJ7AGUCVAAwAlcAHwLRAGICPwABA24AGgI9ABECE///AlsAMgFSAGoBiAAPAVIAIgIrAEQCLwANAl4AkAIzADsCagBcAf4ANAJsADUCKgA0AUUAIQI0ADMCXwBcARMATgET/9QCKABcARwAXAOeAFwCYgBcAl4ANAJsAFwCbAA1AYQAXAHUACABeQAbAl8AVAIJAA0DIgAbAfIADwIJAA0B2wAjAVIAJgEOAGcBUgAiAisAKQIrACYD6AAqA+gCigPoACID6AAsA+gAQQPoADMD6AA3A+gALAPoAEcD6AA8A+gAIwPoAGAD6AA3A+gAOAPoAD0D6AAkA+gAKwPoACQD6AAmA+gAJAPoACED6AAdA+gAIAPoACkD6AAaA+gAMwPoADAD6AAwA+gAIwPoACYD6AAsA+gAaAPoACwD6AA1A+gALQPoAC4D6AAhA+gAKQPoADUD6ABhA+gANgPoADwD6AAnA+gAJgPoAB0D6ABYA+gALwPoACAD6ABjA+gAJAPoACoD6AAhA+gAGgPoAEoD6ABYA+gAUgPoAFQD6AAmA+gAJAPoACUD6AAjA+gALwPoACYD6AArA+gAOAPoAC4D6AAkA+gAMwPoAEUD6AAqA+gAPAPoACQD6AAjA+gAJQPoACAD6AAfA+gAJwPoAB8D6AAzA+gAVgPoADQD6AA0A+gAJQPoADQD6AA3A+gAWAPoACUD6AAdA+gAHAPoAD0D6AAnA+gAJwPoACYD6AAeA+gAJAPoACAD6AAZA+gAJwPoACcD6ABUA+gALgPoAFED6AAjA+gAKAPoAC8D6AAoA+gAJAPoACID6AAYA+gANAPoADkD6ABYA+gAKwPoACoD6AAqA+gAKgPoACID6AA0A+gAIAPoACsD6ABaA+gALQPoAFcD6AAuA+gAIwPoADYD6AAkA+gALgPoACMD6AAvA+gARgPoAB8D6AAvA+gAKgPoACED6AA5A+gAKAPoADoD6AAnA+gAGQPoABwD6AAkA+gAJwPoABoD6AA7A+gAIgPoACQD6AA4A+gALgPoAC4D6AAuA+gAMgPoACgD6AAlA+gAFwPoACwD6AAkA+gAKgPoACoD6AA2A+gAIgPoABoD6ABbA+gATwPoADoD6AAlA+gAIQPoACAD6AAeA+gAOwPoAB4CgwAhAlgAIQJiACEDlgAhA6AAIQPoApAD6AKNA+gCiAPoAd8D6AENA+gAGQPoAIcD6AAfAdsAWgEXAFoD6ACuA+gAIQIrADIAWAAoAB0AFAAbADYAMQAuACwAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQFYAAAAVQBAAAHAFQAfiISMAIwDU4ATgtODU4cTiROKk4tTjtOSU66TsBPTU9cT4tQDVA8UWVRaFFsUXFRc1GvUbNR4FH6UgZSF1IZUiRSK1I2Uk1TOlNVU3BTwlPWVARUDlQRVCtUNFRoVIxU6lZoVttW3lb+VyhXR1dRV4tZFlknWTRZc1nTW1BbV1tZW2ZbmluiW7lcD1xCXe5eA14mXjhec152XvpfAl8PXyBfYl/GYCdhD2JHYlNimGMJY2Jjp2U+ZXBldGWtZbll9mYvZj5nAGcJZ05n8WgHa2NrzWvUbEJsX2xqbOhxNnOLc+11KHU3dTt1THaEdvR5OnrLeyZ7LHuXe618+36nfr9+xH7ff26AA4D9gnKITIhliGiIwokaiX+JwonEidKLoYuwi82L1Yv7jTSNdY90j9mQH5DRkcyUsZUulfSWSJdimJGYmJicmXya2P8M/xr/H///AAAAICISMAIwDE4ATglODU4cTiROKk4tTjpOSE66TsBPTU9cT4tQDVA8UWVRaFFsUXFRc1GvUbNR4FH6UgZSF1IZUiRSK1I2Uk1TOlNVU3BTwlPWVARUDFQRVCtUNFRoVIxU6lZoVttW3lb+VyhXR1dQV4tZFlknWTRZc1nTW1BbV1tZW2ZbmluiW7lcD1xCXe5eA14mXjhec152XvpfAl8PXyBfYl/GYCdhD2JHYlNimGMJY2Jjp2U+ZXBldGWtZbll9mYvZj5nAGcJZ05n8WgHa2NrzWvUbEJsX2xqbOhxNnOLc+11KHU3dTt1THaEdvR5OnrLeyZ7LHuXe618+36nfr9+xH7ff26AA4D9gnKITIhliGiIwokaiX+JwonEidKLoYuwi82L1Yv7jTSNdY90j9mQH5DRkcyUsZUulfSWSJdimJGYmJicmXya2P8M/xr/H////+HeTtBf0FayZLJcsluyTbJGskGyP7Izsiext7GysSaxGLDqsGmwO68TrxGvDq8Krwmuzq7Lrp+uhq57rmuuaq5grlquUK46rU6tNK0arMmstqyJrIKsgKxnrF+sLKwJq6yqo6m8qbqpm6lyqVSpTKkTp4mneadtpy+m0KVUpU6lTaVBpQ6lB6TxpJykaqK/oquiiaJ4oj6iPKG5obKhpqGWoVWg8qCSn6uedJ5pniWdtZ1dnRmbg5tSm0+bF5sMmtCamJqKmcmZwZl9mNuYxpVrlQKU/JSPlHOUaZPsj5+NS40ri6+LoYuei46KV4noh6OGE4W5hbSFSoU1g+iCPYImgiKCCIF6gOZ/7X55eKB4iHiGeC131ndydzB3L3cidVR1RnUqdSN0/nPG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Yg0rIDkaHjyNd1h5PyhGMC5FJS83SR0sFzFiSEVnOStWf1drl18rAAAAAAoAfgADAAEECQAAAJwAAAADAAEECQABACIAnAADAAEECQACAA4AvgADAAEECQADAEAAzAADAAEECQAEACIAnAADAAEECQAFAGoBDAADAAEECQAGAB4BdgADAAEECQANASIBlAADAAEECQAOADQCtgADAAEECQEBAAwC6gAoAGMAKQAgADIAMAAxADQALQAyADAAMgAxACAAQQBkAG8AYgBlACAAKABoAHQAdABwADoALwAvAHcAdwB3AC4AYQBkAG8AYgBlAC4AYwBvAG0ALwApACwAIAB3AGkAdABoACAAUgBlAHMAZQByAHYAZQBkACAARgBvAG4AdAAgAE4AYQBtAGUAIAAnAFMAbwB1AHIAYwBlACcALgBOAG8AdABvACAAUwBhAG4AcwAgAFMAQwAgAFQAaABpAG4AUgBlAGcAdQBsAGEAcgAyAC4AMAAwADQAOwBBAEQAQgBPADsATgBvAHQAbwBTAGEAbgBzAFMAQwAtAFQAaABpAG4AOwBBAEQATwBCAEUAVgBlAHIAcwBpAG8AbgAgADIALgAwADAANAAtAEgAMgA7AGgAbwB0AGMAbwBuAHYAIAAxAC4AMAAuADEAMQA4ADsAbQBhAGsAZQBvAHQAZgBlAHgAZQAgADIALgA1AC4ANgA1ADYAMAAzAE4AbwB0AG8AUwBhAG4AcwBTAEMALQBUAGgAaQBuAFQAaABpAHMAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAaQBzACAAbABpAGMAZQBuAHMAZQBkACAAdQBuAGQAZQByACAAdABoAGUAIABTAEkATAAgAE8AcABlAG4AIABGAG8AbgB0ACAATABpAGMAZQBuAHMAZQAsACAAVgBlAHIAcwBpAG8AbgAgADEALgAxAC4AIABUAGgAaQBzACAAbABpAGMAZQBuAHMAZQAgAGkAcwAgAGEAdgBhAGkAbABhAGIAbABlACAAdwBpAHQAaAAgAGEAIABGAEEAUQAgAGEAdAA6ACAAaAB0AHQAcABzADoALwAvAHMAYwByAGkAcAB0AHMALgBzAGkAbAAuAG8AcgBnAC8ATwBGAEwAaAB0AHQAcAA6AC8ALwBzAGMAcgBpAHAAdABzAC4AcwBpAGwALgBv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AJMAkwCTAJMAkwCGAJMAhgCTAIYAkwCTAJMAkwCTAJMAkwBYAFYAWACDA8AACAFDAFQBQwBUAUMARwFDAFQAaQBpAFQAVAFDAUMBQwFDAUMBQwFDALgBUQFRAVEBUQFRAVEAWAAqAFgBrQHdAnwAIgE/AcEAiQA3AHIAbgAiAG4AJwAoACoALAAzACQAKwAsACEALAApACAAKAA9AB0APQAxACwAUwAqAGEAKQA6AC0ALwAtADsALAAjAF4ALAA8ACMAVwAgAFwAJQAwACYAJABUAFgAMQBWAH8AUQBUACgAKAA0AB8ALgAnACkAMgAeACgAZwAhAC4AHwAhAB8AIQA2AFgAJgAnAC0AJwBrACUAKABXACwAPAA4ACgAKAAfACUAKAAoACMAJgAnACYAJwAoACYAIgAtAFEAWQBIACgAKAAoACgAcQBZAC0AKgA1ADIAJAAgAGsAbgBdAGkASAAkACcAcgAiACUAIwAjAB8ALwAnACYAKAAkAE4AKAAmACUAJwAoACgALAAoAGkAWQAyACUAKwBBAEgALQAoACgAKAAoACIAKQAuAFAAJgAlADUAIABqACcAUgAmACoAJQBVAEcARwBHAEcARwAEAEEAcAAtAooAKgKFACgAAAAAAPQAdwCaAKcAmgCaAKcApwCaAKcAmgCa'))",
+  "                            font_manager.fontManager.addfont(font_file)",
+  "                        family = font_manager.FontProperties(fname=font_file).get_name()",
+  "                        for text in figures[-1].findobj(plt.Text):",
+  "                            text.set_fontfamily(family)",
+  "                        data = io.BytesIO()",
+  "                        figures[-1].savefig(data, format='png', dpi=85)",
+  "                        image = base64.b64encode(data.getvalue()).decode('ascii')",
+  "            finally:",
+  "                if case.get('plot'):",
+  "                    plt.show = show",
+  "                    plt.close('all')",
+  "            for name in case.get('filesOut', {}):",
+  "                path = Path(name)",
+  "                if path.is_file():",
+  "                    written[name] = path.read_text(encoding='utf-8')",
   "        except BaseException as error:",
   "            if isinstance(error, SyntaxError):",
   "                message = ''.join(traceback.format_exception_only(error)).strip()",
@@ -4116,14 +4168,18 @@ const harness = [
   "                frames = [frame for frame in traceback.extract_tb(error.__traceback__) if frame.filename == '<练习>']",
   "                position = f'第 {frames[-1].lineno} 行：' if frames else ''",
   "                message = position + f'{type(error).__name__}: {error}'",
-  "            return out.getvalue(), message",
+  "            return out.getvalue(), message, '{}', None",
   "        finally:",
+  "            sink = io.StringIO()",
+  "            with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):",
+  "                module.__dict__.clear()",
+  "                gc.collect()",
   "            os.chdir(cwd)",
   "            if previous is not None:",
   "                sys.modules['__main__'] = previous",
   "            else:",
   "                sys.modules.pop('__main__', None)",
-  "    return out.getvalue(), None",
+  "    return out.getvalue(), None, json.dumps(written), image",
 ].join("\n");
 self.onmessage = async ({data}) => {
   try {
@@ -4132,11 +4188,12 @@ self.onmessage = async ({data}) => {
       python = await loadPyodide({indexURL: base});
       python.runPython(harness);
     }
+    if (data.packages.length) await python.loadPackage(data.packages);
     postMessage({type: "ready"});
     const run = python.globals.get("run_exercise");
     try {
-      const results = data.inputs.map(input => {
-        const pair = run(data.code, input);
+      const results = data.cases.map((test, i) => {
+        const pair = run(data.code, JSON.stringify(test), i === 0);
         try { return pair.toJs(); } finally { pair.destroy(); }
       });
       postMessage({type: "results", results});
@@ -4185,24 +4242,41 @@ function printable(text) {
 
 function reportResults(results) {
   const {output, cases, check} = activeRun;
-  const [stdout, error] = results[0];
+  const [stdout, error, written, image] = results[0];
+  if (image) {
+    const picture = document.createElement("img");
+    picture.className = "run-plot";
+    picture.alt = "本次 Python 生成的图形";
+    picture.src = "data:image/png;base64," + image;
+    output.after(picture);
+  }
   if (!check) {
+    const files = Object.entries(JSON.parse(written)).map(([name, content]) => name + "\n" + content);
     runtimeResult(output, error ? "error" : "neutral", error
       ? [stdout.trimEnd(), error].filter(Boolean).join("\n")
-      : printable(stdout));
+      : [stdout.trimEnd(), ...files].filter(Boolean).join("\n") || printable(stdout));
     return;
   }
-  const firstWrong = results.findIndex(([value, problem], i) => problem || value.trimEnd() !== cases[i].output);
+  const normalize = (value, test) => {
+    const trim = value.trimEnd();
+    return test.relaxed ? trim.split("\n").map(line => line.trim().replace(/[ \t]+/g, " ")).join("\n") : trim;
+  };
+  const firstWrong = results.findIndex(([value, problem, savedFiles], i) =>
+    problem || normalize(value, cases[i]) !== normalize(cases[i].output, cases[i]) ||
+    Object.entries(cases[i].filesOut || {}).some(([name, content]) => JSON.parse(savedFiles)[name] !== content));
   if (firstWrong < 0) {
     runtimeResult(output, "pass", "通过 · " + cases.length + " 组样例全部正确\n" + printable(stdout));
     return;
   }
   const test = cases[firstWrong];
-  const [actual, problem] = results[firstWrong];
+  const [actual, problem, savedFiles] = results[firstWrong];
   const inputLabel = test.input ? "\n输入：\n" + test.input : "";
   const actualText = problem ? printable(actual) + "\n" + problem : printable(actual);
+  const fileText = Object.entries(test.filesOut || {}).filter(([name, content]) => JSON.parse(savedFiles)[name] !== content)
+    .map(([name, content]) => "\n文件 " + name + "\n预期内容：\n" + printable(content) +
+      "\n实际内容：\n" + (JSON.parse(savedFiles)[name] ?? "（未生成）")).join("");
   runtimeResult(output, "error", "未通过 · 第 " + (firstWrong + 1) + " 组" + inputLabel
-    + "\n预期：\n" + printable(test.output) + "\n实际：\n" + actualText);
+    + "\n预期：\n" + printable(test.output) + "\n实际：\n" + actualText + fileText);
 }
 
 function startExercise(button) {
@@ -4222,6 +4296,7 @@ function startExercise(button) {
   const check = button.dataset.run === "check";
   const examples = JSON.parse(output.dataset.checks);
   const cases = check ? examples : examples.slice(0, 1);
+  card.querySelector(".run-plot")?.remove();
   const buttons = [...card.querySelectorAll("button[data-run]")];
   activeRun = {output, cases, check, buttons};
   for (const item of buttons) item.disabled = true;
@@ -4249,8 +4324,9 @@ function startExercise(button) {
         stopExercise();
       };
     }
-    setRunDeadline(45000, "Python 加载超时。首次运行需要联网。");
-    exerciseWorker.postMessage({code, inputs: cases.map(test => test.input)});
+    const packages = examples[0].packages || [];
+    setRunDeadline(packages.length ? 90000 : 45000, "Python 或依赖加载超时。首次运行需要联网。");
+    exerciseWorker.postMessage({code, cases, packages});
   } catch {
     runtimeResult(output, "error", "浏览器未能启动 Python。可以下载 .py 后在本地运行。");
     stopExercise();
@@ -4266,6 +4342,11 @@ document.addEventListener("click", event => {
     const modePrefix = "piemm-python-table-mode:";
     const chapters = [...document.querySelectorAll("article[data-chapter]")];
     const chapterLinks = [...document.querySelectorAll("[data-chapter-link]")];
+    const courseTabs = [...document.querySelectorAll("[data-course-tab]")];
+    const courseNav = [...document.querySelectorAll("[data-course-nav]")];
+    const courseByChapter = new Map(courseNav.flatMap(nav => [...nav.querySelectorAll("[data-chapter-link]")]
+      .map(link => [link.hash.slice(1), nav.dataset.courseNav])));
+    const chapterCourse = chapter => courseByChapter.get(chapter?.id);
     function chapterHeading(chapter) {
       return chapter.querySelector("h2").textContent;
     }
@@ -4274,7 +4355,7 @@ document.addEventListener("click", event => {
       pagination.className = "chapter-pagination";
       pagination.setAttribute("aria-label", "前后章节");
       for (const [other, label] of [[chapters[index - 1], "上一章"], [chapters[index + 1], "下一章"]]) {
-        if (!other) continue;
+        if (!other || chapterCourse(other) !== chapterCourse(chapter)) continue;
         const link = document.createElement("a");
         link.href = "#" + other.id;
         link.textContent = label + " · " + chapterHeading(other);
@@ -4284,7 +4365,8 @@ document.addEventListener("click", event => {
     }
     function switchMode(group, mode) {
       const card = group.closest(".pair");
-      if (mode === "blank") card.querySelector(".pair-answer").open = false;
+      const answer = card.querySelector(".pair-answer");
+      if (mode === "blank" && answer) answer.open = false;
       for (const button of group.querySelectorAll("button[data-mode]")) {
         const selected = button.dataset.mode === mode;
         button.setAttribute("aria-pressed", String(selected));
@@ -4313,12 +4395,31 @@ document.addEventListener("click", event => {
       const status = document.getElementById(key + "-status");
       try {
         localStorage.setItem(draftPrefix + key, editor.value);
-        status.textContent = "已存至当前浏览器";
+        if (status) status.textContent = "已存至当前浏览器";
       } catch {
-        status.textContent = "此浏览器无法自动保存，可以下载代码。";
+        if (status) status.textContent = "此浏览器无法自动保存，可以下载代码。";
       }
     });
     document.addEventListener("click", (event) => {
+      const grade = event.target.closest("[data-grade]");
+      if (grade) {
+        const question = grade.closest(".worksheet");
+        const grading = JSON.parse(grade.dataset.grade);
+        const choice = question.querySelector("input[type='radio']:checked");
+        const answers = [...question.querySelectorAll(".answer-form textarea")].map(box => box.value);
+        const normalize = value => value.trim().replace(/\r\n/g, "\n")
+          .split("\n").map(line => line.trimEnd()).join("\n");
+        const compact = value => normalize(value).replace(/[ \t]+/g, "");
+        const empty = grading.choice !== undefined ? !choice : answers.some(value => !value.trim());
+        const correct = !empty && (grading.choice !== undefined
+          ? choice.value === grading.choice
+          : grading.answers.every((accepted, i) => accepted.some(value =>
+            normalize(value) === normalize(answers[i]) ||
+            (!value.includes("'") && !value.includes('"') && compact(value) === compact(answers[i])))));
+        runtimeResult(question.querySelector("[data-quiz-result]"), empty ? "neutral" : correct ? "pass" : "error",
+          empty ? "请先作答。" : correct ? "正确" : "未通过。再试一次，或展开参考答案与解析。");
+        return;
+      }
       const modeButton = event.target.closest("button[data-mode]");
       if (modeButton) {
         const group = modeButton.closest("[data-exercise]");
@@ -4342,6 +4443,12 @@ document.addEventListener("click", event => {
       const id = location.hash.slice(1);
       const target = document.getElementById(id);
       const chapter = target?.closest("article[data-chapter]") || chapters[0];
+      const course = chapterCourse(chapter);
+      for (const nav of courseNav) nav.hidden = nav.dataset.courseNav !== course;
+      for (const tab of courseTabs) {
+        if (tab.dataset.courseTab === course) tab.setAttribute("aria-current", "page");
+        else tab.removeAttribute("aria-current");
+      }
       for (const item of chapters) item.hidden = item !== chapter;
       for (const link of chapterLinks) {
         const selected = link.hash === "#" + chapter.id;
@@ -4366,5 +4473,101 @@ document.addEventListener("click", event => {
     window.addEventListener("hashchange", revealWorksheet);
     revealWorksheet();
   </script>
+<!-- Noto Sans SC
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
 </body>
 </html>

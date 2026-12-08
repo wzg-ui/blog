@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLRS · 算法导论 · PIEMM</title>
+  <link rel="stylesheet" href="../study-common/course-base.css">
+</head>
+<body class="handout-index">
+  <header class="index-header">
+    <div class="course-wrap">
+      <a class="site-brand" href="#top">PIEMM · CLRS</a>
+      <nav aria-label="相关页面">
+        <a href="../cpp-study/">C++</a>
+        <a href="../python-study/">Python</a>
+        <a href="../ts-study/">TypeScript</a>
+        <a href="../rust-study/">Rust</a>
+        <a href="../csapp-study/">CSAPP</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="index-intro">
+      <div class="course-wrap">
+        <span class="lang-pill">CLRS 第 3 版 · 7 大部分 35 章全覆盖（C++20 实测实现）</span>
+        <h1>CLRS · 算法导论</h1>
+        <p>严格按照机械工业出版社《算法导论》（原书第 3 版）Part I–VII 共 35 章原书顺序编排，一章一页，全部核心数据结构、证明直观与经典算法均以 C++20 写出真实可运行实现与在线判题。</p>
+        <div class="total-progress-bar">
+          <span id="course-total-label">总进度：0 / 315 题（0 / 35 章完成）</span>
+          <span class="total-progress-track"><i class="total-progress-fill" id="course-total-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="course-wrap parts-wrap">
+      <section class="part-section" data-part-sec="part1">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part I · Ch1–Ch5</span>
+            <h2 class="part-title">第一部分：基础知识</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part1">0 / 5 章完成</span>
+          <p class="part-sub">算法作用、循环不变式与归并逆序对、函数渐近增长、分治主定理与随机化洗牌。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="第一部分：基础知识章节">
+          <li><a href="ch1/" data-ch="clrs-ch1" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 1 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>算法在计算中的作用</span><span class="chapter-desc">计算问题形式化、算法作为一种底层技术：为什么在千万倍算力差面前 O(n log n) 仍碾压 O(n²)。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch2/" data-ch="clrs-ch2" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 2 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>算法基础（循环不变式与归并逆序对）</span><span class="chapter-desc">插入排序的循环不变式三步证明（初始化/保持/终止）、RAM 模型代价分析、归并排序与 O(n log n) 逆序对计数。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch3/" data-ch="clrs-ch3" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 3 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>函数的增长（渐近记号与界）</span><span class="chapter-desc">Θ、O、Ω、o、ω 五大渐近记号、调和级数 Θ(ln n)、斯特林公式 lg(n!) = Θ(n lg n) 与增长层级。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch4/" data-ch="clrs-ch4" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 4 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>分治策略与主定理</span><span class="chapter-desc">最大子数组 O(n log n) 分治 vs O(n) Kadane、Strassen 7次递归矩阵乘、代入法/递归树与主定理三种 Case。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch5/" data-ch="clrs-ch5" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 5 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>概率分析和随机算法</span><span class="chapter-desc">指示器随机变量（Indicator RV）、雇佣问题期望 O(ln n) 次雇佣、Fisher-Yates 原地均匀洗牌与生日悖论。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part2">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part II · Ch6–Ch9</span>
+            <h2 class="part-title">第二部分：排序和顺序统计量</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part2">0 / 4 章完成</span>
+          <p class="part-sub">O(n) 建堆与堆排序、Lomuto/Hoare/三路快排、决策树下界与线性排序、QuickSelect/BFPRT。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="第二部分：排序和顺序统计量章节">
+          <li><a href="ch6/" data-ch="clrs-ch6" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 6 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>堆排序与最大优先队列</span><span class="chapter-desc">二叉堆数组下标映射、max_heapify 维护、O(n) 自底向上线性建堆证明、原地堆排序与 extract_max / increase_key。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch7/" data-ch="clrs-ch7" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 7 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>快速排序（Lomuto / Hoare 与随机化三路划分）</span><span class="chapter-desc">Lomuto 单向 vs Hoare 双向划分循环不变式、随机化快排期望 Θ(n lg n)、三路划分解决全等退化。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch8/" data-ch="clrs-ch8" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 8 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>线性时间排序（决策树下界与基数/计数/桶）</span><span class="chapter-desc">比较排序 Ω(n lg n) 决策树下界定理、稳定计数排序（倒序回填）、基于位/字节的无符号基数排序与桶排序。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch9/" data-ch="clrs-ch9" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 9 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>中位数和顺序统计量</span><span class="chapter-desc">同时求最值仅用 3⌊n/2⌋ 次比较、期望线性 RANDOMIZED-SELECT、最坏线性时间 BFPRT（5 元素分组中位数的中位数）。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part3">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part III · Ch10–Ch14</span>
+            <h2 class="part-title">第三部分：数据结构</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part3">0 / 5 章完成</span>
+          <p class="part-sub">哨兵链表与 LCRS 树、开放寻址双重散列与完全散列、BST 移植删除、红黑树完整修复及扩张树。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="第三部分：数据结构章节">
+          <li><a href="ch10/" data-ch="clrs-ch10" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 10 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>基本数据结构（栈、队列、哨兵链表与 LCRS 树）</span><span class="chapter-desc">循环数组队列判空/满边界、双向循环哨兵链表 nil 消灭特判、用游标数组模拟无指针链表、左孩子右兄弟 LCRS 表示任意有根树。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch11/" data-ch="clrs-ch11" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 11 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>散列表（开放寻址双重散列、全域与完全散列）</span><span class="chapter-desc">简单均匀散列与装载因子 α、全域散列防构造 Hack（splitmix64）、开放寻址线性/双重散列与 DELETED 墓碑、两级完全散列。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch12/" data-ch="clrs-ch12" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 12 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>二叉搜索树（查询、前驱后继与 TRANSPLANT 删除）</span><span class="chapter-desc">BST 性质与中序有序性、最小值/后继查找、TREE-DELETE 三种情形与 TRANSPLANT 优雅子树移植。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch13/" data-ch="clrs-ch13" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 13 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>红黑树（旋转、3 种插入修复与黑高不变式）</span><span class="chapter-desc">红黑树五条核心性质、左旋/右旋、RB-INSERT-FIXUP 三种 Case 染色与旋转修复、黑高 bh 验证与树高 &lt;= 2 lg(n+1) 证明。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch14/" data-ch="clrs-ch14" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 14 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>数据结构的扩张（顺序统计树与区间树）</span><span class="chapter-desc">扩张数据结构四步曲定理、顺序统计树（OS-SELECT / OS-RANK）与区间树（维护子树最大右端点 max_hi）重叠查询。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part4">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part IV · Ch15–Ch17</span>
+            <h2 class="part-title">第四部分：高级设计和分析技术</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part4">0 / 3 章完成</span>
+          <p class="part-sub">动态规划方案重构（矩阵链/LCS）、贪心交换论证与哈夫曼前缀码、势能法摊还与 1/4 缩容动态表。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="第四部分：高级设计和分析技术章节">
+          <li><a href="ch15/" data-ch="clrs-ch15" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 15 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>动态规划（最优子结构、矩阵链乘、LCS 与 OBST）</span><span class="chapter-desc">钢条切割、矩阵链乘括号化方案重构、最长公共子序列 LCS 与最优二叉搜索树（Knuth 区间 DP）。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch16/" data-ch="clrs-ch16" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 16 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>贪心算法（交换论证与哈夫曼前缀编码）</span><span class="chapter-desc">活动选择最早结束时间贪心证明、0-1 背包反例 vs 分数背包、哈夫曼最优变长前缀码与拟阵思想。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch17/" data-ch="clrs-ch17" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 17 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>摊还分析（聚合/核算法/势能法与动态表）</span><span class="chapter-desc">MULTIPOP 栈、二进制计数器 k 位翻转、势能法 Φ(D_i) 与动态表倍增扩张/1/4 缩容防止震荡。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part5">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part V · Ch18–Ch21</span>
+            <h2 class="part-title">第五部分：高级数据结构</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part5">0 / 4 章完成</span>
+          <p class="part-sub">B 树单趟分裂、斐波那契堆惰性合并与级联切断、van Emde Boas 双对数树、并查集 O(α(n))。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="第五部分：高级数据结构章节">
+          <li><a href="ch18/" data-ch="clrs-ch18" data-part="part5"><div class="chapter-top"><span class="chapter-number">第 18 章 · Part V</span><span class="chapter-progress">0 / 9</span></div><span>B 树（最小度数 t、单趟分裂与磁盘页索引）</span><span class="chapter-desc">B 树度 t 与节点键数目 [t-1, 2t-1]、主动预防式分裂（B-TREE-SPLIT-CHILD）避免自底向上回溯写盘。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch19/" data-ch="clrs-ch19" data-part="part5"><div class="chapter-top"><span class="chapter-number">第 19 章 · Part V</span><span class="chapter-progress">0 / 9</span></div><span>斐波那契堆（惰性合并、CONSOLIDATE 与级联切断）</span><span class="chapter-desc">O(1) 摊还插入/合并/decrease_key、O(lg n) 摊还 extract_min、度数数组合并 CONSOLIDATE 与级联切断 CASCADING-CUT。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch20/" data-ch="clrs-ch20" data-part="part5"><div class="chapter-top"><span class="chapter-number">第 20 章 · Part V</span><span class="chapter-progress">0 / 9</span></div><span>van Emde Boas 树（O(lg lg u) 整数前驱后继）</span><span class="chapter-desc">值域 u = 2^k 递归簇分治、summary 簇非空索引、T(u) = T(√u) + O(1) -&gt; O(lg lg u) 插入/查找/后继。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch21/" data-ch="clrs-ch21" data-part="part5"><div class="chapter-top"><span class="chapter-number">第 21 章 · Part V</span><span class="chapter-progress">0 / 9</span></div><span>用于不相交集合的数据结构（并查集 O(α(n))）</span><span class="chapter-desc">按秩合并（Union by Rank）、路径压缩（Path Compression）、反阿克曼函数 α(n) 均摊界与带权/扩展域并查集。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part6">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part VI · Ch22–Ch26</span>
+            <h2 class="part-title">第六部分：图算法</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part6">0 / 5 章完成</span>
+          <p class="part-sub">DFS 括号定理与 Kosaraju SCC、MST 切割安全边、单源与全源最短路（含差分约束/Johnson）、Dinic 最大流最小割。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="第六部分：图算法章节">
+          <li><a href="ch22/" data-ch="clrs-ch22" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 22 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>基本图算法（BFS/DFS 括号定理、拓扑与 SCC）</span><span class="chapter-desc">BFS 最短路径树、DFS 发现/完成时间戳与四类边分类（树/后向/前向/交叉）、拓扑排序与 Kosaraju 强连通分量。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch23/" data-ch="clrs-ch23" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 23 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>最小生成树（切割定理、Kruskal 与 Prim）</span><span class="chapter-desc">切割与轻量级安全边定理（CLRS 23.1）、Kruskal 边贪心 + 并查集、Prim 顶点扩张 + 优先队列。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch24/" data-ch="clrs-ch24" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 24 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>单源最短路径（Bellman-Ford / DAG / Dijkstra / 差分约束）</span><span class="chapter-desc">松弛与三角不等式、Bellman-Ford V-1 轮与负环判定、DAG 线性时间最短路、Dijkstra 贪心与差分约束系统转化。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch25/" data-ch="clrs-ch25" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 25 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>所有结点对的最短路径（Floyd-Warshall 与 Johnson）</span><span class="chapter-desc">矩阵乘法重复平方 O(V³ lg V)、Floyd-Warshall O(V³) 状态压缩 DP 与路径重构、Johnson O(V² lg V + VE) 稀疏图重赋权。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch26/" data-ch="clrs-ch26" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 26 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>最大流（最大流最小割定理、Edmonds-Karp 与 Dinic）</span><span class="chapter-desc">残存网络与反向边回悔机制、最大流最小割等价定理、Edmonds-Karp O(VE²) BFS 增广路与 Dinic 分层当前弧优化。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part7">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part VII · Ch27–Ch35</span>
+            <h2 class="part-title">第七部分：算法问题选编</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part7">0 / 9 章完成</span>
+          <p class="part-sub">多线程 Work/Span、LUP 矩阵求逆、单纯形法、迭代 FFT/NTT、数论 RSA/Miller-Rabin、KMP/RK、计算几何、NP-完全与近似算法 FPTAS。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="第七部分：算法问题选编章节">
+          <li><a href="ch27/" data-ch="clrs-ch27" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 27 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>多线程算法（Work / Span 与并行归并）</span><span class="chapter-desc">工作量定律 T_P &gt;= T_1 / P、跨度定律 T_P &gt;= T_∞、并行度 T_1 / T_∞、C++ std::async / jthread 分治并行求和与并行归并。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch28/" data-ch="clrs-ch28" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 28 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>矩阵运算（LUP 分解、解方程与矩阵求逆）</span><span class="chapter-desc">带部分行主元的高斯消元 LUP 分解（PA = LU）、前代 Ly = Pb 与回代 Ux = y 解线性方程组 Ax=b 及 O(n³) 求逆。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch29/" data-ch="clrs-ch29" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 29 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>线性规划（标准型、松弛型与单纯形法 Simplex）</span><span class="chapter-desc">线性规划标准型/松弛型、基变量与非基变量、PIVOT 转动操作、Bland 反循环法则与对偶定理。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch30/" data-ch="clrs-ch30" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 30 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>多项式与快速傅里叶变换（FFT 卷积）</span><span class="chapter-desc">系数表示 vs 点值表示、复数 n 次单位根性质（折半/消去引理）、迭代式 Cooley-Tukey 位逆序置换与 O(n lg n) 卷积。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch31/" data-ch="clrs-ch31" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 31 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>数论算法（exgcd、CRT、RSA 与 Miller-Rabin）</span><span class="chapter-desc">扩展欧几里得求逆元、中国剩余定理 CRT、反复平方模幂（__int128 防溢）、RSA 加密原理与 Miller-Rabin 素性测试。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch32/" data-ch="clrs-ch32" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 32 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>字符串匹配（Rabin-Karp、有限自动机与 KMP）</span><span class="chapter-desc">Rabin-Karp 多模滚动哈希与伪命中检查、确定性有限自动机状态转移表 δ、KMP 前缀函数 π 与 O(n + m) 失配回退。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch33/" data-ch="clrs-ch33" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 33 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>计算几何学（叉积、线段相交、Graham 凸包与最近点对）</span><span class="chapter-desc">向量叉积判断转向（左右拐）、跨立与快速排斥实验判线段相交、Graham 扫描 / Andrew 单调链求凸包、分治 O(n lg n) 最近点对。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch34/" data-ch="clrs-ch34" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 34 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>NP-完全性（多项式验证器与经典 NPC 归约链）</span><span class="chapter-desc">P、NP、co-NP 与 NP-完全定义、多项式时间证书验证器、Cook-Levin 到 3-SAT -&gt; Clique -&gt; Vertex-Cover 多项式归约构造实现。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch35/" data-ch="clrs-ch35" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 35 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>近似算法（2-近似顶点覆盖、TSP 与子集和 FPTAS）</span><span class="chapter-desc">近似比 ρ(n) 与 PTAS / FPTAS、2-近似顶点覆盖（极大匹配）、满足三角不等式 2-近似 MST+前序 TSP、贪心集合覆盖 H_n 与子集和修剪 FPTAS。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const partStats = new Map();
+      let doneEx = 0, totalEx = 0, doneCh = 0, totalCh = 0;
+      document.querySelectorAll("[data-ch]").forEach((link) => {
+        totalCh++;
+        const pid = link.dataset.part;
+        if (!partStats.has(pid)) partStats.set(pid, { done: 0, total: 0 });
+        const ps = partStats.get(pid);
+        ps.total++;
+        let correct = 0, total = 9;
+        try {
+          const raw = localStorage.getItem("study-summary:" + link.dataset.ch);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.correct === "number") correct = parsed.correct;
+            if (typeof parsed.total === "number" && parsed.total > 0) total = parsed.total;
+          }
+        } catch {}
+        doneEx += correct;
+        totalEx += total;
+        const badge = link.querySelector(".chapter-progress");
+        const isDone = total > 0 && correct === total;
+        if (isDone) { doneCh++; ps.done++; }
+        if (badge) {
+          badge.textContent = isDone ? `${correct} / ${total} ✓` : `${correct} / ${total}`;
+          badge.classList.toggle("is-done", isDone);
+        }
+      });
+      partStats.forEach((ps, pid) => {
+        const el = document.querySelector(`[data-part-progress="${pid}"]`);
+        if (el) {
+          el.textContent = `${ps.done} / ${ps.total} 章完成`;
+          el.classList.toggle("is-done", ps.total > 0 && ps.done === ps.total);
+        }
+      });
+      const lbl = document.getElementById("course-total-label");
+      const fill = document.getElementById("course-total-fill");
+      if (lbl) lbl.textContent = `总进度：${doneEx} / ${totalEx} 题（${doneCh} / ${totalCh} 章完成）`;
+      if (fill && totalEx > 0) fill.style.width = ((doneEx / totalEx) * 100).toFixed(1) + "%";
+    })();
+  </script>
+</body>
+</html>
