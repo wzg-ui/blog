@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeScript 交互语法课 · PIEMM</title>
+  <link rel="stylesheet" href="../study-common/course-base.css">
+</head>
+<body class="handout-index">
+  <header class="index-header">
+    <div class="course-wrap">
+      <a class="site-brand" href="#top">PIEMM · TypeScript</a>
+      <nav aria-label="相关页面">
+        <a href="../python-study/">Python 语法课</a>
+        <a href="../rust-study/">Rust 语法课</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="index-intro">
+      <div class="course-wrap">
+        <span class="lang-pill">TypeScript 5.6 · 浏览器真实类型检查 + 沙盒运行</span>
+        <h1>TypeScript 交互语法课</h1>
+        <p>面向做过 C++ / Python 或刚写网页的新手：把类型标注、接口、收窄、泛型、异步与链上钱包交互常用写法拆成 6 章，每节可直接改代码、查类型错误并运行测试。</p>
+      </div>
+    </div>
+    <div class="course-wrap">
+      <ul class="chapter-grid" aria-label="课件章节">
+        <li><a href="ch1/" data-ch="ts-ch1"><div class="chapter-top"><span class="chapter-number">第 1 章</span><span class="chapter-progress">0 / 9</span></div><span>基础类型、类型推断与 bigint</span><span class="chapter-desc">原始类型、数组元组、let/const 与大整数精度问题。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch2/" data-ch="ts-ch2"><div class="chapter-top"><span class="chapter-number">第 2 章</span><span class="chapter-progress">0 / 9</span></div><span>函数、接口与模板字面量类型</span><span class="chapter-desc">参数注解、interface 与 type、可选/只读属性与 0x 地址约束。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch3/" data-ch="ts-ch3"><div class="chapter-top"><span class="chapter-number">第 3 章</span><span class="chapter-progress">0 / 9</span></div><span>联合类型、字面量与类型收窄</span><span class="chapter-desc">判别联合类型、typeof / in 守卫、never 穷举检查与步进演示。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch4/" data-ch="ts-ch4"><div class="chapter-top"><span class="chapter-number">第 4 章</span><span class="chapter-progress">0 / 9</span></div><span>泛型与常用内置工具类型</span><span class="chapter-desc">泛型函数与约束 extends、Partial / Pick / Omit / Record 实战。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch5/" data-ch="ts-ch5"><div class="chapter-top"><span class="chapter-number">第 5 章</span><span class="chapter-progress">0 / 9</span></div><span>异步编程：Promise 与 async / await</span><span class="chapter-desc">Promise 状态、async/await、try/catch 排错与 Promise.all 并发演示。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch6/" data-ch="ts-ch6"><div class="chapter-top"><span class="chapter-number">第 6 章</span><span class="chapter-progress">0 / 9</span></div><span>类、错误边界与交易请求实战</span><span class="chapter-desc">class 访问修饰符、自定义 Error 与 DApp 发起转账模块建模练习。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </main>
+  <script>
+    document.querySelectorAll("[data-ch]").forEach((link) => {
+      try {
+        const raw = localStorage.getItem("study-summary:" + link.dataset.ch);
+        if (!raw) return;
+        const { correct, total } = JSON.parse(raw);
+        const badge = link.querySelector(".chapter-progress");
+        if (badge && total) {
+          badge.textContent = correct === total ? `${correct} / ${total} ✓` : `${correct} / ${total}`;
+          badge.classList.toggle("is-done", correct === total);
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>

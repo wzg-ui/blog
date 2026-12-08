@@ -3,8 +3,11 @@
   // 替代后台手动拖文件（91 个文件逐个上传容易被代理抖动打断）。
   // name 必须是 piemm-blog —— 覆盖已有 Worker，blog.piemm.net 的域名绑定不受影响。
   "name": "piemm-blog",
+  "main": "worker/blog.js",
   "compatibility_date": "2026-11-03",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
   }
 }

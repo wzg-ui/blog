@@ -56,7 +56,25 @@
     identifier = "python-study"
     name       = "Python 语法课"
     url        = "/python-study/"
+    weight     = -43
+
+    [main.params]
+        icon = "book-2"
+
+[[main]]
+    identifier = "ts-study"
+    name       = "TS 语法课"
+    url        = "/ts-study/"
     weight     = -42
+
+    [main.params]
+        icon = "book-2"
+
+[[main]]
+    identifier = "rust-study"
+    name       = "Rust 语法课"
+    url        = "/rust-study/"
+    weight     = -41
 
     [main.params]
         icon = "book-2"

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rust 交互语法课 · PIEMM</title>
+  <link rel="stylesheet" href="../study-common/course-base.css">
+</head>
+<body class="handout-index">
+  <header class="index-header">
+    <div class="course-wrap">
+      <a class="site-brand" href="#top">PIEMM · Rust</a>
+      <nav aria-label="相关页面">
+        <a href="../python-study/">Python 语法课</a>
+        <a href="../ts-study/">TS 语法课</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="index-intro">
+      <div class="course-wrap">
+        <span class="lang-pill">Rust 2021 · 官方 rustc 沙盒真实编译检查与运行</span>
+        <h1>Rust 交互语法课</h1>
+        <p>如果你写过 C++ / Python，这里用最直观的内存与读写锁视角讲清 Rust：从默认不可变、所有权转移、借用检查器一路走到结构体、Result 错误处理与链上账本实战。</p>
+      </div>
+    </div>
+    <div class="course-wrap">
+      <ul class="chapter-grid" aria-label="课件章节">
+        <li><a href="ch1/" data-ch="rust-ch1"><div class="chapter-top"><span class="chapter-number">第 1 章</span><span class="chapter-progress">0 / 9</span></div><span>变量、mut 与表达式控制流</span><span class="chapter-desc">默认不可变、遮蔽、标量类型、语句 vs 表达式与循环。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch2/" data-ch="rust-ch2"><div class="chapter-top"><span class="chapter-number">第 2 章</span><span class="chapter-progress">0 / 9</span></div><span>所有权、Move 与 Clone</span><span class="chapter-desc">Copy vs Move、String 堆内存转移、函数传参归属与步进演示。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch3/" data-ch="rust-ch3"><div class="chapter-top"><span class="chapter-number">第 3 章</span><span class="chapter-progress">0 / 9</span></div><span>引用、借用检查器与切片</span><span class="chapter-desc">&T 与 &mut T 互斥规则、NLL 释放、悬垂引用拦截与切片。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch4/" data-ch="rust-ch4"><div class="chapter-top"><span class="chapter-number">第 4 章</span><span class="chapter-progress">0 / 9</span></div><span>结构体、枚举与 match 模式匹配</span><span class="chapter-desc">struct 与 impl 方法块、携带数据的 enum、match 穷举与 if let。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch5/" data-ch="rust-ch5"><div class="chapter-top"><span class="chapter-number">第 5 章</span><span class="chapter-progress">0 / 9</span></div><span>错误处理与常用集合</span><span class="chapter-desc">Option、Result、? 传播链步进演示，以及 Vec / HashMap 记账。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch6/" data-ch="rust-ch6"><div class="chapter-top"><span class="chapter-number">第 6 章</span><span class="chapter-progress">0 / 9</span></div><span>泛型、Trait、生命周期与账本实战</span><span class="chapter-desc">Trait 行为约束、基础生命周期标注 'a 与完整 Ledger 账本实现。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </main>
+  <script>
+    document.querySelectorAll("[data-ch]").forEach((link) => {
+      try {
+        const raw = localStorage.getItem("study-summary:" + link.dataset.ch);
+        if (!raw) return;
+        const { correct, total } = JSON.parse(raw);
+        const badge = link.querySelector(".chapter-progress");
+        if (badge && total) {
+          badge.textContent = correct === total ? `${correct} / ${total} ✓` : `${correct} / ${total}`;
+          badge.classList.toggle("is-done", correct === total);
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>
