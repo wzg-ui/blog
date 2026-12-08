@@ -1,13 +1,16 @@
 const COURSES = [
+  { prefix: "/c-study", title: "C 交互课程", brand: "PIEMM · C" },
   { prefix: "/cpp-study", title: "C++ 交互课程", brand: "PIEMM · C++" },
   { prefix: "/python-study", title: "Python 交互课程", brand: "PIEMM · Python" },
   { prefix: "/ts-study", title: "TypeScript 交互课程", brand: "PIEMM · TypeScript" },
   { prefix: "/rust-study", title: "Rust 交互课程", brand: "PIEMM · Rust" },
   { prefix: "/clrs-study", title: "CLRS · 算法导论", brand: "PIEMM · CLRS" },
   { prefix: "/csapp-study", title: "CSAPP · 深入理解计算机系统", brand: "PIEMM · CSAPP" },
+  { prefix: "/aima-study", title: "AIMA · 人工智能：现代方法", brand: "PIEMM · AIMA" },
 ];
 const RUST_RUN_PATH = "/api/rust-run";
 const CPP_RUN_PATH = "/api/cpp-run";
+const C_RUN_PATH = "/api/c-run";
 const cookieName = "__Secure-python_course";
 const sessionSeconds = 12 * 60 * 60;
 const encoder = new TextEncoder();
@@ -240,6 +243,97 @@ async function runCppUpstream(code) {
   }
 }
 
+async function runCUpstream(code) {
+  try {
+    const wandbox = await fetch("https://wandbox.org/api/compile.json", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        compiler: "gcc-13.2.0-c",
+        options: "c17,warning,optimize",
+        "compiler-option-raw": "-pthread\n-lm",
+        code,
+        save: false,
+      }),
+    });
+    if (wandbox.ok) {
+      const wb = await wandbox.json();
+      if (wb && (typeof wb.status === "string" || typeof wb.status === "number")) {
+        const success = String(wb.status) === "0" && !wb.signal;
+        const stdout = wb.program_output || "";
+        const stderrParts = [wb.compiler_error, wb.program_error];
+        if (wb.signal) stderrParts.push(`Terminated by signal ${wb.signal}`);
+        return {
+          ok: true,
+          status: 200,
+          payload: {
+            success,
+            stdout,
+            stderr: stderrParts.filter(Boolean).join("\n").trim(),
+            provider: "wandbox",
+          },
+        };
+      }
+    }
+  } catch {
+    // Fall through to Godbolt backup.
+  }
+
+  try {
+    const godbolt = await fetch("https://godbolt.org/api/compiler/cg142/compile", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        source: code,
+        lang: "c",
+        options: {
+          userArguments: "-std=c17 -O2 -Wall -pthread -lm",
+          filters: { execute: true },
+        },
+      }),
+    });
+    if (godbolt.ok) {
+      const gb = await godbolt.json();
+      const compileStderr = Array.isArray(gb?.stderr)
+        ? gb.stderr.map((x) => x.text).join("\n")
+        : "";
+      const exec = gb?.execResult;
+      const execStdout = Array.isArray(exec?.stdout)
+        ? exec.stdout.map((x) => x.text).join("\n")
+        : "";
+      const execStderr = Array.isArray(exec?.stderr)
+        ? exec.stderr.map((x) => x.text).join("\n")
+        : "";
+      const compiled = gb?.code === 0 && (!exec || exec.didExecute !== false);
+      const execOk = exec ? exec.code === 0 : false;
+      return {
+        ok: true,
+        status: 200,
+        payload: {
+          success: Boolean(compiled && execOk),
+          stdout: execStdout,
+          stderr: [compileStderr, execStderr].filter(Boolean).join("\n").trim(),
+          provider: "godbolt",
+        },
+      };
+    }
+    return {
+      ok: false,
+      status: godbolt.status,
+      payload: { error: "C17 编译沙盒返回异常状态，请稍后重试。" },
+    };
+  } catch {
+    return {
+      ok: false,
+      status: 502,
+      payload: { error: "C17 编译沙盒请求失败，请稍后重试。" },
+    };
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -247,7 +341,8 @@ export default {
     const courseInfo = matchCourse(path);
     const isRustApi = path === RUST_RUN_PATH;
     const isCppApi = path === CPP_RUN_PATH;
-    const isRunApi = isRustApi || isCppApi;
+    const isCApi = path === C_RUN_PATH;
+    const isRunApi = isRustApi || isCppApi || isCApi;
 
     if (!courseInfo && !isRunApi) {
       return env.ASSETS.fetch(request);
@@ -275,7 +370,8 @@ export default {
         });
       }
       if (!await hasSession(request, key, env.HANDOUTS_PASSWORD)) {
-        return privateResponse(JSON.stringify({ error: `请先登录课程后再运行 ${isCppApi ? "C++" : "Rust"} 代码。` }), {
+        const langName = isCApi ? "C" : isCppApi ? "C++" : "Rust";
+        return privateResponse(JSON.stringify({ error: `请先登录课程后再运行 ${langName} 代码。` }), {
           status: 401,
           headers: { "Content-Type": "application/json; charset=utf-8" },
         });
@@ -300,6 +396,13 @@ export default {
       if (!code.trim() || code.length > 24000) {
         return privateResponse(JSON.stringify({ error: "代码内容为空或超出限制。" }), {
           status: 400,
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+        });
+      }
+      if (isCApi) {
+        const res = await runCUpstream(code);
+        return privateResponse(JSON.stringify(res.payload), {
+          status: res.status,
           headers: { "Content-Type": "application/json; charset=utf-8" },
         });
       }

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMA · 人工智能：现代方法 · PIEMM</title>
+  <link rel="stylesheet" href="../study-common/course-base.css">
+</head>
+<body class="handout-index">
+  <header class="index-header">
+    <div class="course-wrap">
+      <a class="site-brand" href="#top">PIEMM · AIMA</a>
+      <nav aria-label="相关页面">
+        <a href="../c-study/">C</a>
+        <a href="../cpp-study/">C++</a>
+        <a href="../python-study/">Python</a>
+        <a href="../ts-study/">TypeScript</a>
+        <a href="../rust-study/">Rust</a>
+        <a href="../clrs-study/">CLRS</a>
+        <a href="../csapp-study/">CSAPP</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="index-intro">
+      <div class="course-wrap">
+        <span class="lang-pill">AIMA 第 4 版 · 7 大部分 28 章全覆盖（纯 Python 3 浏览器运行）</span>
+        <h1>AIMA · 人工智能：现代方法</h1>
+        <p>严格对照 Stuart Russell &amp; Peter Norvig《人工智能：一种现代方法》（第 4 版）原书 7 大部分 28 章顺序编排，一章一页，零第三方依赖纯 Python 3 标准库实现所有经典智能体、搜索、概率推理、深度学习微积分与强化学习实验。</p>
+        <div class="total-progress-bar">
+          <span id="course-total-label">总进度：0 / 252 题（0 / 28 章完成）</span>
+          <span class="total-progress-track"><i class="total-progress-fill" id="course-total-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="course-wrap parts-wrap">
+      <section class="part-section" data-part-sec="part1">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part I · Ch1–Ch2</span>
+            <h2 class="part-title">人工智能</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part1">0 / 2 章完成</span>
+          <p class="part-sub">原书 Ch1–Ch2：理性智能体范式、PEAS 任务环境描述与四类基础智能体架构。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="人工智能章节">
+          <li><a href="ch1/" data-ch="aima-ch1" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 1 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>人工智能绪论</span><span class="chapter-desc">AI 四象限定义（思维/行动 × 类人/理性）、图灵测试与理性智能体范式。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch2/" data-ch="aima-ch2" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 2 章 · Part I</span><span class="chapter-progress">0 / 9</span></div><span>智能体</span><span class="chapter-desc">PEAS 任务环境、六维环境属性分类与四大基础智能体架构（简单反射/基于模型/基于目标/基于效用）。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part2">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part II · Ch3–Ch6</span>
+            <h2 class="part-title">问题求解</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part2">0 / 4 章完成</span>
+          <p class="part-sub">原书 Ch3–Ch6：无信息与 A* 搜索、模拟退火与局部/信念搜索、Minimax 与 α-β 剪枝/MCTS、AC-3 与 CSP。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="问题求解章节">
+          <li><a href="ch3/" data-ch="aima-ch3" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 3 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>通过搜索进行问题求解</span><span class="chapter-desc">问题形式化、BFS/UCS（Dijkstra）/DFS/IDDFS、一致与可采纳启发式、A* 与 IDA* 搜索。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch4/" data-ch="aima-ch4" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 4 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>复杂环境中的搜索</span><span class="chapter-desc">局部搜索（爬山法、模拟退火、局部束、遗传算法）与非确定性/部分可观测环境的 AND-OR 搜索与信念状态。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch5/" data-ch="aima-ch5" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 5 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>对抗搜索与博弈</span><span class="chapter-desc">零和博弈 Minimax、α-β 剪枝（Alpha-Beta Pruning）、启发式估值与蒙特卡洛树搜索（MCTS/UCT）。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch6/" data-ch="aima-ch6" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 6 章 · Part II</span><span class="chapter-progress">0 / 9</span></div><span>约束满足问题（CSP）</span><span class="chapter-desc">变量-值域-约束（CSP）建模、弧相容 AC-3 算法、MRV/LCV 启发式与局部最小冲突（Min-Conflicts）。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part3">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part III · Ch7–Ch11</span>
+            <h2 class="part-title">知识、推理与规划</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part3">0 / 5 章完成</span>
+          <p class="part-sub">原书 Ch7–Ch11：命题归结与 DPLL、一阶逻辑量词、MGU 合一与前向链接、本体继承与默认推理、PDDL 与 GraphPlan。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="知识、推理与规划章节">
+          <li><a href="ch7/" data-ch="aima-ch7" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 7 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>逻辑智能体</span><span class="chapter-desc">知识库 KB 与语义蕴涵 |=、命题逻辑 CNF 归结反演、DPLL 完备 SAT 求解与 WalkSAT 局部随机算法。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch8/" data-ch="aima-ch8" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 8 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>一阶逻辑</span><span class="chapter-desc">对象、谓词、函数、全称量词 ∀ 与存在量词 ∃ 的经典配对规则，及用一阶逻辑表达复杂领域。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch9/" data-ch="aima-ch9" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 9 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>一阶逻辑中的推理</span><span class="chapter-desc">合一算法（Unification）与出现检查（Occurs Check）、一般化假言推理、前向/后向链接与一阶归结。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch10/" data-ch="aima-ch10" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 10 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>知识表示</span><span class="chapter-desc">本体工程（Ontology）类别层级、事件微积分与情况微积分（Frame Problem）、语义网络继承与默认异常推理。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch11/" data-ch="aima-ch11" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 11 章 · Part III</span><span class="chapter-progress">0 / 9</span></div><span>自动规划</span><span class="chapter-desc">PDDL 状态规划（前向/后向搜索）、GraphPlan 规划图与互斥（Mutex）关系传播、层次任务网络 HTN。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part4">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part IV · Ch12–Ch18</span>
+            <h2 class="part-title">不确定知识与推理</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part4">0 / 7 章完成</span>
+          <p class="part-sub">原书 Ch12–Ch18：贝叶斯公式、贝叶斯网络变量消元与 MCMC、HMM/Viterbi/卡尔曼、概率编程、VPI、MDP/POMDP 与纳什均衡/VCG。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="不确定知识与推理章节">
+          <li><a href="ch12/" data-ch="aima-ch12" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 12 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>量化不确定性</span><span class="chapter-desc">全概率联合分布、贝叶斯规则与归一化常量 α、条件独立性消除指数参数膨胀。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch13/" data-ch="aima-ch13" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 13 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>概率推理（贝叶斯网络）</span><span class="chapter-desc">DAG 贝叶斯网络语义与 D-分离、变量消元（Variable Elimination）、似然加权与 MCMC Gibbs 采样。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch14/" data-ch="aima-ch14" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 14 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>时间概率推理</span><span class="chapter-desc">动态贝叶斯网络（DBN）、隐马尔可夫模型（HMM）四大任务（滤波/预测/平滑/Viterbi 解码）、1D 卡尔曼滤波与粒子滤波。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch15/" data-ch="aima-ch15" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 15 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>概率编程</span><span class="chapter-desc">关系概率模型（RPM）、开放宇宙概率模型（BLOG）与概率编程（PPL）前向生成+条件推断。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch16/" data-ch="aima-ch16" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 16 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>简单决策</span><span class="chapter-desc">期望效用理论与冯·诺依曼公理、风险厌恶与货币凹效用函数、决策网络及信息价值（VPI）。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch17/" data-ch="aima-ch17" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 17 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>复杂决策（MDP 与 POMDP）</span><span class="chapter-desc">马尔可夫决策过程（MDP）与折扣累计回报、Bellman 方程、值迭代与策略迭代、POMDP 信念空间规划。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch18/" data-ch="aima-ch18" data-part="part4"><div class="chapter-top"><span class="chapter-number">第 18 章 · Part IV</span><span class="chapter-progress">0 / 9</span></div><span>多智能体决策</span><span class="chapter-desc">一般和博弈（囚徒困境）、占优策略均衡、纯/混合策略纳什均衡与 VCG 真实报价激励相容机制。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part5">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part V · Ch19–Ch22</span>
+            <h2 class="part-title">机器学习</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part5">0 / 4 章完成</span>
+          <p class="part-sub">原书 Ch19–Ch22：ID3 决策树与回归梯度下降、MLE/朴素贝叶斯/EM 高斯混合、标量自动微分计算图反向传播与 CNN、TD/SARSA/Q-Learning。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="机器学习章节">
+          <li><a href="ch19/" data-ch="aima-ch19" data-part="part5"><div class="chapter-top"><span class="chapter-number">第 19 章 · Part V</span><span class="chapter-progress">0 / 9</span></div><span>从样例中学习</span><span class="chapter-desc">归纳学习与泛化边界（偏差-方差权衡）、ID3 信息增益决策树、梯度下降线性/逻辑回归、kNN 与 AdaBoost。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch20/" data-ch="aima-ch20" data-part="part5"><div class="chapter-top"><span class="chapter-number">第 20 章 · Part V</span><span class="chapter-progress">0 / 9</span></div><span>概率模型学习</span><span class="chapter-desc">MLE 极大似然估计、MAP 与贝叶斯先验平滑（Beta-Binomial 共轭）、朴素贝叶斯文本分类与 1D 高斯混合 EM 算法。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch21/" data-ch="aima-ch21" data-part="part5"><div class="chapter-top"><span class="chapter-number">第 21 章 · Part V</span><span class="chapter-progress">0 / 9</span></div><span>深度学习</span><span class="chapter-desc">计算图与反向传播自动微分（Backprop）、激活函数与梯度消失（ReLU/残差连接）、CNN 与 RNN/LSTM。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch22/" data-ch="aima-ch22" data-part="part5"><div class="chapter-top"><span class="chapter-number">第 22 章 · Part V</span><span class="chapter-progress">0 / 9</span></div><span>强化学习</span><span class="chapter-desc">被动/主动强化学习、TD(0) 时序差分、On-Policy SARSA vs Off-Policy Q-Learning、REINFORCE 策略梯度。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part6">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part VI · Ch23–Ch26</span>
+            <h2 class="part-title">通信、感知与行动</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part6">0 / 4 章完成</span>
+          <p class="part-sub">原书 Ch23–Ch26：N-gram/TF-IDF/CYK 句法、Scaled Dot-Product Attention 与 Transformer、针孔投影/Sobel/NMS、机械臂正逆运动学/RRT 与 PID。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="通信、感知与行动章节">
+          <li><a href="ch23/" data-ch="aima-ch23" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 23 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>自然语言处理</span><span class="chapter-desc">N-gram 语言模型、困惑度 Perplexity 与平滑、TF-IDF 信息检索、上下文无关文法 CFG 与 CYK 句法解析。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch24/" data-ch="aima-ch24" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 24 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>NLP 中的深度学习</span><span class="chapter-desc">词嵌入（Word2Vec 分布假说）、Seq2Seq 与交叉注意力、Scaled Dot-Product Attention 与 Transformer 架构。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch25/" data-ch="aima-ch25" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 25 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>计算机视觉</span><span class="chapter-desc">图像形成与针孔透视相机投影、边缘与角点卷积滤波（Sobel / 高斯）、光流与目标检测/分割架构。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch26/" data-ch="aima-ch26" data-part="part6"><div class="chapter-top"><span class="chapter-number">第 26 章 · Part VI</span><span class="chapter-progress">0 / 9</span></div><span>机器人学</span><span class="chapter-desc">位姿与构型空间（C-Space）、正/逆运动学、蒙特卡洛定位（MCL）、PRM/RRT 采样规划与 PID 闭环控制。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part7">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part VII · Ch27–Ch28</span>
+            <h2 class="part-title">结论</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part7">0 / 2 章完成</span>
+          <p class="part-sub">原书 Ch27–Ch28：AI 哲学、公平性度量、Reward Hacking 对齐与安全护栏融合未来架构。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="结论章节">
+          <li><a href="ch27/" data-ch="aima-ch27" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 27 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>人工智能的哲学、伦理与安全</span><span class="chapter-desc">弱 AI vs 强 AI（中文屋论证）、算法公平性不可兼得定理（均等概率/机会公平）、可解释性与目标对齐（Reward Hacking / Value Alignment）。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch28/" data-ch="aima-ch28" data-part="part7"><div class="chapter-top"><span class="chapter-number">第 28 章 · Part VII</span><span class="chapter-progress">0 / 9</span></div><span>人工智能的未来</span><span class="chapter-desc">AI 架构演进回顾、通用智能体关键组件融合（学习+规划+不确定性+控制）、安全护栏与系统级工程展望。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const partStats = new Map();
+      let doneEx = 0, totalEx = 0, doneCh = 0, totalCh = 0;
+      document.querySelectorAll("[data-ch]").forEach((link) => {
+        totalCh++;
+        const pid = link.dataset.part;
+        if (!partStats.has(pid)) partStats.set(pid, { done: 0, total: 0 });
+        const ps = partStats.get(pid);
+        ps.total++;
+        let correct = 0, total = 9;
+        try {
+          const raw = localStorage.getItem("study-summary:" + link.dataset.ch);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.correct === "number") correct = parsed.correct;
+            if (typeof parsed.total === "number" && parsed.total > 0) total = parsed.total;
+          }
+        } catch {}
+        doneEx += correct;
+        totalEx += total;
+        const badge = link.querySelector(".chapter-progress");
+        const isDone = total > 0 && correct === total;
+        if (isDone) { doneCh++; ps.done++; }
+        if (badge) {
+          badge.textContent = isDone ? `${correct} / ${total} ✓` : `${correct} / ${total}`;
+          badge.classList.toggle("is-done", isDone);
+        }
+      });
+      partStats.forEach((ps, pid) => {
+        const el = document.querySelector(`[data-part-progress="${pid}"]`);
+        if (el) {
+          el.textContent = `${ps.done} / ${ps.total} 章完成`;
+          el.classList.toggle("is-done", ps.total > 0 && ps.done === ps.total);
+        }
+      });
+      const lbl = document.getElementById("course-total-label");
+      const fill = document.getElementById("course-total-fill");
+      if (lbl) lbl.textContent = `总进度：${doneEx} / ${totalEx} 题（${doneCh} / ${totalCh} 章完成）`;
+      if (fill && totalEx > 0) fill.style.width = ((doneEx / totalEx) * 100).toFixed(1) + "%";
+    })();
+  </script>
+</body>
+</html>

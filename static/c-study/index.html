@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C · PIEMM</title>
+  <link rel="stylesheet" href="../study-common/course-base.css">
+</head>
+<body class="handout-index">
+  <header class="index-header">
+    <div class="course-wrap">
+      <a class="site-brand" href="#top">PIEMM · C</a>
+      <nav aria-label="相关页面">
+        <a href="../cpp-study/">C++</a>
+        <a href="../python-study/">Python</a>
+        <a href="../ts-study/">TypeScript</a>
+        <a href="../rust-study/">Rust</a>
+        <a href="../clrs-study/">CLRS</a>
+        <a href="../csapp-study/">CSAPP</a>
+        <a href="../aima-study/">AIMA</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="index-intro">
+      <div class="course-wrap">
+        <span class="lang-pill">C17 · 系统语言语法与工程实践（10 章）</span>
+        <h1>C 交互课程</h1>
+        <p>不讲数据结构算法刷题，专注纯 C17 语言机制与工业级系统/嵌入式工程习惯（定宽类型、UB 防线、指针与对齐、Arena、Opaque ABI、vtable、原子与 pthread）。每章均可在线用 GCC C17 编译运行与自动判题。</p>
+        <div class="total-progress-bar">
+          <span id="course-total-label">总进度：0 / 90 题（0 / 10 章完成）</span>
+          <span class="total-progress-track"><i class="total-progress-fill" id="course-total-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="course-wrap parts-wrap">
+      <section class="part-section" data-part-sec="part1">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part 1 · Ch1–Ch4</span>
+            <h2 class="part-title">核心语法与类型内存模型</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part1">0 / 4 章完成</span>
+          <p class="part-sub">定宽整数与 UB 防线、存储期/链接性、指针与 restrict、内存对齐与灵活数组。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="核心语法与类型内存模型章节">
+          <li><a href="ch1/" data-ch="c-ch1" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 1 章 · 类型与 UB</span><span class="chapter-progress">0 / 9</span></div><span>编译模型、定宽整数与未定义行为防线</span><span class="chapter-desc">预处理→编译→汇编→链接、定宽整数、整数提升陷阱与严格未定义行为防线。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch2/" data-ch="c-ch2" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 2 章 · 函数与存储期</span><span class="chapter-progress">0 / 9</span></div><span>控制流、作用域/链接性与可变参数</span><span class="chapter-desc">static 内链接、extern、对象生命周期、const 形参与 &lt;stdarg.h&gt; 变参契约。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch3/" data-ch="c-ch3" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 3 章 · 指针、const 与 restrict</span><span class="chapter-progress">0 / 9</span></div><span>指针算术、数组退化与 const/restrict 契约</span><span class="chapter-desc">数组名退化规则、T * const vs const T *、尾后一位哨兵指针与 C99/C17 restrict。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch4/" data-ch="c-ch4" data-part="part1"><div class="chapter-top"><span class="chapter-number">第 4 章 · 结构体与内存布局</span><span class="chapter-progress">0 / 9</span></div><span>结构体对齐、联合体与灵活数组成员</span><span class="chapter-desc">字段对齐与 padding、offsetof/alignof、Tagged Union、位域与 C99/C17 灵活数组成员。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part2">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part 2 · Ch5–Ch7</span>
+            <h2 class="part-title">手动资源管理与标准库工程实践</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part2">0 / 3 章完成</span>
+          <p class="part-sub">堆分配与 goto cleanup、Arena 内存池、显式长度切片、定长端序编解码与 errno。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="手动资源管理与标准库工程实践章节">
+          <li><a href="ch5/" data-ch="c-ch5" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 5 章 · 动态内存与 Arena</span><span class="chapter-progress">0 / 9</span></div><span>堆分配、goto cleanup 与 Arena 模式</span><span class="chapter-desc">malloc/calloc/realloc/free 纪律、realloc OOM 防丢指针、单出口 goto cleanup 与 Arena 内存池。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch6/" data-ch="c-ch6" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 6 章 · 字符串与切片</span><span class="chapter-progress">0 / 9</span></div><span>C 字符串、memmove 与显式长度缓冲区视图</span><span class="chapter-desc">NUL 终止字符串代价、snprintf 截断探测、memcpy vs memmove 与非拥有切片 StrView。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch7/" data-ch="c-ch7" data-part="part2"><div class="chapter-top"><span class="chapter-number">第 7 章 · 编解码与错误契约</span><span class="chapter-progress">0 / 9</span></div><span>定长二进制协议编解码与 errno 错误契约</span><span class="chapter-desc">利用 memcpy 避开未对齐与严格别名做大/小端编解码、strtol 严格转换与返回状态码约定。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="part3">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">Part 3 · Ch8–Ch10</span>
+            <h2 class="part-title">工程架构、并发与 ABI 设计</h2>
+          </div>
+          <span class="part-progress" data-part-progress="part3">0 / 3 章完成</span>
+          <p class="part-sub">预处理器与 C11 _Generic、Opaque 指针与虚表、C11 原子操作、pthread 与 Sanitizers。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="工程架构、并发与 ABI 设计章节">
+          <li><a href="ch8/" data-ch="c-ch8" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 8 章 · 宏与 _Generic</span><span class="chapter-progress">0 / 9</span></div><span>预处理器工程规范、do-while(0) 与 _Generic</span><span class="chapter-desc">头文件防重卫士、宏参数括号与多次求值陷阱、do { ... } while (0) 封装与 C11 _Generic 类型分发。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch9/" data-ch="c-ch9" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 9 章 · Opaque 指针与 vtable</span><span class="chapter-progress">0 / 9</span></div><span>Opaque Pointer、函数指针表与回调模式</span><span class="chapter-desc">头/源文件不完整类型隐藏实现细节、手动构建 C 多态虚表（vtable）与 void *ctx 上下文回调。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="ch10/" data-ch="c-ch10" data-part="part3"><div class="chapter-top"><span class="chapter-number">第 10 章 · 原子、线程与 Sanitizers</span><span class="chapter-progress">0 / 9</span></div><span>C11 原子操作、pthread 并发与工程工具链</span><span class="chapter-desc">&lt;stdatomic.h&gt; 无锁计数、&lt;pthread.h&gt; 互斥量与线程创建、_Static_assert 与 ASan/UBSan 排错。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const partStats = new Map();
+      let doneEx = 0, totalEx = 0, doneCh = 0, totalCh = 0;
+      document.querySelectorAll("[data-ch]").forEach((link) => {
+        totalCh++;
+        const pid = link.dataset.part;
+        if (!partStats.has(pid)) partStats.set(pid, { done: 0, total: 0 });
+        const ps = partStats.get(pid);
+        ps.total++;
+        let correct = 0, total = 9;
+        try {
+          const raw = localStorage.getItem("study-summary:" + link.dataset.ch);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.correct === "number") correct = parsed.correct;
+            if (typeof parsed.total === "number" && parsed.total > 0) total = parsed.total;
+          }
+        } catch {}
+        doneEx += correct;
+        totalEx += total;
+        const badge = link.querySelector(".chapter-progress");
+        const isDone = total > 0 && correct === total;
+        if (isDone) { doneCh++; ps.done++; }
+        if (badge) {
+          badge.textContent = isDone ? `${correct} / ${total} ✓` : `${correct} / ${total}`;
+          badge.classList.toggle("is-done", isDone);
+        }
+      });
+      partStats.forEach((ps, pid) => {
+        const el = document.querySelector(`[data-part-progress="${pid}"]`);
+        if (el) {
+          el.textContent = `${ps.done} / ${ps.total} 章完成`;
+          el.classList.toggle("is-done", ps.total > 0 && ps.done === ps.total);
+        }
+      });
+      const lbl = document.getElementById("course-total-label");
+      const fill = document.getElementById("course-total-fill");
+      if (lbl) lbl.textContent = `总进度：${doneEx} / ${totalEx} 题（${doneCh} / ${totalCh} 章完成）`;
+      if (fill && totalEx > 0) fill.style.width = ((doneEx / totalEx) * 100).toFixed(1) + "%";
+    })();
+  </script>
+</body>
+</html>

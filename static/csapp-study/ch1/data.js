@@ -1,5 +1,5 @@
 window.COURSE_CHAPTER = {
-  "lang": "cpp",
+  "lang": "c",
   "chapterKey": "csapp-ch1",
   "chapterNum": "CSAPP · 第 1 章",
   "title": "计算机系统漫游",
@@ -12,7 +12,7 @@ window.COURSE_CHAPTER = {
     {
       "id": "bits-context-pipeline",
       "title": "信息就是位 + 上下文，以及程序翻译四阶段",
-      "lead": "同一段字节序列在文本编辑器里是 ASCII 字符，在指令流里是机器码，在浮点单元里是 IEEE 754 小数。",
+      "lead": "同一段字节序列在文本编辑器里是 ASCII 字符，在指令流里是机器码，在浮点单元里是 IEEE 754 小数；C 语言用 memcpy 实现合规的位级解释。",
       "blocks": [
         {
           "type": "table",
@@ -24,11 +24,11 @@ window.COURSE_CHAPTER = {
           "rows": [
             [
               "预处理器 (cpp)",
-              "<code>.c/.cpp</code> -> <code>.i</code>",
+              "<code>.c</code> -> <code>.i</code>",
               "展开 <code>#include</code>、<code>#define</code> 与条件编译"
             ],
             [
-              "编译器 (cc1plus)",
+              "编译器 (cc1)",
               "<code>.i</code> -> <code>.s</code>",
               "词法/语法/优化生成汇编；语法与类型错误在此拦截"
             ],
@@ -46,8 +46,8 @@ window.COURSE_CHAPTER = {
         },
         {
           "type": "code",
-          "name": "csapp_ch1_context.cpp",
-          "code": "#include <array>\n#include <bit>\n#include <cstdint>\n#include <iomanip>\n#include <iostream>\n\nint main() {\n    uint32_t raw = 0x41424344u; // 同一组 32 位比特\n    auto bytes = std::bit_cast<std::array<char, 4>>(raw);\n    float as_f = std::bit_cast<float>(raw);\n\n    std::cout << \"int=\" << raw\n              << \" bytes=\" << bytes[0] << bytes[1] << bytes[2] << bytes[3]\n              << \" float=\" << std::fixed << std::setprecision(4) << as_f << '\\n';\n    return 0;\n}",
+          "name": "csapp_ch1_context.c",
+          "code": "#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    uint32_t raw = 0x41424344u; // 同一组 32 位比特\n    char bytes[4];\n    float as_f = 0.0f;\n    memcpy(bytes, &raw, sizeof(bytes));\n    memcpy(&as_f, &raw, sizeof(as_f));\n\n    printf(\"int=%u bytes=%c%c%c%c float=%.4f\\n\",\n           raw, bytes[0], bytes[1], bytes[2], bytes[3], (double)as_f);\n    return 0;\n}",
           "expected": "int=1094861636 bytes=DCBA float=12.1414"
         }
       ]
@@ -63,8 +63,8 @@ window.COURSE_CHAPTER = {
         },
         {
           "type": "code",
-          "name": "csapp_ch1_amdahl.cpp",
-          "code": "#include <iomanip>\n#include <iostream>\n\ndouble amdahl_speedup(double alpha, double k) {\n    return 1.0 / ((1.0 - alpha) + alpha / k);\n}\n\nint main() {\n    std::cout << std::fixed << std::setprecision(3)\n              << \"alpha=0.6,k=3 -> \" << amdahl_speedup(0.6, 3.0) << \"x\\n\"\n              << \"alpha=0.8,k=4 -> \" << amdahl_speedup(0.8, 4.0) << \"x\\n\";\n    return 0;\n}",
+          "name": "csapp_ch1_amdahl.c",
+          "code": "#include <stdio.h>\n\nstatic double amdahl_speedup(double alpha, double k) {\n    return 1.0 / ((1.0 - alpha) + alpha / k);\n}\n\nint main(void) {\n    printf(\"alpha=0.6,k=3 -> %.3fx\\n\", amdahl_speedup(0.6, 3.0));\n    printf(\"alpha=0.8,k=4 -> %.3fx\\n\", amdahl_speedup(0.8, 4.0));\n    return 0;\n}",
           "expected": "alpha=0.6,k=3 -> 1.667x\nalpha=0.8,k=4 -> 2.500x"
         }
       ]
@@ -91,7 +91,7 @@ window.COURSE_CHAPTER = {
     {
       "id": "exercises",
       "title": "本节练习",
-      "lead": "4 道选择题 + 3 道填空题 + 2 道在线编译判题编程题，全部通过即掌握本章底层原理与 C++ 仿真实现。",
+      "lead": "4 道选择题 + 3 道填空题 + 2 道在线 C17 编译判题编程题，全部通过即掌握本章底层原理与 C 仿真实现。",
       "isExercise": true
     }
   ],
@@ -99,7 +99,8 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch1-q1",
       "type": "chooser",
-      "title": "若某程序 80% 的运行时间消耗在可并行计算模块，现将该模块加速 4 倍，根据 Amdahl 定律整体加速比为？",
+      "title": "Amdahl 加速比计算",
+      "desc": "若某程序 80% 的运行时间消耗在可并行计算模块，现将该模块加速 4 倍，根据 Amdahl 定律整体加速比为？",
       "options": [
         "3.20 倍",
         "2.50 倍",
@@ -112,7 +113,8 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch1-q2",
       "type": "chooser",
-      "title": "把某系统的 60% 耗时部分无限提速（k -> ∞），系统总加速比的理论上限是？",
+      "title": "Amdahl 理论上限",
+      "desc": "把某系统的 60% 耗时部分无限提速（k -> ∞），系统总加速比的理论上限是？",
       "options": [
         "1.67 倍",
         "2.50 倍",
@@ -125,10 +127,11 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch1-q3",
       "type": "chooser",
-      "title": "编译系统四个阶段中，负责把多个 .o 目标文件中的未定义符号拼合起来并完成地址重定位的是？",
+      "title": "编译系统四阶段职责",
+      "desc": "编译系统四个阶段中，负责把多个 <code>.o</code> 目标文件中的未定义符号拼合起来并完成地址重定位的是？",
       "options": [
         "预处理器 cpp",
-        "编译器 cc1plus",
+        "编译器 cc1",
         "汇编器 as",
         "链接器 ld"
       ],
@@ -138,7 +141,8 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch1-q4",
       "type": "chooser",
-      "title": "CSAPP 操作系统通过哪三项核心抽象分别管理 I/O 设备、主存与处理器？",
+      "title": "操作系统三大核心抽象",
+      "desc": "CSAPP 操作系统通过哪三项核心抽象分别管理 I/O 设备、主存与处理器？",
       "options": [
         "Cache、寄存器、总线",
         "文件、虚拟内存、进程",
@@ -151,57 +155,44 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch1-f1",
       "type": "fill",
-      "title": "填写 Amdahl 定律整体加速比公式分母中剩余串行时间占比",
-      "code": "double S = 1.0 / ( (1.0 - ____) + alpha / k );",
+      "title": "Amdahl 定律剩余串行占比",
+      "desc": "填写 Amdahl 定律整体加速比公式分母中剩余串行时间占比参数名。",
+      "question": "double S = 1.0 / ( (1.0 - ___) + alpha / k );",
       "blanks": [
-        {
-          "answer": "alpha",
-          "accepts": [
-            "alpha"
-          ]
-        }
+        "alpha"
       ],
       "explanation": "未被优化部分占原总时间的比例是 1 - alpha。"
     },
     {
       "id": "csapp-ch1-f2",
       "type": "fill",
-      "title": "汇编阶段将汇编文本 .s 翻译为二进制可重定位目标文件后缀",
-      "code": "as hello.s -o hello.____",
+      "title": "汇编输出目标文件后缀",
+      "desc": "汇编阶段将汇编文本 .s 翻译为二进制可重定位目标文件的后缀名是？",
+      "question": "as hello.s -o hello.___",
       "blanks": [
-        {
-          "answer": "o",
-          "accepts": [
-            "o",
-            ".o"
-          ]
-        }
+        "o"
       ],
       "explanation": "Linux/ELF 工具链下可重定位目标文件默认扩展名为 .o。"
     },
     {
       "id": "csapp-ch1-f3",
       "type": "fill",
-      "title": "在同一套内存比特序列不触发 UB 转换类型为另一同宽类型",
-      "code": "uint32_t bits = std::____<uint32_t>(float_val);",
+      "title": "C17 合规位级解释",
+      "desc": "在 C17 中将 4 字节 float_val 的位表示无 UB 拷贝到 uint32_t bits 应调用标准函数？",
+      "question": "uint32_t bits; ___(&bits, &float_val, sizeof(bits));",
       "blanks": [
-        {
-          "answer": "bit_cast",
-          "accepts": [
-            "bit_cast"
-          ]
-        }
+        "memcpy"
       ],
-      "explanation": "std::bit_cast 体现 CSAPP 1.1“信息就是位 + 上下文”。"
+      "explanation": "memcpy 是 C17 合规且优化器可直接消除内存搬运的零成本位解释手段。"
     },
     {
       "id": "csapp-ch1-c1",
       "type": "code",
-      "title": "实现 Amdahl 定律与目标总加速比反推模块加速倍数",
+      "title": "实现 Amdahl 定律反推目标加速所需局部倍数",
       "desc": "实现 <code>double required_k(double alpha, double target_S)</code>：若程序占比 <code>alpha</code> 的部分需要把整体加速到 <code>target_S</code> 倍，计算这部分必须提速的倍数 <code>k</code>；若理论上不可能达到（<code>target_S &gt;= 1.0 / (1.0 - alpha)</code>），返回 <code>-1.0</code>。",
-      "starterCode": "double required_k(double alpha, double target_S) {\n    return -1.0;\n}",
+      "starterCode": "double required_k(double alpha, double target_S) {\n    (void)alpha; (void)target_S;\n    return -1.0;\n}",
       "solution": "double required_k(double alpha, double target_S) {\n    double rem = 1.0 - alpha;\n    double need_part = (1.0 / target_S) - rem;\n    if (need_part <= 1e-12) return -1.0;\n    return alpha / need_part;\n}",
-      "harness": "#include <cmath>\n#include <iostream>\nint main() {\n    double r0 = required_k(0.6, 2.0); // 1/2 - 0.4 = 0.1 -> k = 6.0\n    double r1 = required_k(0.5, 2.0); // limit=2.0 -> impossible -> -1\n    double r2 = required_k(0.8, 2.5); // 0.4 - 0.2 = 0.2 -> k = 4.0\n    std::cout << (std::fabs(r0 - 6.0) < 1e-6 ? \"@@CASE_PASS:0:6.0\" : \"@@CASE_FAIL:0:6.0|\" + std::to_string(r0)) << \"\\n\";\n    std::cout << (r1 < 0 ? \"@@CASE_PASS:1:-1\" : \"@@CASE_FAIL:1:-1|\" + std::to_string(r1)) << \"\\n\";\n    std::cout << (std::fabs(r2 - 4.0) < 1e-6 ? \"@@CASE_PASS:2:4.0\" : \"@@CASE_FAIL:2:4.0|\" + std::to_string(r2)) << \"\\n\";\n    return 0;\n}",
+      "harness": "#include <math.h>\n#include <stdio.h>\nint main(void) {\n    double r0 = required_k(0.6, 2.0);\n    double r1 = required_k(0.5, 2.0);\n    double r2 = required_k(0.8, 2.5);\n    printf(\"%s:0:%.2f\\n\", fabs(r0 - 6.0) < 1e-6 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", r0);\n    printf(\"%s:1:%.2f\\n\", r1 < 0.0 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", r1);\n    printf(\"%s:2:%.2f\\n\", fabs(r2 - 4.0) < 1e-6 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", r2);\n    return 0;\n}",
       "testLabels": [
         "alpha=0.6 目标2x -> k=6",
         "alpha=0.5 目标2x -> 不可达(-1)",
@@ -212,11 +203,11 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch1-c2",
       "type": "code",
-      "title": "计算单次调用的 CPI 与平均流水线耗时",
-      "desc": "给定某程序共执行 <code>N</code> 条指令、主频为 <code>freq_ghz</code> GHz、各指令类别比例与 CPI 对，实现 <code>double exec_ms(uint64_t N, double freq_ghz, double avg_cpi)</code> 返回执行毫秒数：<code>ms = (N * avg_cpi) / (freq_ghz * 1e6)</code>。",
-      "starterCode": "#include <cstdint>\n\ndouble exec_ms(uint64_t N, double freq_ghz, double avg_cpi) {\n    return 0.0;\n}",
-      "solution": "#include <cstdint>\n\ndouble exec_ms(uint64_t N, double freq_ghz, double avg_cpi) {\n    return (static_cast<double>(N) * avg_cpi) / (freq_ghz * 1e6);\n}",
-      "harness": "#include <cmath>\n#include <iostream>\nint main() {\n    double r0 = exec_ms(1'000'000'000ULL, 4.0, 1.2); // 1e9 * 1.2 / 4e6 = 300.0 ms\n    double r1 = exec_ms(500'000'000ULL, 2.5, 2.0);   // 5e8 * 2 / 2.5e6 = 400.0 ms\n    std::cout << (std::fabs(r0 - 300.0) < 1e-6 ? \"@@CASE_PASS:0:300.0\" : \"@@CASE_FAIL:0:300.0|\" + std::to_string(r0)) << \"\\n\";\n    std::cout << (std::fabs(r1 - 400.0) < 1e-6 ? \"@@CASE_PASS:1:400.0\" : \"@@CASE_FAIL:1:400.0|\" + std::to_string(r1)) << \"\\n\";\n    return 0;\n}",
+      "title": "计算单次程序调用的平均执行耗时",
+      "desc": "给定执行总指令数 <code>N</code>、主频 <code>freq_ghz</code> GHz、平均 CPI <code>avg_cpi</code>，实现 <code>double exec_ms(uint64_t N, double freq_ghz, double avg_cpi)</code> 返回耗时毫秒数：<code>(N * avg_cpi) / (freq_ghz * 1e6)</code>。",
+      "starterCode": "#include <stdint.h>\n\ndouble exec_ms(uint64_t N, double freq_ghz, double avg_cpi) {\n    (void)N; (void)freq_ghz; (void)avg_cpi;\n    return 0.0;\n}",
+      "solution": "#include <stdint.h>\n\ndouble exec_ms(uint64_t N, double freq_ghz, double avg_cpi) {\n    return ((double)N * avg_cpi) / (freq_ghz * 1e6);\n}",
+      "harness": "#include <math.h>\n#include <stdio.h>\nint main(void) {\n    double r0 = exec_ms(1000000000ULL, 4.0, 1.2);\n    double r1 = exec_ms(500000000ULL, 2.5, 2.0);\n    printf(\"%s:0:%.1f\\n\", fabs(r0 - 300.0) < 1e-6 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", r0);\n    printf(\"%s:1:%.1f\\n\", fabs(r1 - 400.0) < 1e-6 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", r1);\n    return 0;\n}",
       "testLabels": [
         "1e9 指令 @4GHz CPI=1.2 -> 300ms",
         "5e8 指令 @2.5GHz CPI=2.0 -> 400ms"

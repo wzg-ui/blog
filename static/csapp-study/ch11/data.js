@@ -1,11 +1,11 @@
 window.COURSE_CHAPTER = {
-  "lang": "cpp",
+  "lang": "c",
   "chapterKey": "csapp-ch11",
   "chapterNum": "CSAPP · 第 11 章",
   "title": "网络编程（字节序与 HTTP 状态机）",
   "prev": {
     "dir": "ch10",
-    "label": "第 10 章 · 系统级 I/O（三级文件表与 RIO）"
+    "label": "第 10 章 · 系统级 I/O（文件表与 RIO）"
   },
   "next": {
     "dir": "ch12",
@@ -15,25 +15,25 @@ window.COURSE_CHAPTER = {
     {
       "id": "net-byteorder",
       "title": "网络字节序（Big-Endian）与 IPv4 位运算",
-      "lead": "TCP/IP 协议栈规定网络字节序永远是大端序；主机端发送前调用 htonl/htons，接收后调用 ntohl/ntohs。",
+      "lead": "网络线协议永远采用大端字节序；主机端发送前转大端。",
       "blocks": [
         {
           "type": "code",
-          "name": "csapp_ch11_netorder.cpp",
-          "code": "#include <bit>\n#include <cstdint>\n#include <iostream>\n\nconstexpr uint32_t my_htonl(uint32_t hostlong) {\n    if constexpr (std::endian::native == std::endian::little) {\n        return ((hostlong & 0x000000FFu) << 24) |\n               ((hostlong & 0x0000FF00u) << 8)  |\n               ((hostlong & 0x00FF0000u) >> 8)  |\n               ((hostlong & 0xFF000000u) >> 24);\n    } else {\n        return hostlong;\n    }\n}\n\nint main() {\n    uint32_t ip = (192u << 24) | (168u << 16) | (1u << 8) | 10u; // 192.168.1.10\n    uint32_t net = my_htonl(ip);\n    std::cout << \"host=0x\" << std::hex << ip << \" net_be=0x\" << net << '\\n';\n    return 0;\n}",
+          "name": "csapp_ch11_netorder.c",
+          "code": "#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nstatic uint32_t my_htonl(uint32_t hostlong) {\n    uint16_t probe = 1;\n    uint8_t low;\n    memcpy(&low, &probe, 1);\n    if (low == 1) {\n        return ((hostlong & 0x000000FFu) << 24) |\n               ((hostlong & 0x0000FF00u) << 8)  |\n               ((hostlong & 0x00FF0000u) >> 8)  |\n               ((hostlong & 0xFF000000u) >> 24);\n    }\n    return hostlong;\n}\n\nint main(void) {\n    uint32_t ip = (192u << 24) | (168u << 16) | (1u << 8) | 10u;\n    printf(\"host=0x%x net_be=0x%x\\n\", ip, my_htonl(ip));\n    return 0;\n}",
           "expected": "host=0xc0a8010a net_be=0xa01a8c0"
         }
       ]
     },
     {
       "id": "tiny-http",
-      "title": "HTTP/1.1 请求解析与 Tiny Web 响应构造",
-      "lead": "HTTP 请求由「请求行（Method URI Version）+ 零至多个 Key: Value 头 + 空行（\\r\\n）+ 可选消息体」组成。",
+      "title": "HTTP/1.1 请求行解析与 Content-Length 扫描",
+      "lead": "纯 C 无拷贝切片指针解析 HTTP 请求头直到空行 \\r\\n。",
       "blocks": [
         {
           "type": "code",
-          "name": "csapp_ch11_http_parser.cpp",
-          "code": "#include <iostream>\n#include <string>\n#include <string_view>\n\nstruct HttpReq { std::string method, path, version; int content_len{0}; };\n\nHttpReq parse_http(std::string_view raw) {\n    HttpReq r;\n    size_t line_end = raw.find(\"\\r\\n\");\n    std::string_view req_line = raw.substr(0, line_end);\n    size_t s1 = req_line.find(' ');\n    size_t s2 = req_line.find(' ', s1 + 1);\n    r.method = std::string(req_line.substr(0, s1));\n    r.path = std::string(req_line.substr(s1 + 1, s2 - s1 - 1));\n    r.version = std::string(req_line.substr(s2 + 1));\n\n    size_t pos = line_end + 2;\n    while (pos < raw.size()) {\n        size_t nxt = raw.find(\"\\r\\n\", pos);\n        if (nxt == std::string_view::npos || nxt == pos) break; // 空行结束头部\n        std::string_view hdr = raw.substr(pos, nxt - pos);\n        if (hdr.starts_with(\"Content-Length: \")) {\n            r.content_len = std::stoi(std::string(hdr.substr(16)));\n        }\n        pos = nxt + 2;\n    }\n    return r;\n}\n\nint main() {\n    auto req = parse_http(\"POST /cgi-bin/adder HTTP/1.1\\r\\nHost: localhost\\r\\nContent-Length: 18\\r\\n\\r\\n\");\n    std::cout << req.method << \" \" << req.path << \" len=\" << req.content_len << '\\n';\n    return 0;\n}",
+          "name": "csapp_ch11_http_parser.c",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct { char method[16], path[64]; int content_len; } HttpReq;\n\nstatic HttpReq parse_http(const char *raw) {\n    HttpReq r = {{0}, {0}, 0};\n    const char *eol = strstr(raw, \"\\r\\n\");\n    if (!eol) return r;\n    const char *sp1 = memchr(raw, ' ', (size_t)(eol - raw));\n    const char *sp2 = sp1 ? memchr(sp1 + 1, ' ', (size_t)(eol - (sp1 + 1))) : NULL;\n    if (sp1 && sp2) {\n        size_t mlen = (size_t)(sp1 - raw);\n        size_t plen = (size_t)(sp2 - (sp1 + 1));\n        if (mlen < sizeof(r.method)) { memcpy(r.method, raw, mlen); r.method[mlen] = '\\0'; }\n        if (plen < sizeof(r.path)) { memcpy(r.path, sp1 + 1, plen); r.path[plen] = '\\0'; }\n    }\n    const char *p = eol + 2;\n    while (*p) {\n        const char *nxt = strstr(p, \"\\r\\n\");\n        if (!nxt || nxt == p) break;\n        if (strncmp(p, \"Content-Length: \", 16) == 0) {\n            r.content_len = atoi(p + 16);\n        }\n        p = nxt + 2;\n    }\n    return r;\n}\n\nint main(void) {\n    HttpReq req = parse_http(\"POST /cgi-bin/adder HTTP/1.1\\r\\nHost: localhost\\r\\nContent-Length: 18\\r\\n\\r\\n\");\n    printf(\"%s %s len=%d\\n\", req.method, req.path, req.content_len);\n    return 0;\n}",
           "expected": "POST /cgi-bin/adder len=18"
         }
       ]
@@ -41,26 +41,20 @@ window.COURSE_CHAPTER = {
     {
       "id": "pitfalls",
       "title": "CSAPP 第 11 章避坑总结",
-      "lead": "网络编程与协议边界常见盲点。",
+      "lead": "网络字节流常见失误。",
       "blocks": [
         {
           "type": "tip",
           "kind": "danger",
-          "title": "跨机器直接发送未转大端字节序的内存结构体",
-          "body": "不仅大小端不同，不同编译器结构体的 padding 也不一样！网络线协议必须逐字段做显式大端编解码。"
-        },
-        {
-          "type": "tip",
-          "kind": "warn",
-          "title": "把 TCP 当成有边界的数据报（以为 send 一次对方 recv 一次就完整）",
-          "body": "TCP 是纯字节流（Byte Stream），可能发生粘包或半包，必须依靠长度前缀、分隔符（如 HTTP <code>\\r\\n\\r\\n</code>）与状态机拆包。"
+          "title": "禁止直接把带 padding 的结构体裸传给 send()",
+          "body": "必须逐字段显式转成网络大端序写入紧凑字节流缓冲区。"
         }
       ]
     },
     {
       "id": "exercises",
       "title": "本节练习",
-      "lead": "4 道选择题 + 3 道填空题 + 2 道在线编译判题编程题，全部通过即掌握本章底层原理与 C++ 仿真实现。",
+      "lead": "4 道选择题 + 3 道填空题 + 2 道在线 C17 编译判题编程题，全部通过即掌握本章底层原理与 C 仿真实现。",
       "isExercise": true
     }
   ],
@@ -68,128 +62,120 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch11-q1",
       "type": "chooser",
-      "title": "TCP/IP 规定网络字节序统一采用哪种字节序？",
+      "title": "网络字节序标准",
+      "desc": "TCP/IP 协议栈规定网络线协议统一采用？",
       "options": [
-        "小端序（Little-Endian）",
+        "小端序",
         "大端序（Big-Endian）",
-        "由客户端决定",
-        "由路由器动态协商"
+        "客户端决定",
+        "路由动态协商"
       ],
       "answer": 1,
-      "explanation": "网络字节序永远是大端序，高位字节处于低内存/先发字节位置。"
+      "explanation": "高位字节排在低位置即网络大端。"
     },
     {
       "id": "csapp-ch11-q2",
       "type": "chooser",
-      "title": "HTTP/1.1 协议规定如何判定请求头（Request Headers）已经彻底结束？",
+      "title": "HTTP 请求头结束标志",
+      "desc": "HTTP/1.1 如何标识请求头部结束？",
       "options": [
-        "遇到第一个分号",
-        "遇到单独一个空行（即连续两个 CRLF：\\r\\n\\r\\n）",
-        "固定读取 512 字节",
-        "等待客户端 FIN 关闭"
+        "遇到分号",
+        "遇到单独空行（连续 \\r\\n\\r\\n）",
+        "固定 512 字节",
+        "等待 FIN"
       ],
       "answer": 1,
-      "explanation": "空行标志着首部与可选 Body 之间的分界。"
+      "explanation": "空行划分 Headers 与 Body。"
     },
     {
       "id": "csapp-ch11-q3",
       "type": "chooser",
-      "title": "Tiny Web Server 如何区分静态内容服务与动态内容（CGI）服务？",
+      "title": "Tiny Web 路由区分",
+      "desc": "Tiny Web Server 如何区分静态内容与动态 CGI？",
       "options": [
-        "看请求端口",
-        "检查请求 URI 是否包含特定前缀（如 cgi-bin）或查询参数分隔符 ?",
-        "只能用 POST 请求动态",
-        "由 DNS 决定"
+        "看端口号",
+        "检查 URI 是否包含 cgi-bin",
+        "仅靠 POST",
+        "DNS 决定"
       ],
       "answer": 1,
-      "explanation": "CSAPP Ch11 Tiny Web 通过 parse_uri 将 /cgi-bin/ 下的请求交给子进程 CGI 执行，其余直接 mmap 静态文件返回。"
+      "explanation": "包含 cgi-bin 的路径交给 CGI 子进程执行。"
     },
     {
       "id": "csapp-ch11-q4",
       "type": "chooser",
-      "title": "主机端（x86-64 小端）若直接把 uint16_t port = 8080 传进 sockaddr_in.sin_port 而不调 htons(8080)，连接目标实际监听的端口会变成？",
+      "title": "忘调 htons 监听错误端口",
+      "desc": "小端机上不调 htons(8080) 直接传 8080（0x1F90）给 sin_port，实际监听端口是？",
       "options": [
-        "仍是 8080",
-        "字节翻转后的错误端口（0x1F90 变为 0x901F = 36895）",
+        "8080",
+        "字节反转的 0x901F (36895)",
         "0",
-        "编译报错"
+        "编译错误"
       ],
       "answer": 1,
-      "explanation": "8080=0x1F90，小端内存中为 90 1F，当作网络大端解析就成了 0x901F=36895。"
+      "explanation": "小端内存中低字节 0x90 在前，被当成网络大端高字节。"
     },
     {
       "id": "csapp-ch11-f1",
       "type": "fill",
-      "title": "将 16 位无符号端口号从主机字节序转为网络字节序",
-      "code": "addr.sin_port = ____(8080);",
+      "title": "16 位主机转网络字节序",
+      "desc": "将 16 位端口号转为网络大端的 POSIX 函数是？",
+      "question": "addr.sin_port = ___(8080);",
       "blanks": [
-        {
-          "answer": "htons",
-          "accepts": [
-            "htons"
-          ]
-        }
+        "htons"
       ],
-      "explanation": "htons = host to network short (16-bit)；htonl 对应 32 位。"
+      "explanation": "htons = host to network short。"
     },
     {
       "id": "csapp-ch11-f2",
       "type": "fill",
-      "title": "HTTP 协议每行标准行结束符（回车 + 换行）",
-      "code": "size_t crlf = raw.find(\"____\");",
+      "title": "HTTP 行界定符",
+      "desc": "HTTP/1.1 标准每行末尾控制符转义串是？",
+      "question": "const char *eol = strstr(raw, \"___\");",
       "blanks": [
-        {
-          "answer": "\\r\\n",
-          "accepts": [
-            "\\r\\n"
-          ]
-        }
+        "\\r\\n"
       ],
-      "explanation": "HTTP/1.1 RFC 严格规定 CRLF (\\r\\n) 作为行界定符。"
+      "explanation": "CRLF (\\r\\n) 是 HTTP 规范行分隔符。"
     },
     {
       "id": "csapp-ch11-f3",
       "type": "fill",
-      "title": "IPv4 /24 子网掩码对应的十六进制 32 位值",
-      "code": "constexpr uint32_t kMask24 = ____u;",
+      "title": "/24 IPv4 子网掩码",
+      "desc": "填写高 24 位全 1 的十六进制常量。",
+      "question": "uint32_t mask24 = ___u;",
       "blanks": [
-        {
-          "answer": "0xFFFFFF00",
-          "accepts": [
-            "0xFFFFFF00",
-            "0xffffff00"
-          ]
-        }
+        "0xFFFFFF00",
+        "0xffffff00"
       ],
-      "explanation": "高 24 位全 1、低 8 位全 0 即 255.255.255.0。"
+      "explanation": "高 24 位全 1 即 255.255.255.0。"
     },
     {
       "id": "csapp-ch11-c1",
       "type": "code",
-      "title": "实现 IPv4 字符串解析与 CIDR 子网匹配器",
-      "desc": "实现 <code>bool ip_in_cidr(uint32_t ip, uint32_t net_ip, int prefix_len)</code>：按主机序 32 位 IPv4 地址判断 <code>ip</code> 是否属于 <code>net_ip/prefix_len</code> 网段（注意处理 <code>prefix_len == 0</code> 时 <code>uint32_t &lt;&lt; 32</code> 是 C++ 未定义行为，须特判！）。",
-      "starterCode": "#include <cstdint>\n\nbool ip_in_cidr(uint32_t ip, uint32_t net_ip, int prefix_len) {\n    return false;\n}",
-      "solution": "#include <cstdint>\n\nbool ip_in_cidr(uint32_t ip, uint32_t net_ip, int prefix_len) {\n    if (prefix_len <= 0) return true;\n    if (prefix_len >= 32) return ip == net_ip;\n    uint32_t mask = ~((uint32_t{1} << (32 - prefix_len)) - 1u);\n    return (ip & mask) == (net_ip & mask);\n}",
-      "harness": "#include <iostream>\nint main() {\n    auto mk = [](uint32_t a, uint32_t b, uint32_t c, uint32_t d) {\n        return (a << 24) | (b << 16) | (c << 8) | d;\n    };\n    bool c0 = ip_in_cidr(mk(192,168,1,55), mk(192,168,1,0), 24);\n    bool c1 = !ip_in_cidr(mk(192,168,2,1), mk(192,168,1,0), 24);\n    bool c2 = ip_in_cidr(mk(10,0,0,1), mk(0,0,0,0), 0);\n    bool c3 = ip_in_cidr(mk(8,8,8,8), mk(8,8,8,8), 32);\n    std::cout << (c0 && c1 ? \"@@CASE_PASS:0:cidr_24\" : \"@@CASE_FAIL:0:cidr_24|err\") << \"\\n\";\n    std::cout << (c2 && c3 ? \"@@CASE_PASS:1:edge_0_32\" : \"@@CASE_FAIL:1:edge_0_32|err\") << \"\\n\";\n    return 0;\n}",
+      "title": "实现无移位 UB 的 CIDR 子网匹配",
+      "desc": "实现 <code>bool ip_in_cidr(uint32_t ip, uint32_t net_ip, int prefix_len)</code>（主机序 32 位地址，妥善处理 <code>prefix_len == 0</code> 和 <code>32</code> 避免左移 32 位 UB）。",
+      "starterCode": "#include <stdbool.h>\n#include <stdint.h>\n\nbool ip_in_cidr(uint32_t ip, uint32_t net_ip, int prefix_len) {\n    (void)ip; (void)net_ip; (void)prefix_len;\n    return false;\n}",
+      "solution": "#include <stdbool.h>\n#include <stdint.h>\n\nbool ip_in_cidr(uint32_t ip, uint32_t net_ip, int prefix_len) {\n    if (prefix_len <= 0) return true;\n    if (prefix_len >= 32) return ip == net_ip;\n    uint32_t mask = ~((1u << (32 - prefix_len)) - 1u);\n    return (ip & mask) == (net_ip & mask);\n}",
+      "harness": "#include <stdio.h>\nstatic uint32_t mk(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {\n    return (a << 24) | (b << 16) | (c << 8) | d;\n}\nint main(void) {\n    int c0 = ip_in_cidr(mk(192,168,1,55), mk(192,168,1,0), 24) && !ip_in_cidr(mk(192,168,2,1), mk(192,168,1,0), 24);\n    int c1 = ip_in_cidr(mk(10,0,0,1), mk(0,0,0,0), 0) && ip_in_cidr(mk(8,8,8,8), mk(8,8,8,8), 32);\n    printf(\"%s:0:%s\\n\", c0 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", c0 ? \"cidr_24\" : \"err|ok\");\n    printf(\"%s:1:%s\\n\", c1 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", c1 ? \"edge_0_32\" : \"err|ok\");\n    return 0;\n}",
       "testLabels": [
         "/24 网段匹配",
         "/0 与 /32 边界无移位 UB"
       ],
-      "explanation": "避免对 32 位无符号数移位 32 位是 C/C++ 网络位运算必须时刻警醒的 UB 防线。"
+      "explanation": "先特判 <=0 与 >=32 彻底消除 uint32_t << 32 UB。"
     },
     {
       "id": "csapp-ch11-c2",
       "type": "code",
-      "title": "实现 Tiny Web URI 解析器（拆分静态路径与 CGI 参数）",
-      "desc": "实现 <code>struct UriInfo { bool is_dynamic; std::string path; std::string query; }; UriInfo tiny_parse_uri(std::string_view uri)</code>：若 <code>uri</code> 包含 <code>\"cgi-bin\"</code> 则 <code>is_dynamic = true</code>，否则 <code>false</code>；若含 <code>'?'</code> 则拆分其左右为 <code>path</code> 与 <code>query</code>（不含 <code>'?'</code>）。",
-      "starterCode": "#include <string>\n#include <string_view>\n\nstruct UriInfo {\n    bool is_dynamic;\n    std::string path;\n    std::string query;\n};\n\nUriInfo tiny_parse_uri(std::string_view uri) {\n    return {false, \"\", \"\"};\n}",
-      "solution": "#include <string>\n#include <string_view>\n\nstruct UriInfo {\n    bool is_dynamic;\n    std::string path;\n    std::string query;\n};\n\nUriInfo tiny_parse_uri(std::string_view uri) {\n    bool dyn = uri.find(\"cgi-bin\") != std::string_view::npos;\n    size_t q = uri.find('?');\n    if (q == std::string_view::npos) {\n        return {dyn, std::string(uri), \"\"};\n    }\n    return {dyn, std::string(uri.substr(0, q)), std::string(uri.substr(q + 1))};\n}",
-      "harness": "#include <iostream>\nint main() {\n    auto u0 = tiny_parse_uri(\"/index.html\");\n    auto u1 = tiny_parse_uri(\"/cgi-bin/adder?15&27\");\n    bool ok0 = !u0.is_dynamic && u0.path == \"/index.html\" && u0.query.empty();\n    bool ok1 = u1.is_dynamic && u1.path == \"/cgi-bin/adder\" && u1.query == \"15&27\";\n    std::cout << (ok0 ? \"@@CASE_PASS:0:static\" : \"@@CASE_FAIL:0:static|err\") << \"\\n\";\n    std::cout << (ok1 ? \"@@CASE_PASS:1:dynamic\" : \"@@CASE_FAIL:1:dynamic|err\") << \"\\n\";\n    return 0;\n}",
+      "title": "实现 Tiny Web URI 解析器（C17）",
+      "desc": "给定 <code>struct UriInfo { bool is_dynamic; char path[64]; char query[64]; };</code>，实现 <code>struct UriInfo tiny_parse_uri(const char *uri)</code>：含 <code>\"cgi-bin\"</code> 置 <code>is_dynamic = true</code>；按 <code>'?'</code> 拆分 <code>path</code> 与 <code>query</code>。",
+      "starterCode": "#include <stdbool.h>\n\nstruct UriInfo {\n    bool is_dynamic;\n    char path[64];\n    char query[64];\n};\n\nstruct UriInfo tiny_parse_uri(const char *uri) {\n    struct UriInfo u = {false, {0}, {0}};\n    (void)uri;\n    return u;\n}",
+      "solution": "#include <stdbool.h>\n#include <stddef.h>\n#include <string.h>\n\nstruct UriInfo {\n    bool is_dynamic;\n    char path[64];\n    char query[64];\n};\n\nstruct UriInfo tiny_parse_uri(const char *uri) {\n    struct UriInfo u = {false, {0}, {0}};\n    if (!uri) return u;\n    u.is_dynamic = (strstr(uri, \"cgi-bin\") != NULL);\n    const char *q = strchr(uri, '?');\n    if (!q) {\n        size_t len = strlen(uri);\n        if (len >= sizeof(u.path)) len = sizeof(u.path) - 1;\n        memcpy(u.path, uri, len);\n        return u;\n    }\n    size_t plen = (size_t)(q - uri);\n    if (plen >= sizeof(u.path)) plen = sizeof(u.path) - 1;\n    memcpy(u.path, uri, plen);\n    size_t qlen = strlen(q + 1);\n    if (qlen >= sizeof(u.query)) qlen = sizeof(u.query) - 1;\n    memcpy(u.query, q + 1, qlen);\n    return u;\n}",
+      "harness": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    struct UriInfo u0 = tiny_parse_uri(\"/index.html\");\n    struct UriInfo u1 = tiny_parse_uri(\"/cgi-bin/adder?15&27\");\n    int ok0 = !u0.is_dynamic && strcmp(u0.path, \"/index.html\") == 0 && u0.query[0] == '\\0';\n    int ok1 = u1.is_dynamic && strcmp(u1.path, \"/cgi-bin/adder\") == 0 && strcmp(u1.query, \"15&27\") == 0;\n    printf(\"%s:0:%s\\n\", ok0 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", u0.path);\n    printf(\"%s:1:%s\\n\", ok1 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", u1.query);\n    return 0;\n}",
       "testLabels": [
         "静态路径 /index.html",
         "动态 CGI /cgi-bin/adder?15&27"
       ],
-      "explanation": "精准还原 CSAPP 11.6 Tiny Web parse_uri 对静态/动态请求的路由区分。"
+      "explanation": "用 strchr 与指针差做无堆分配有界拷贝。"
     }
   ]
 };

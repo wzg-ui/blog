@@ -1,5 +1,5 @@
 window.COURSE_CHAPTER = {
-  "lang": "cpp",
+  "lang": "c",
   "chapterKey": "csapp-ch10",
   "chapterNum": "CSAPP · 第 10 章",
   "title": "系统级 I/O（文件表与 RIO）",
@@ -14,42 +14,42 @@ window.COURSE_CHAPTER = {
   "sections": [
     {
       "id": "fd-tables-rio",
-      "title": "内核三级文件表与 RIO（Robust I/O）短读处理",
-      "lead": "网络套接字或管道一次 read() 常遇到不足值（Short Count）。RIO 用内部 8KB 缓冲区把每次系统调用批读进来，上层调 readlineb/readnb 只管要整数或整行。",
+      "title": "内核三级文件表与 RIO 缓冲短读处理",
+      "lead": "fork 与 dup2 共享打开文件表项中的当前偏移量 pos，而 RIO 用内部缓冲区摊薄 read() 系统调用。",
       "blocks": [
         {
           "type": "table",
           "headers": [
             "内核表层级",
-            "所有权归属",
+            "所有权",
             "核心字段",
-            "fork/dup2 共享关系"
+            "dup2/fork 共享语义"
           ],
           "rows": [
             [
-              "描述符表 (Descriptor Table)",
-              "每个进程独立一份",
-              "fd 指针 -> 打开文件表项",
-              "<code>fork</code> 拷贝份但指向同一打开表；<code>dup2(old, new)</code> 改指针"
+              "描述符表",
+              "进程私有",
+              "fd -> 打开文件表项",
+              "fork 复制；dup2 改写槽位指向"
             ],
             [
-              "打开文件表 (Open File Table)",
-              "全系统进程共享",
-              "当前文件偏移 <code>pos</code>、访问模式、引用计数",
-              "父子进程 / <code>dup2</code> <strong>共享同一个偏移量</strong>！"
+              "打开文件表",
+              "内核全局共享",
+              "偏移量 pos、引用计数",
+              "父子/dup2 共享同一 pos"
             ],
             [
               "v-node 表",
-              "全系统唯一",
-              "文件元信息（stat size/type/权限）",
-              "各自独立 <code>open</code> 两次仍指向同一 v-node"
+              "内核唯一",
+              "文件元信息与类型",
+              "各自 open 也指向同一 v-node"
             ]
           ]
         },
         {
           "type": "code",
-          "name": "csapp_ch10_rio_mem.cpp",
-          "code": "#include <algorithm>\n#include <cstring>\n#include <iostream>\n#include <string>\n#include <vector>\n\n// 模拟底层每次最多吐 max_chunk 字节（制造网络/管道 Short Count）的 RIO 缓冲器\nstruct MockStream {\n    std::string data;\n    size_t pos{0};\n    size_t max_chunk{3};\n\n    int read_raw(char* dst, size_t n) {\n        if (pos >= data.size()) return 0;\n        size_t take = std::min({n, max_chunk, data.size() - pos});\n        std::memcpy(dst, data.data() + pos, take);\n        pos += take;\n        return static_cast<int>(take);\n    }\n};\n\nclass RioReader {\n    MockStream& stream_;\n    std::vector<char> buf_;\n    size_t head_{0}, tail_{0};\n\n    bool refill() {\n        head_ = 0;\n        int n = stream_.read_raw(buf_.data(), buf_.size());\n        if (n <= 0) { tail_ = 0; return false; }\n        tail_ = static_cast<size_t>(n);\n        return true;\n    }\npublic:\n    RioReader(MockStream& s, size_t cap = 16) : stream_(s), buf_(cap) {}\n\n    bool readline(std::string& out) {\n        out.clear();\n        while (true) {\n            if (head_ == tail_ && !refill()) return !out.empty();\n            char c = buf_[head_++];\n            out.push_back(c);\n            if (c == '\\n') return true;\n        }\n    }\n};\n\nint main() {\n    MockStream raw{\"GET /index.html\\nHost: piemm.net\\n\", 0, 3}; // 每次仅吐 3B 制造短读\n    RioReader rio(raw, 8);\n    std::string line;\n    while (rio.readline(line)) {\n        if (!line.empty() && line.back() == '\\n') line.pop_back();\n        std::cout << \"[\" << line << \"]\\n\";\n    }\n    return 0;\n}",
+          "name": "csapp_ch10_rio_mem.c",
+          "code": "#include <stdbool.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <string.h>\n\ntypedef struct { const char *data; size_t len; size_t pos; size_t max_chunk; } MockStream;\n\nstatic int read_raw(MockStream *s, char *dst, size_t n) {\n    if (s->pos >= s->len) return 0;\n    size_t avail = s->len - s->pos;\n    size_t take = n < avail ? n : avail;\n    if (take > s->max_chunk) take = s->max_chunk;\n    memcpy(dst, s->data + s->pos, take);\n    s->pos += take;\n    return (int)take;\n}\n\ntypedef struct { MockStream *stream; char buf[8]; size_t head, tail; } RioReader;\n\nstatic bool rio_refill(RioReader *r) {\n    r->head = 0;\n    int n = read_raw(r->stream, r->buf, sizeof(r->buf));\n    if (n <= 0) { r->tail = 0; return false; }\n    r->tail = (size_t)n;\n    return true;\n}\n\nstatic size_t rio_readline(RioReader *r, char *out, size_t cap) {\n    size_t i = 0;\n    while (i + 1 < cap) {\n        if (r->head == r->tail && !rio_refill(r)) break;\n        char c = r->buf[r->head++];\n        if (c == '\\n') break;\n        out[i++] = c;\n    }\n    out[i] = '\\0';\n    return i;\n}\n\nint main(void) {\n    const char *raw_str = \"GET /index.html\\nHost: piemm.net\\n\";\n    MockStream ms = { raw_str, strlen(raw_str), 0, 3 };\n    RioReader rio = { &ms, {0}, 0, 0 };\n    char line[64];\n    while (rio_readline(&rio, line, sizeof(line)) > 0) {\n        printf(\"[%s]\\n\", line);\n    }\n    return 0;\n}",
           "expected": "[GET /index.html]\n[Host: piemm.net]"
         }
       ]
@@ -57,26 +57,20 @@ window.COURSE_CHAPTER = {
     {
       "id": "pitfalls",
       "title": "CSAPP 第 10 章避坑总结",
-      "lead": "系统级 I/O 常见翻车现场。",
+      "lead": "系统 I/O 常见翻车现场。",
       "blocks": [
         {
           "type": "tip",
           "kind": "danger",
-          "title": "混用 C 标准库的 FILE*（fread/fgets）与裸系统调用 fd 在同一 socket 上",
-          "body": "<code>FILE*</code> 有自己的用户态缓存，会导致读指针和内核 fd 偏移量错位！网络 socket 应统一用无缓冲/自有缓冲（如 RIO）。"
-        },
-        {
-          "type": "tip",
-          "kind": "warn",
-          "title": "把 read 返回小于请求长度误判为到达 EOF",
-          "body": "只有 <code>read()</code> 明确返回 <code>0</code> 才是 EOF；返回 <code>1..n-1</code> 往往是管道/TCP 分片引起的短读（Short Count），必须循环补读。"
+          "title": "混用 FILE* 与裸 fd 造成读写偏移错位",
+          "body": "网络 socket 上绝对不要用 <code>fread/fgets</code> 等标准 I/O 缓冲流与裸 fd 混操，统一采用 RIO 循环读写。"
         }
       ]
     },
     {
       "id": "exercises",
       "title": "本节练习",
-      "lead": "4 道选择题 + 3 道填空题 + 2 道在线编译判题编程题，全部通过即掌握本章底层原理与 C++ 仿真实现。",
+      "lead": "4 道选择题 + 3 道填空题 + 2 道在线 C17 编译判题编程题，全部通过即掌握本章底层原理与 C 仿真实现。",
       "isExercise": true
     }
   ],
@@ -84,127 +78,119 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch10-q1",
       "type": "chooser",
-      "title": "执行 `dup2(fd1, fd2)` 重定向后，两个描述符之间最核心的内核共享语义是？",
+      "title": "dup2 内核共享语义",
+      "desc": "执行 <code>dup2(fd1, fd2)</code> 重定向后，两个描述符最核心的共享语义是？",
       "options": [
-        "各自拥有独立的文件读写偏移位置",
-        "指向同一个打开文件表项，因此共享同一当前文件位置（读写其中之一会推进另一个的位置）",
-        "会复制出一份新的磁盘文件",
-        "关闭 fd1 会立刻导致 fd2 不可读"
+        "各自独立的文件读写偏移",
+        "指向同一个打开文件表项，因此共享同一个当前偏移 pos",
+        "复制出一份新磁盘文件",
+        "关闭 fd1 导致 fd2 不可读"
       ],
       "answer": 1,
-      "explanation": "dup2 让描述符表的两个槽位指向同一 Open File Table 条目（refcnt +1），共享 pos 与访问标志。"
+      "explanation": "Open File Table 表项记录文件当前偏移与引用计数。"
     },
     {
       "id": "csapp-ch10-q2",
       "type": "chooser",
-      "title": "读取网络 TCP 套接字时，调用 `read(fd, buf, 1024)` 只返回 120 字节代表什么？",
+      "title": "短读（Short Count）处理",
+      "desc": "从 TCP 套接字 <code>read(fd, buf, 1024)</code> 只返回 120 字节说明什么？",
       "options": [
-        "连接已经彻底关闭",
-        "发生不足值（Short Count）：当前内核接收缓冲区只有 120 字节，后续数据可能还在路上，需循环读取",
+        "连接彻底关闭",
+        "发生短读：当前缓冲区只有 120B，其余在路上，须循环补读",
         "文件已损坏",
-        "操作系统有 Bug"
+        "系统故障"
       ],
       "answer": 1,
-      "explanation": "流式套接字不保证一次系统调用凑齐请求长度，CSAPP rio_readn 通过循环积累直到读满 n 字节或遇到真正 EOF(0)。"
+      "explanation": "只有返回 0 才是真正的对端 EOF。"
     },
     {
       "id": "csapp-ch10-q3",
       "type": "chooser",
-      "title": "RIO 带缓冲版本 `rio_readlineb` 为什么比在每读 1 字节就调用一次系统调用 `read(fd, &c, 1)` 快几个数量级？",
+      "title": "RIO 缓冲机制性能优势",
+      "desc": "为什么 <code>rio_readlineb</code> 比逐字节调 <code>read(fd, &c, 1)</code> 快几个数量级？",
       "options": [
-        "省去了内核 TCP 校验和",
-        "每次用 read() 批量预拉入内部缓冲区，用户态逐字符扫描零系统调用开销",
-        "使用了多进程",
-        "绕过了操作系统权限检查"
+        "绕过校验和",
+        "批读进用户态缓冲区，后续逐字节扫描零系统调用切换开销",
+        "使用多线程",
+        "跳过权限检查"
       ],
       "answer": 1,
-      "explanation": "用户态/内核态上下文切换成本极高，缓冲 I/O 把系统调用摊薄到每数千字节一次。"
+      "explanation": "用户态/内核态切换昂贵，缓冲 I/O 大幅摊薄了系统调用频率。"
     },
     {
       "id": "csapp-ch10-q4",
       "type": "chooser",
-      "title": "父进程打开文件后调用 fork()，随后父子进程均向该 fd 写入内容，结果会？",
+      "title": "fork 后父子写同一打开文件",
+      "desc": "父进程 open 文件后 fork()，父子分别往该 fd 写入内容的结果？",
       "options": [
-        "必定互相覆盖文件开头",
-        "由于共享同一个打开文件表项偏移量，写入指针原子推进并追加在一起（虽然写序交替取决于调度）",
-        "子进程写入报错 EBADF",
+        "互相覆盖开头",
+        "因共享打开文件表项，pos 原子推进并依次写入（交替顺序看调度）",
+        "子进程报错",
         "自动合并去重"
       ],
       "answer": 1,
-      "explanation": "fork 继承描述符指向同一打开文件表项，因此文件 pos 是共享的。"
+      "explanation": "父子进程描述符指向同一打开文件表项。"
     },
     {
       "id": "csapp-ch10-f1",
       "type": "fill",
-      "title": "当且仅当 read() 系统调用返回什么整数时才确定遇到文件/对端 EOF",
-      "code": "if (nread == ____) break; // True EOF",
+      "title": "read() 到达 EOF 返回值",
+      "desc": "唯一代表对端关闭/文件结尾的 read 返回值为？",
+      "question": "if (nread == ___) break;",
       "blanks": [
-        {
-          "answer": "0",
-          "accepts": [
-            "0"
-          ]
-        }
+        "0"
       ],
-      "explanation": "返回值 <0 为错误（如 EINTR 可重入），>0 为本次读取字节数，==0 才是真 EOF。"
+      "explanation": ">0 为读取字节数，<0 为错误（如 EINTR），==0 为 EOF。"
     },
     {
       "id": "csapp-ch10-f2",
       "type": "fill",
-      "title": "Unix 默认的三个标准文件描述符编号 0、1、2 中，标准错误输出（stderr）的编号是",
-      "code": "// STDIN=0, STDOUT=1, STDERR=____",
+      "title": "标准错误描述符编号",
+      "desc": "Unix 默认 stdin=0, stdout=1, stderr=？",
+      "question": "// STDIN=0, STDOUT=1, STDERR=___",
       "blanks": [
-        {
-          "answer": "2",
-          "accepts": [
-            "2"
-          ]
-        }
+        "2"
       ],
-      "explanation": "POSIX 约定 0=stdin, 1=stdout, 2=stderr。"
+      "explanation": "POSIX 标准错误流编号为 2。"
     },
     {
       "id": "csapp-ch10-f3",
       "type": "fill",
-      "title": "在 Shell 实现 `cmd > out.txt` 重定向时，将打开文件 fd 复制覆盖到 STDOUT(1) 的系统调用",
-      "code": "____(out_fd, 1);",
+      "title": "文件描述符重定向系统调用",
+      "desc": "将 out_fd 复制覆盖到标准输出 STDOUT(1) 的 POSIX 调用名是？",
+      "question": "___(out_fd, 1);",
       "blanks": [
-        {
-          "answer": "dup2",
-          "accepts": [
-            "dup2"
-          ]
-        }
+        "dup2"
       ],
-      "explanation": "dup2(oldfd, newfd) 原子地关闭 old newfd 并使其指向 oldfd 的打开文件表项。"
+      "explanation": "dup2(oldfd, newfd) 原子重指向。"
     },
     {
       "id": "csapp-ch10-c1",
       "type": "code",
-      "title": "模拟实现 CSAPP rio_readn 应对分段短读",
-      "desc": "给定底层非缓冲流（每次仅能读出 <code>chunk_cap</code> 字节，模仿 TCP 分段短读）提供接口 <code>struct ChunkSource { std::string data; size_t pos{0}; size_t chunk_cap{3}; int read_chunk(char* out, size_t max_n); };</code>。实现 <code>std::string rio_readn_exact(ChunkSource&amp; src, size_t n)</code>：循环调用 <code>read_chunk</code> 直至凑齐 <code>n</code> 字节或遇到 EOF(0)，返回读到的字符串。",
-      "starterCode": "#include <algorithm>\n#include <cstring>\n#include <string>\n\nstruct ChunkSource {\n    std::string data;\n    size_t pos{0};\n    size_t chunk_cap{3};\n    int read_chunk(char* out, size_t max_n) {\n        if (pos >= data.size()) return 0;\n        size_t take = std::min({max_n, chunk_cap, data.size() - pos});\n        std::memcpy(out, data.data() + pos, take);\n        pos += take;\n        return static_cast<int>(take);\n    }\n};\n\nstd::string rio_readn_exact(ChunkSource& src, size_t n) {\n    return \"\";\n}",
-      "solution": "#include <algorithm>\n#include <cstring>\n#include <string>\n\nstruct ChunkSource {\n    std::string data;\n    size_t pos{0};\n    size_t chunk_cap{3};\n    int read_chunk(char* out, size_t max_n) {\n        if (pos >= data.size()) return 0;\n        size_t take = std::min({max_n, chunk_cap, data.size() - pos});\n        std::memcpy(out, data.data() + pos, take);\n        pos += take;\n        return static_cast<int>(take);\n    }\n};\n\nstd::string rio_readn_exact(ChunkSource& src, size_t n) {\n    std::string res(n, '\\0');\n    size_t nleft = n, offset = 0;\n    while (nleft > 0) {\n        int got = src.read_chunk(res.data() + offset, nleft);\n        if (got <= 0) break;\n        offset += static_cast<size_t>(got);\n        nleft -= static_cast<size_t>(got);\n    }\n    res.resize(offset);\n    return res;\n}",
-      "harness": "#include <iostream>\nint main() {\n    ChunkSource s1{\"abcdefghijk\", 0, 2}; // 11字节每次2B短读\n    std::string r0 = rio_readn_exact(s1, 7);\n    std::string r1 = rio_readn_exact(s1, 10); // 仅剩4字节后 EOF\n    std::cout << (r0 == \"abcdefg\" ? \"@@CASE_PASS:0:abcdefg\" : \"@@CASE_FAIL:0:abcdefg|\" + r0) << \"\\n\";\n    std::cout << (r1 == \"hijk\" ? \"@@CASE_PASS:1:hijk\" : \"@@CASE_FAIL:1:hijk|\" + r1) << \"\\n\";\n    return 0;\n}",
+      "title": "实现 C17 版 rio_readn_exact 处理分段短读",
+      "desc": "给定每次最多吐 3B 的模拟源（提供函数 <code>int cs_read_chunk(struct ChunkSource *s, char *out, size_t max_n)</code>），请实现 <code>size_t rio_readn_exact(struct ChunkSource *s, char *dst, size_t n)</code> 循环补读直到凑齐 <code>n</code> 字节或遇 EOF(0)，返回实际读入字节数并在 <code>dst[got]</code> 写入 <code>'\\0'</code>。",
+      "starterCode": "#include <stddef.h>\n\nstruct ChunkSource { const char *data; size_t len; size_t pos; size_t cap; };\nint cs_read_chunk(struct ChunkSource *s, char *out, size_t max_n);\n\nsize_t rio_readn_exact(struct ChunkSource *s, char *dst, size_t n) {\n    (void)s; (void)n;\n    dst[0] = '\\0';\n    return 0;\n}",
+      "solution": "#include <stddef.h>\n\nstruct ChunkSource { const char *data; size_t len; size_t pos; size_t cap; };\nint cs_read_chunk(struct ChunkSource *s, char *out, size_t max_n);\n\nsize_t rio_readn_exact(struct ChunkSource *s, char *dst, size_t n) {\n    size_t nleft = n, off = 0;\n    while (nleft > 0) {\n        int got = cs_read_chunk(s, dst + off, nleft);\n        if (got <= 0) break;\n        off += (size_t)got;\n        nleft -= (size_t)got;\n    }\n    dst[off] = '\\0';\n    return off;\n}",
+      "harness": "#include <stdio.h>\n#include <string.h>\nint cs_read_chunk(struct ChunkSource *s, char *out, size_t max_n) {\n    if (s->pos >= s->len) return 0;\n    size_t av = s->len - s->pos;\n    size_t take = max_n < av ? max_n : av;\n    if (take > s->cap) take = s->cap;\n    memcpy(out, s->data + s->pos, take);\n    s->pos += take;\n    return (int)take;\n}\nint main(void) {\n    struct ChunkSource src = {\"abcdefghijk\", 11, 0, 2};\n    char b0[16], b1[16];\n    size_t g0 = rio_readn_exact(&src, b0, 7);\n    size_t g1 = rio_readn_exact(&src, b1, 10);\n    printf(\"%s:0:%s\\n\", (g0 == 7 && strcmp(b0, \"abcdefg\") == 0) ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", b0);\n    printf(\"%s:1:%s\\n\", (g1 == 4 && strcmp(b1, \"hijk\") == 0) ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", b1);\n    return 0;\n}",
       "testLabels": [
-        "每次2B短读精确凑满 7B",
-        "遇 EOF 提前停止返回剩余 4B"
+        "每次 2B 补齐 7B",
+        "遇 EOF 返回剩余 4B"
       ],
-      "explanation": "这就是 CSAPP 图 10-4 rio_readn 的经典循环补读模式，保证面对短读永不丢包。"
+      "explanation": "循环补读是网络字节流定长帧读取的基石。"
     },
     {
       "id": "csapp-ch10-c2",
       "type": "code",
-      "title": "模拟内核文件描述符表与 dup2 共享偏移量行为",
-      "desc": "维护 2 个开放文件（文件 0 原串 <code>\"HELLO\"</code>，文件 1 原串 <code>\"WORLD\"</code>）以及描述符表 <code>fd[0..3]</code> 初始为 <code>{0: file0, 1: file1}</code>。实现 <code>std::string run_fd_ops()</code> 模拟：先从 fd 0 读 2 字节、再执行 <code>dup2(0, 1)</code> 使 fd 1 也指向同一打开文件表项、再从 fd 1 读 3 字节。请直接编写真实模拟三级表指针共享偏移量的代码并返回二次读取的拼接结果 <code>\"HE\" + \"LLO\"</code>? 题目要求实现泛型模拟函数 <code>std::string sim_dup2_read(const std::string&amp; f0, int read1, int read2)</code>：分别从 fd0 读 read1 字节，dup2(0, 3) 后从 fd3 读 read2 字节，返回两次读出的子串用 <code>|</code> 拼起来的结果。",
-      "starterCode": "#include <array>\n#include <string>\n\nstd::string sim_dup2_read(const std::string& f0, int read1, int read2) {\n    return \"\";\n}",
-      "solution": "#include <algorithm>\n#include <array>\n#include <string>\n\nstd::string sim_dup2_read(const std::string& f0, int read1, int read2) {\n    struct OpenFile { const std::string* vnode; size_t pos; };\n    OpenFile open_tbl{&f0, 0};\n    std::array<OpenFile*, 4> fd_tbl{&open_tbl, nullptr, nullptr, nullptr};\n\n    auto read_fd = [&](int fd, int cnt) {\n        OpenFile* of = fd_tbl[fd];\n        size_t take = std::min(static_cast<size_t>(cnt), of->vnode->size() - of->pos);\n        std::string s = of->vnode->substr(of->pos, take);\n        of->pos += take;\n        return s;\n    };\n\n    std::string a = read_fd(0, read1);\n    fd_tbl[3] = fd_tbl[0]; // dup2(0, 3): 共享同一 OpenFile 指针与 pos\n    std::string b = read_fd(3, read2);\n    return a + \"|\" + b;\n}",
-      "harness": "#include <iostream>\nint main() {\n    std::string r0 = sim_dup2_read(\"HELLO_CSAPP\", 2, 3);\n    std::string r1 = sim_dup2_read(\"AB\", 1, 5);\n    std::cout << (r0 == \"HE|LLO\" ? \"@@CASE_PASS:0:HE|LLO\" : \"@@CASE_FAIL:0:HE|LLO|\" + r0) << \"\\n\";\n    std::cout << (r1 == \"A|B\" ? \"@@CASE_PASS:1:A|B\" : \"@@CASE_FAIL:1:A|B|\" + r1) << \"\\n\";\n    return 0;\n}",
+      "title": "模拟内核三级表 dup2 共享偏移量（C17）",
+      "desc": "实现 <code>void sim_dup2_read(const char *f0, int r1, int r2, char *out, size_t cap)</code>：用结构体指针模拟描述符表指向同一打开文件表 <code>OpenFile</code>（含 <code>pos</code>），先从 fd0 读 r1 字节，<code>dup2(0, 3)</code> 后从 fd3 读 r2 字节，把两次读结果按 <code>\"part1|part2\"</code> 格式写入 <code>out</code>。",
+      "starterCode": "#include <stddef.h>\n\nvoid sim_dup2_read(const char *f0, int r1, int r2, char *out, size_t cap) {\n    (void)f0; (void)r1; (void)r2;\n    if (cap > 0) out[0] = '\\0';\n}",
+      "solution": "#include <stddef.h>\n#include <stdio.h>\n#include <string.h>\n\nvoid sim_dup2_read(const char *f0, int r1, int r2, char *out, size_t cap) {\n    struct OpenFile { const char *vnode; size_t len; size_t pos; };\n    struct OpenFile of = { f0, strlen(f0), 0 };\n    struct OpenFile *fd_tbl[4] = { &of, NULL, NULL, NULL };\n\n    size_t n1 = (size_t)r1 < of.len - of.pos ? (size_t)r1 : of.len - of.pos;\n    char s1[32] = {0}, s2[32] = {0};\n    if (n1 >= sizeof(s1)) n1 = sizeof(s1) - 1;\n    memcpy(s1, fd_tbl[0]->vnode + fd_tbl[0]->pos, n1);\n    fd_tbl[0]->pos += n1;\n\n    fd_tbl[3] = fd_tbl[0]; // dup2(0, 3)\n    size_t rem = fd_tbl[3]->len - fd_tbl[3]->pos;\n    size_t n2 = (size_t)r2 < rem ? (size_t)r2 : rem;\n    if (n2 >= sizeof(s2)) n2 = sizeof(s2) - 1;\n    memcpy(s2, fd_tbl[3]->vnode + fd_tbl[3]->pos, n2);\n    fd_tbl[3]->pos += n2;\n\n    snprintf(out, cap, \"%s|%s\", s1, s2);\n}",
+      "harness": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char b0[64], b1[64];\n    sim_dup2_read(\"HELLO_CSAPP\", 2, 3, b0, sizeof(b0));\n    sim_dup2_read(\"AB\", 1, 5, b1, sizeof(b1));\n    printf(\"%s:0:%s\\n\", strcmp(b0, \"HE|LLO\") == 0 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", b0);\n    printf(\"%s:1:%s\\n\", strcmp(b1, \"A|B\") == 0 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", b1);\n    return 0;\n}",
       "testLabels": [
         "dup2(0,3) 共享偏移接力读 -> HE|LLO",
-        "边界截断 -> A|B"
+        "短文件截断 -> A|B"
       ],
-      "explanation": "描述符表项指针直接共享同一个 OpenFile 实例的 pos，完美还原了 Linux 内核重定向模型。"
+      "explanation": "多个 fd 槽位指向同一 OpenFile 结构体指针。"
     }
   ]
 };

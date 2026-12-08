@@ -6,7 +6,7 @@
 #     content/page/search/index.md     搜索   weight -60
 #     content/page/archives/index.md   归档   weight -50
 #
-#  最终顺序（按 weight 升序）：主页 → 搜索 → 归档 → 专栏 → C++ → Python → TypeScript → Rust → CLRS → CSAPP → 投稿
+#  最终顺序（按 weight 升序）：主页 → 搜索 → 归档 → 专栏 → C → C++ → Python → TypeScript → Rust → CLRS → CSAPP → AIMA → 投稿
 #
 #  曾经的 [[main]] posts（「文章」）已删除：/posts/ 栏目页不再生成
 #  （见 content/posts/_index.md 的 build 设置），首页就是文章入口。
@@ -53,10 +53,19 @@
         icon = "book-2"
 
 [[main]]
+    identifier = "c-study"
+    name       = "C"
+    url        = "/c-study/"
+    weight     = -43
+
+    [main.params]
+        icon = "book-2"
+
+[[main]]
     identifier = "cpp-study"
     name       = "C++"
     url        = "/cpp-study/"
-    weight     = -43
+    weight     = -42
 
     [main.params]
         icon = "book-2"
@@ -65,7 +74,7 @@
     identifier = "python-study"
     name       = "Python"
     url        = "/python-study/"
-    weight     = -42
+    weight     = -41
 
     [main.params]
         icon = "book-2"
@@ -74,7 +83,7 @@
     identifier = "ts-study"
     name       = "TypeScript"
     url        = "/ts-study/"
-    weight     = -41
+    weight     = -40
 
     [main.params]
         icon = "book-2"
@@ -83,7 +92,7 @@
     identifier = "rust-study"
     name       = "Rust"
     url        = "/rust-study/"
-    weight     = -40
+    weight     = -39
 
     [main.params]
         icon = "book-2"
@@ -92,7 +101,7 @@
     identifier = "clrs-study"
     name       = "CLRS"
     url        = "/clrs-study/"
-    weight     = -39
+    weight     = -38
 
     [main.params]
         icon = "book-2"
@@ -101,7 +110,16 @@
     identifier = "csapp-study"
     name       = "CSAPP"
     url        = "/csapp-study/"
-    weight     = -38
+    weight     = -37
+
+    [main.params]
+        icon = "book-2"
+
+[[main]]
+    identifier = "aima-study"
+    name       = "AIMA"
+    url        = "/aima-study/"
+    weight     = -36
 
     [main.params]
         icon = "book-2"
@@ -112,7 +130,7 @@
     identifier = "contribute"
     name       = "投稿"
     url        = "https://github.com/wzg-ui/blog/issues/new/choose"
-    weight     = -37
+    weight     = -35
 
     [main.params]
         icon   = "messages"

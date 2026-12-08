@@ -1,5 +1,5 @@
 window.COURSE_CHAPTER = {
-  "lang": "cpp",
+  "lang": "c",
   "chapterKey": "csapp-ch2",
   "chapterNum": "CSAPP · 第 2 章",
   "title": "信息的表示和处理",
@@ -15,28 +15,28 @@ window.COURSE_CHAPTER = {
     {
       "id": "twos-complement-endian",
       "title": "大小端与补码 / 无符号转换陷阱",
-      "lead": "补码的非对称性（|TMin| = |TMax| + 1）导致 -TMin == TMin；无符号与有符号比较会把负数瞬间变成接近 40 亿的超大整数。",
+      "lead": "补码非对称性使 |TMin| = |TMax| + 1；而 C 中有符号与无符号整数比较会把负数静默变成 40 亿。",
       "blocks": [
         {
           "type": "code",
-          "name": "csapp_ch2_twos.cpp",
-          "code": "#include <array>\n#include <array>\n#include <bit>\n#include <cstdint>\n#include <iostream>\n#include <limits>\n#include <utility>\n\nint main() {\n    uint32_t x = 0x12345678u;\n    auto b = std::bit_cast<std::array<uint8_t, 4>>(x);\n    bool little = (b[0] == 0x78);\n\n    int32_t tmin = std::numeric_limits<int32_t>::min();\n    // 用无符号算术观察两补数取反：~u + 1 避免有符号溢出 UB\n    uint32_t neg_tmin = (~static_cast<uint32_t>(tmin)) + 1u;\n    // C/C++ 中 -1 隐式转无符号变成 0xFFFFFFFFu\n    bool naive_cmp = (static_cast<uint32_t>(-1) < 0u);\n\n    std::cout << \"little_endian=\" << little\n              << \" -1<0u=\" << naive_cmp\n              << \" cmp_less=\" << std::cmp_less(-1, 0u)\n              << \" neg_tmin_hex=0x\" << std::hex << neg_tmin << '\\n';\n    return 0;\n}",
-          "expected": "little_endian=1 -1<0u=0 cmp_less=1 neg_tmin_hex=0x80000000"
+          "name": "csapp_ch2_twos.c",
+          "code": "#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    uint32_t x = 0x12345678u;\n    uint8_t b[4];\n    memcpy(b, &x, 4);\n    int little = (b[0] == 0x78);\n\n    int32_t tmin = INT32_MIN;\n    uint32_t neg_tmin = (~(uint32_t)tmin) + 1u;\n    int naive_cmp = ((uint32_t)(-1) < 0u);\n    int safe_cmp = (-1 < 0);\n\n    printf(\"little_endian=%d -1<0u=%d safe=%d neg_tmin_hex=0x%08x\\n\",\n           little, naive_cmp, safe_cmp, neg_tmin);\n    return 0;\n}",
+          "expected": "little_endian=1 -1<0u=0 safe=1 neg_tmin_hex=0x80000000"
         }
       ]
     },
     {
       "id": "ieee754-booth",
       "title": "IEEE 754 单精度位域解剖与非规格化数",
-      "lead": "V = (-1)^s × M × 2^E：E 决定指数，exp==0 为非规格化数（实现平滑下溢接近 0），exp==255 且 frac==0 为无穷大，frac!=0 为 NaN。",
+      "lead": "V = (-1)^s × M × 2^E：exp==0 为非规格化数，exp==255 且 frac==0 为无穷大，frac!=0 为 NaN。",
       "blocks": [
         {
           "type": "table",
           "headers": [
             "exp (8 bit)",
             "编码类别",
-            "阶码 E = ",
-            "尾数 M = "
+            "阶码 E =",
+            "尾数 M ="
           ],
           "rows": [
             [
@@ -61,37 +61,35 @@ window.COURSE_CHAPTER = {
         },
         {
           "type": "code",
-          "name": "csapp_ch2_ieee754.cpp",
-          "code": "#include <array>\n#include <bit>\n#include <cstdint>\n#include <iostream>\n\nint main() {\n    float a = 1e20f, b = -1e20f, c = 3.14f;\n    // 浮点加法不满足结合律！\n    float lhs = (a + b) + c;\n    float rhs = a + (b + c);\n\n    // 非规格化最小正 float: exp=0, frac=1 -> 2^-149\n    float min_sub = std::bit_cast<float>(uint32_t{1});\n    std::cout << \"lhs=\" << lhs << \" rhs=\" << rhs\n              << \" sub_lt_1=\" << (min_sub > 0.0f && min_sub < 1e-44f) << '\\n';\n    return 0;\n}",
+          "name": "csapp_ch2_ieee754.c",
+          "code": "#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    float a = 1e20f, b = -1e20f, c = 3.14f;\n    float lhs = (a + b) + c;\n    float rhs = a + (b + c);\n\n    uint32_t sub_bits = 1u; // exp=0, frac=1 -> 2^-149\n    float min_sub = 0.0f;\n    memcpy(&min_sub, &sub_bits, 4);\n    printf(\"lhs=%.2f rhs=%.0f sub_lt_1=%d\\n\",\n           (double)lhs, (double)rhs, (min_sub > 0.0f && min_sub < 1e-44f) ? 1 : 0);\n    return 0;\n}",
           "expected": "lhs=3.14 rhs=0 sub_lt_1=1"
         },
         {
           "type": "stepAnim",
           "id": "anim-csapp-ieee",
           "title": "IEEE 754 float 拆解与大数吃小数演示",
-          "sub": "观察 -2.25f 位级编码生成过程，以及 (1e20 + -1e20) + 3.14 vs 1e20 + (-1e20 + 3.14) 为何不等",
+          "sub": "观察 -2.25f 位级编码生成过程，以及结合律为何在浮点加法中失效",
           "scenarios": [
             {
               "label": "float(-2.25f) 位域编码",
-              "code": [
+              "codeLines": [
                 "-2.25 = -1 * (1.001)_2 * 2^1",
                 "s = 1 (负号)",
-                "E = 1 -> exp = E + Bias = 1 + 127 = 128 (10000000)",
-                "M = 1.001_2 -> 去掉隐藏 1 后 frac = 0010...0",
+                "E = 1 -> exp = E + 127 = 128 (0x80)",
+                "M = 1.001_2 -> 去掉隐藏 1 得 frac = 0010...0",
                 "32位拼接 -> 0xC0100000"
               ],
               "steps": [
                 {
-                  "hl": [
-                    1
-                  ],
-                  "desc": "将十进制 -2.25 写成二进制科学计数法：-2.25 = -(2 + 1/4) = -(10.01)_2 = -1.001_2 × 2^1。",
-                  "slots": [
+                  "hl": 1,
+                  "desc": "把十进制 -2.25 写成二进制科学计数法：-2.25 = -(2 + 1/4) = -1.001_2 × 2^1。",
+                  "states": [
                     {
                       "name": "二进制规范化",
-                      "state": "is-active",
+                      "status": "active",
                       "badge": "s, E, M",
-                      "val": "-1.001_2 × 2^1",
+                      "value": "-1.001_2 × 2^1",
                       "note": "Bias = 127"
                     }
                   ]
@@ -101,13 +99,13 @@ window.COURSE_CHAPTER = {
                     2,
                     3
                   ],
-                  "desc": "符号位 s=1；真实阶码 E=1，加上偏置 Bias=127 得 exp=128 (0x80)。",
-                  "slots": [
+                  "desc": "符号位 s=1；真实阶码 E=1，加上偏置 Bias=127 得 exp=128 (10000000)。",
+                  "states": [
                     {
                       "name": "s | exp",
-                      "state": "is-mut",
+                      "status": "warn",
                       "badge": "1 + 8 bits",
-                      "val": "1 | 10000000",
+                      "value": "1 | 10000000",
                       "note": "高 9 位确定"
                     }
                   ]
@@ -117,14 +115,14 @@ window.COURSE_CHAPTER = {
                     4,
                     5
                   ],
-                  "desc": "隐藏小数点前默认的 1，仅编码小数部分 00100...0 (23 位)，拼成 0xC0100000。",
-                  "slots": [
+                  "desc": "隐藏前导 1，保留 23 位小数 00100...0，经 memcpy(&bits, &f, 4) 即得 0xC0100000。",
+                  "states": [
                     {
-                      "name": "IEEE 754 最终位模式",
-                      "state": "is-ok",
+                      "name": "IEEE 754 位模式",
+                      "status": "ok",
                       "badge": "32-bit hex",
-                      "val": "0xC0100000",
-                      "note": "与 std::bit_cast<uint32_t>(-2.25f) 完全一致"
+                      "value": "0xC0100000",
+                      "note": "完全等价硬件编码"
                     }
                   ]
                 }
@@ -132,24 +130,22 @@ window.COURSE_CHAPTER = {
             },
             {
               "label": "大数吃小数（结合律失效）",
-              "code": [
-                "a = 1e20f, b = -1e20f, c = 3.14f",
-                "1) (a + b) + c -> 0.0f + 3.14f = 3.14f",
-                "2) b + c -> -1e20f + 3.14f (对阶右移丢弃全部 3.14)",
-                "3) a + (b + c) -> 1e20f + (-1e20f) = 0.0f"
+              "codeLines": [
+                "float a = 1e20f, b = -1e20f, c = 3.14f;",
+                "(a + b) + c -> 0.0f + 3.14f = 3.14f",
+                "b + c -> -1e20f + 3.14f (对阶右移丢弃全部 3.14)",
+                "a + (b + c) -> 1e20f + (-1e20f) = 0.0f"
               ],
               "steps": [
                 {
-                  "hl": [
-                    2
-                  ],
+                  "hl": 2,
                   "desc": "先算 a+b 正好抵消得 0.0，再加 3.14 精确得到 3.14。",
-                  "slots": [
+                  "states": [
                     {
                       "name": "(a + b) + c",
-                      "state": "is-ok",
+                      "status": "ok",
                       "badge": "3.14",
-                      "val": "0.0 + 3.14 = 3.14",
+                      "value": "0.0 + 3.14 = 3.14",
                       "note": "精度保留"
                     }
                   ]
@@ -159,14 +155,14 @@ window.COURSE_CHAPTER = {
                     3,
                     4
                   ],
-                  "desc": "先算 -1e20 + 3.14 时，二者数量级差超过 2^24，对阶后 3.14 完全落出 23 位尾数精度，被舍入吞掉！",
-                  "slots": [
+                  "desc": "先算 -1e20 + 3.14 时，数量级差超过 2^24，对阶后 3.14 完全落出 23 位尾数精度，被舍入吞掉。",
+                  "states": [
                     {
                       "name": "a + (b + c)",
-                      "state": "is-error",
+                      "status": "err",
                       "badge": "0.0",
-                      "val": "1e20 + (-1e20) = 0",
-                      "note": "IEEE 754 不满足加法结合律"
+                      "value": "1e20 + (-1e20) = 0",
+                      "note": "浮点加法不满足结合律"
                     }
                   ]
                 }
@@ -184,21 +180,21 @@ window.COURSE_CHAPTER = {
         {
           "type": "tip",
           "kind": "danger",
-          "title": "C/C++ 中有符号整数溢出（INT_MIN / -1 或 INT_MAX + 1）是 UB！",
-          "body": "<code>-INT_MIN</code>、<code>abs(INT_MIN)</code>、有符号左移越界全部属于未定义行为。做二进制位运算或安全加法溢出检查，请先转为对应无符号类型 <code>uint32_t</code> / <code>uint64_t</code>。"
+          "title": "C 中有符号整数溢出（INT32_MIN / -1 或 INT32_MAX + 1）是 UB",
+          "body": "<code>-INT32_MIN</code>、<code>abs(INT32_MIN)</code>、左移越界全部属于未定义行为。做二进制位运算或安全溢出检查时应先转为 <code>uint32_t</code> / <code>uint64_t</code>。"
         },
         {
           "type": "tip",
           "kind": "warn",
-          "title": "NaN 与任何数（包括它自身）比较都返回 false",
-          "body": "<code>x != x</code> 仅当 <code>x</code> 为 <code>NaN</code> 时才为真；判空/异常浮点值请用 <code>std::isnan(x)</code>。"
+          "title": "NaN 与任何数（包括自身）比较都返回 0",
+          "body": "<code>x != x</code> 仅当 <code>x</code> 为 NaN 时才成立；C17 请使用 <code>&lt;math.h&gt;</code> 的 <code>isnan(x)</code>。"
         }
       ]
     },
     {
       "id": "exercises",
       "title": "本节练习",
-      "lead": "4 道选择题 + 3 道填空题 + 2 道在线编译判题编程题，全部通过即掌握本章底层原理与 C++ 仿真实现。",
+      "lead": "4 道选择题 + 3 道填空题 + 2 道在线 C17 编译判题编程题，全部通过即掌握本章底层原理与 C 仿真实现。",
       "isExercise": true
     }
   ],
@@ -206,12 +202,13 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch2-q1",
       "type": "chooser",
-      "title": "在 32 位补码系统下，表达 `-1 < 0u` 的求值结果及原因是？",
+      "title": "补码与无符号混合比较",
+      "desc": "在 32 位补码系统下，表达式 <code>-1 &lt; 0u</code> 的求值结果及原因是？",
       "options": [
-        "true，因为 -1 小于 0",
-        "false，因为有符号 -1 被隐式转为无符号 4294967295u (UINT32_MAX)",
+        "1，因为 -1 小于 0",
+        "0，因为有符号 -1 被隐式转为无符号 4294967295u (UINT32_MAX)",
         "编译报错",
-        "抛出异常"
+        "触发异常"
       ],
       "answer": 1,
       "explanation": "CSAPP 2.2 核心规则：有符号与无符号整数混在一起比较时，有符号数会被隐式转换为无符号数。"
@@ -219,7 +216,8 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch2-q2",
       "type": "chooser",
-      "title": "IEEE 754 单精度浮点数引入非规格化数（exp == 0 且 frac != 0）的主要目的是？",
+      "title": "非规格化浮点数的设计目的",
+      "desc": "IEEE 754 单精度浮点数引入非规格化数（exp == 0 且 frac != 0）的主要目的是？",
       "options": [
         "表示无穷大",
         "表示在 0 附近均匀分布的极小数，实现「渐进下溢」（gradual underflow）",
@@ -232,7 +230,8 @@ window.COURSE_CHAPTER = {
     {
       "id": "csapp-ch2-q3",
       "type": "chooser",
-      "title": "IEEE 754 默认的舍入模式「向偶数舍入」（Round-to-Even）遇到精确中点 2.5 与 3.5 时，分别舍入到？",
+      "title": "IEEE 754 默认舍入模式",
+      "desc": "「向偶数舍入」（Round-to-Even）遇到精确中点 2.5 与 3.5 时，分别舍入到？",
       "options": [
         "3 和 4",
         "2 和 4（使最低有效数字为偶数）",
@@ -240,89 +239,78 @@ window.COURSE_CHAPTER = {
         "3 和 3"
       ],
       "answer": 1,
-      "explanation": "向偶数舍入遇到恰好一半（.5）时向最近的偶数舍入，防止大量数据统计累加时产生系统性向上偏差。"
+      "explanation": "向偶数舍入遇到恰好一半（.5）时向最近的偶数舍入，消除大量统计数据的系统性向上偏差。"
     },
     {
       "id": "csapp-ch2-q4",
       "type": "chooser",
-      "title": "C/C++ 中判断一个 double 值是否为 NaN 的正确方式是？",
+      "title": "C17 中判断 double 是否为 NaN",
+      "desc": "在 C17 标准库（&lt;math.h&gt;）中判断一个 double 值是否为 NaN 的正确方式是？",
       "options": [
         "x == NAN",
-        "std::isnan(x)",
+        "isnan(x)",
         "x < 0 && x > 0",
         "x == 0.0 / 0.0"
       ],
       "answer": 1,
-      "explanation": "IEEE 754 规定任何涉及 NaN 的 == 比较都返回 false，甚至 NAN == NAN 也为 false。"
+      "explanation": "IEEE 754 规定任何涉及 NaN 的 == 比较都返回 0（false）。"
     },
     {
       "id": "csapp-ch2-f1",
       "type": "fill",
-      "title": "利用无符号减法实现无 UB 的补码加法上溢检测前提（判断两正数之和回绕）",
-      "code": "uint32_t sum = a + b;\nbool overflow = sum ____ a;",
+      "title": "无符号加法溢出判断",
+      "desc": "利用模 2^32 无符号加法回绕判断两无符号整数 a + b 发生回绕的条件是？",
+      "question": "uint32_t sum = a + b;\nbool overflow = sum ___ a;",
       "blanks": [
-        {
-          "answer": "<",
-          "accepts": [
-            "<"
-          ]
-        }
+        "<"
       ],
       "explanation": "模 2^32 无符号加法回绕等价于 sum < a（或 sum < b）。"
     },
     {
       "id": "csapp-ch2-f2",
       "type": "fill",
-      "title": "IEEE 754 单精度 8 位指数域的偏置常量 Bias 值",
-      "code": "int E = static_cast<int>(exp_bits) - ____;",
+      "title": "单精度指数偏置常量",
+      "desc": "填写 IEEE 754 单精度 8 位指数域对应的偏置 Bias 值。",
+      "question": "int E = (int)exp_bits - ___;",
       "blanks": [
-        {
-          "answer": "127",
-          "accepts": [
-            "127"
-          ]
-        }
+        "127"
       ],
-      "explanation": "单精度 Bias = 2^(8-1) - 1 = 127；双精度 11 位指数 Bias = 1023。"
+      "explanation": "单精度 Bias = 2^(8-1) - 1 = 127。"
     },
     {
       "id": "csapp-ch2-f3",
       "type": "fill",
-      "title": "将整数值转换为无符号字节序查看小端低字节（LSB）",
-      "code": "uint8_t lsb = static_cast<uint8_t>(x ____ 0xFFu);",
+      "title": "提取 32 位无符号数最低字节",
+      "desc": "填入按位操作符提取 uint32_t x 的最低 8 位。",
+      "question": "uint8_t lsb = (uint8_t)(x ___ 0xFFu);",
       "blanks": [
-        {
-          "answer": "&",
-          "accepts": [
-            "&"
-          ]
-        }
+        "&"
       ],
       "explanation": "按位与 0xFF 取最低 8 位。"
     },
     {
       "id": "csapp-ch2-c1",
       "type": "code",
-      "title": "实现 CSAPP tadd_ok：无 UB 检测 32 位有符号整数加法是否安全不溢出",
-      "desc": "实现 <code>bool tadd_ok(int32_t x, int32_t y)</code>：如果 <code>x + y</code> 在 32 位有符号补码范围内不发生正溢出或负溢出返回 <code>true</code>，否则返回 <code>false</code>。<strong>严禁直接计算有符号 x + y 触发 UB</strong>（须经由 uint32_t 算术判断）。",
-      "starterCode": "#include <cstdint>\n\nbool tadd_ok(int32_t x, int32_t y) {\n    return false;\n}",
-      "solution": "#include <cstdint>\n\nbool tadd_ok(int32_t x, int32_t y) {\n    uint32_t ux = static_cast<uint32_t>(x);\n    uint32_t uy = static_cast<uint32_t>(y);\n    uint32_t us = ux + uy;\n    int32_t s = static_cast<int32_t>(us);\n    bool pos_over = (x >= 0 && y >= 0 && s < 0);\n    bool neg_over = (x < 0 && y < 0 && s >= 0);\n    return !pos_over && !neg_over;\n}",
-      "harness": "#include <iostream>\n#include <limits>\nint main() {\n    int32_t tmax = std::numeric_limits<int32_t>::max();\n    int32_t tmin = std::numeric_limits<int32_t>::min();\n    bool c0 = !tadd_ok(tmax, 1);\n    bool c1 = !tadd_ok(tmin, -1);\n    bool c2 = tadd_ok(tmax, -1);\n    bool c3 = tadd_ok(tmin, tmin) == false && tadd_ok(100, -200);\n    std::cout << (c0 ? \"@@CASE_PASS:0:overflow\" : \"@@CASE_FAIL:0:overflow|ok\") << \"\\n\";\n    std::cout << (c1 ? \"@@CASE_PASS:1:underflow\" : \"@@CASE_FAIL:1:underflow|ok\") << \"\\n\";\n    std::cout << (c2 && c3 ? \"@@CASE_PASS:2:safe\" : \"@@CASE_FAIL:2:safe|err\") << \"\\n\";\n    return 0;\n}",
+      "title": "实现 CSAPP tadd_ok：无 UB 检测 32 位补码加法",
+      "desc": "实现 <code>bool tadd_ok(int32_t x, int32_t y)</code>：若 <code>x + y</code> 在 32 位有符号补码范围内不发生正溢出或负溢出返回 <code>true</code>，否则返回 <code>false</code>。<strong>严禁直接执行有符号 x + y</strong>（必须经由 <code>uint32_t</code> 无符号算术计算）。",
+      "starterCode": "#include <stdbool.h>\n#include <stdint.h>\n\nbool tadd_ok(int32_t x, int32_t y) {\n    (void)x; (void)y;\n    return false;\n}",
+      "solution": "#include <stdbool.h>\n#include <stdint.h>\n\nbool tadd_ok(int32_t x, int32_t y) {\n    uint32_t ux = (uint32_t)x;\n    uint32_t uy = (uint32_t)y;\n    uint32_t us = ux + uy;\n    int32_t s = (int32_t)us;\n    bool pos_over = (x >= 0 && y >= 0 && s < 0);\n    bool neg_over = (x < 0 && y < 0 && s >= 0);\n    return !pos_over && !neg_over;\n}",
+      "harness": "#include <stdio.h>\nint main(void) {\n    int c0 = !tadd_ok(INT32_MAX, 1);\n    int c1 = !tadd_ok(INT32_MIN, -1);\n    int c2 = tadd_ok(INT32_MAX, -1) && !tadd_ok(INT32_MIN, INT32_MIN) && tadd_ok(100, -200);\n    printf(\"%s:0:%s\\n\", c0 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", c0 ? \"overflow\" : \"bad|overflow\");\n    printf(\"%s:1:%s\\n\", c1 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", c1 ? \"underflow\" : \"bad|underflow\");\n    printf(\"%s:2:%s\\n\", c2 ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", c2 ? \"safe\" : \"bad|safe\");\n    return 0;\n}",
       "testLabels": [
         "TMax + 1 正溢出 -> false",
         "TMin + (-1) 负溢出 -> false",
-        "正负抵消/TMin+TMin边界 -> 正确"
+        "正负抵消与边界 -> 正确"
       ],
-      "explanation": "通过 uint32_t 执行模 2^32 加法并查看符号位变化，是避开 C++ 有符号溢出 UB 的标准写法。"
+      "explanation": "经由 uint32_t 执行模 2^32 加法再检测符号翻转，彻底规避有符号溢出 UB。"
     },
     {
       "id": "csapp-ch2-c2",
       "type": "code",
-      "title": "CSAPP 位级浮点实验室：实现 float_negate(uint32_t uf)",
-      "desc": "给定按 IEEE 754 编码的无符号 32 位 <code>uf</code>：如果 <code>uf</code> 是 <code>NaN</code>（exp==0xFF 且 frac!=0），原样返回 <code>uf</code>；否则返回 <code>-f</code> 的 32 位编码（把符号位翻转）。",
-      "starterCode": "#include <cstdint>\n\nuint32_t float_negate(uint32_t uf) {\n    return uf;\n}",
-      "solution": "#include <cstdint>\n\nuint32_t float_negate(uint32_t uf) {\n    uint32_t exp = (uf >> 23) & 0xFFu;\n    uint32_t frac = uf & 0x7FFFFFu;\n    if (exp == 0xFFu && frac != 0u) return uf;\n    return uf ^ (1u << 31);\n}",
-      "harness": "#include <bit>\n#include <iostream>\nint main() {\n    uint32_t p1 = float_negate(std::bit_cast<uint32_t>(3.5f));\n    uint32_t exp1 = std::bit_cast<uint32_t>(-3.5f);\n    uint32_t p2 = float_negate(0x7FC00001u); // quiet NaN\n    uint32_t p3 = float_negate(0x7F800000u); // +inf -> -inf (0xFF800000)\n    std::cout << (p1 == exp1 ? \"@@CASE_PASS:0:-3.5f\" : \"@@CASE_FAIL:0:mismatch|err\") << \"\\n\";\n    std::cout << (p2 == 0x7FC00001u ? \"@@CASE_PASS:1:NaN_unchanged\" : \"@@CASE_FAIL:1:NaN|changed\") << \"\\n\";\n    std::cout << (p3 == 0xFF800000u ? \"@@CASE_PASS:2:-inf\" : \"@@CASE_FAIL:2:-inf|err\") << \"\\n\";\n    return 0;\n}",
+      "title": "CSAPP Data Lab：位级实现 float_negate(uint32_t uf)",
+      "desc": "给定 IEEE 754 编码的 32 位无符号数 <code>uf</code>：若是 <code>NaN</code>（exp==0xFF 且 frac!=0）原样返回 <code>uf</code>；否则翻转最高位符号位返回 <code>-f</code> 的编码。",
+      "starterCode": "#include <stdint.h>\n\nuint32_t float_negate(uint32_t uf) {\n    return uf;\n}",
+      "solution": "#include <stdint.h>\n\nuint32_t float_negate(uint32_t uf) {\n    uint32_t exp = (uf >> 23) & 0xFFu;\n    uint32_t frac = uf & 0x7FFFFFu;\n    if (exp == 0xFFu && frac != 0u) return uf;\n    return uf ^ (1u << 31);\n}",
+      "harness": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    float p = 3.5f, n = -3.5f;\n    uint32_t u_pos = 0, u_neg = 0;\n    memcpy(&u_pos, &p, 4);\n    memcpy(&u_neg, &n, 4);\n    uint32_t r0 = float_negate(u_pos);\n    uint32_t r1 = float_negate(0x7FC00001u);\n    uint32_t r2 = float_negate(0x7F800000u);\n    printf(\"%s:0:0x%08x\\n\", r0 == u_neg ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", r0);\n    printf(\"%s:1:0x%08x\\n\", r1 == 0x7FC00001u ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", r1);\n    printf(\"%s:2:0x%08x\\n\", r2 == 0xFF800000u ? \"@@CASE_PASS\" : \"@@CASE_FAIL\", r2);\n    return 0;\n}",
       "testLabels": [
         "3.5f -> -3.5f",
         "NaN 保持原样",
