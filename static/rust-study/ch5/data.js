@@ -46,7 +46,17 @@ fn main() {
             Err(e) => println!("{} => ERR({})", s, e),
         }
     }
-}`, expected: "100 => OK(100)\n0 => ERR(amount must be positive)\nabc => ERR(invalid number)" }
+}`, expected: "100 => OK(100)\n0 => ERR(amount must be positive)\nabc => ERR(invalid number)" },
+        { type: "h2", text: "Option 组合子：map / and_then / unwrap_or_else" },
+        { type: "code", name: "ch5_combinators.rs", code: `fn parse_even(s: &str) -> Option<u64> {
+    s.trim().parse::<u64>().ok().and_then(|n| if n % 2 == 0 { Some(n) } else { None })
+}
+
+fn main() {
+    let a = parse_even(" 12 ").map(|v| v * 10).unwrap_or(0);
+    let b = parse_even("7").unwrap_or_else(|| 99);
+    println!("a={}, b={}", a, b);
+}`, expected: "a=120, b=99" }
       ]
     },
     {

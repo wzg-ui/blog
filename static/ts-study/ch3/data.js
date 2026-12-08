@@ -73,7 +73,25 @@ function isEthAddr(v: unknown): v is \`0x\${string}\` {
 
 const sample: unknown = "0xAbC1";
 console.log(parseGas(25.9), parseGas(" 42 "));
-console.log("是否合法:", isEthAddr(sample) ? sample.toLowerCase() : "非法");`, expected: "25 42\n是否合法: 0xabc1" }
+console.log("是否合法:", isEthAddr(sample) ? sample.toLowerCase() : "非法");`, expected: "25 42\n是否合法: 0xabc1" },
+        { type: "h2", text: "in 操作符与 instanceof 收窄" },
+        { type: "code", name: "ch3_in_instanceof.ts", code: `type WalletRes = { hash: string } | { reason: string };
+
+function printRes(res: WalletRes | Error): void {
+    if (res instanceof Error) {
+        console.log("Error:", res.message);
+        return;
+    }
+    if ("hash" in res) {
+        console.log("Sent:", res.hash);
+    } else {
+        console.log("Denied:", res.reason);
+    }
+}
+
+printRes({ hash: "0x999" });
+printRes({ reason: "rejected" });
+printRes(new Error("timeout"));`, expected: "Sent: 0x999\nDenied: rejected\nError: timeout" }
       ]
     },
     {

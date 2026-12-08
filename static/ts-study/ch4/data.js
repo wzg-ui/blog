@@ -30,7 +30,7 @@ window.COURSE_CHAPTER = {
       lead: "如果把参数和返回值都写成 any，写完出来就丢了字段提示；用类型变量 <T> 就能把输入类型原封不动传到输出。",
       blocks: [
         { type: "syntax", html: `<span class="kw">function</span> <span class="var">wrapResult</span>&lt;<span class="ty">T</span>&gt;(<span class="var">data</span>: <span class="ty">T</span>): { ok: <span class="ty">true</span>; data: <span class="ty">T</span> } {\n  <span class="kw">return</span> { ok: <span class="kw">true</span>, data };\n}` },
-        { type: "code", name: "ch4_generics_basic.ts", code: `interface ApiRes<T> {
+        { type: "code", name: "ch4_generics_basic.ts", code: `interface ApiRes<T = string> {
     ok: boolean;
     data: T;
 }
@@ -39,9 +39,10 @@ function makeOk<T>(data: T): ApiRes<T> {
     return { ok: true, data };
 }
 
+const r0: ApiRes = { ok: true, data: "默认泛型为 string" };
 const r1 = makeOk(42);
 const r2 = makeOk({ hash: "0xabc", fee: 21000n });
-console.log(r1.data + 8, r2.data.hash);`, expected: "50 0xabc" },
+console.log(r0.data, r1.data + 8, r2.data.hash);`, expected: "默认泛型为 string 50 0xabc" },
         { type: "tip", kind: "info", title: "C++ 模板对比", body: "和 C++ 不同，TS 泛型只在编译期做类型擦除检查，不会为每个类型生成多份二进制代码；也不允许在泛型内部直接写 <code>new T()</code>（运行时 <code>T</code> 已经不存在）。" }
       ]
     },

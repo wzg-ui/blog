@@ -3,7 +3,7 @@ window.COURSE_CHAPTER = {
   chapterKey: "ts-ch6",
   chapterNum: "第 6 章",
   prev: { dir: "ch5", label: "第 5 章 · Promise 与异步" },
-  next: null,
+  next: { dir: "ch7", label: "第 7 章 · 解构与集合操作" },
   sections: [
     {
       id: "intro",
@@ -19,6 +19,7 @@ window.COURSE_CHAPTER = {
           "<strong>6.1 class 访问修饰符与 implements</strong>",
           "<strong>6.2 自定义错误类与状态返回</strong>",
           "<strong>6.3 综合示例：迷你钱包转账流水</strong>",
+          "<strong>6.4 常见错误</strong>",
           "<strong>练习题</strong>：共 9 题（含实战大题）"
         ]}
       ]
@@ -119,6 +120,18 @@ class MiniProvider {
 const provider = new MiniProvider();
 console.log(await provider.submit({ to: "0xUniswap", amount: 500n }));
 console.log(await provider.submit({ to: "0xBinance", amount: 200n }));`, expected: `{"hash":"0x0_500","nonce":0}\n{"hash":"0x1_200","nonce":1}` }
+      ]
+    },
+    {
+      id: "pitfalls",
+      title: "6.4 常见错误汇总",
+      lead: "用 class 封装业务组件时的常见陷阱。",
+      blocks: [
+        { type: "table", headers: ["问题", "表现", "正确做法"], rows: [
+          ["解构或传出方法时 <code>this</code> 丢失", "把 <code>obj.method</code> 传给回调后内部 <code>this</code> 变成 <code>undefined</code>", "改用箭头函数方法 <code>send = () => { ... }</code> 或 <code>.bind(this)</code>"],
+          ["把 <code>private</code> 当成运行期加密", "<code>private</code> 编译成 JS 后仍可被外部强读", "真需运行期隔离用原生私有字段 <code>#secret</code>"],
+          ["<code>extends Error</code> 忘了调 <code>super(msg)</code>", "TS2377：访问 <code>this</code> 前必须先调用 super", "在构造器首行写 <code>super(msg)</code>"]
+        ]}
       ]
     },
     {

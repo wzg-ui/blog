@@ -46,7 +46,19 @@ window.COURSE_CHAPTER = {
     let s3 = s1; // s1 的所有权移交给了 s3
     println!("Clone & Move: s2={}, s3={}", s2, s3);
     // 这里如果再打印 s1 会报错 E0382: borrow of moved value
-}`, expected: "Copy: a=100, b=100\nClone & Move: s2=0xAlice, s3=0xAlice" }
+}`, expected: "Copy: a=100, b=100\nClone & Move: s2=0xAlice, s3=0xAlice" },
+        { type: "h2", text: "局部作用域与部分移动（Partial Move）" },
+        { type: "p", html: "如果把结构体里的某个 <code>String</code> 字段单独移走，没被移走的 <code>u64</code> 字段（Copy）依然能读，但整个结构体变量不能再整体使用。" },
+        { type: "code", name: "ch2_partial_move.rs", code: `struct TxInfo {
+    hash: String,
+    nonce: u64,
+}
+
+fn main() {
+    let tx = TxInfo { hash: String::from("0xabc"), nonce: 7 };
+    let moved_hash = tx.hash; // 只移走了 hash
+    println!("hash={}, nonce={}", moved_hash, tx.nonce);
+}`, expected: "hash=0xabc, nonce=7" }
       ]
     },
     {

@@ -159,6 +159,18 @@ fn main() {
     println!("字面量首词: {}", first_word("approve 100"));
     println!("中段求和: {}", sum_slice(&vec[1..3]));
 }`, expected: "首词: transfer\n字面量首词: approve\n中段求和: 50" },
+        { type: "h2", text: "可变切片 &mut [T] 原地修改" },
+        { type: "code", name: "ch3_mut_slice.rs", code: `fn double_in_place(nums: &mut [u64]) {
+    for n in nums.iter_mut() {
+        *n *= 2;
+    }
+}
+
+fn main() {
+    let mut fees = [10u64, 30, 20, 40];
+    double_in_place(&mut fees[1..3]); // 只把中间两项翻倍
+    println!("{:?}", fees);
+}`, expected: "[10, 60, 40, 40]" },
         { type: "tip", kind: "warn", title: "中文字符切片小心字节边界", body: "<code>&s[0..1]</code> 按<strong>字节</strong>而不是字符下标切。如果切在一个中文汉字中间会直接 panic；处理 UTF-8 文本通常用 <code>.chars()</code> 或 <code>.find()</code> 返回的索引。" }
       ]
     },

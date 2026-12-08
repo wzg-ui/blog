@@ -65,6 +65,11 @@ window.COURSE_CHAPTER = {
 
     println!("fee={}, coin={}, arr_sum={}", total_fee, pair.0, arr[0] + arr[1] + arr[2]);
 }`, expected: "fee=315000, coin=USDT, arr_sum=60" },
+        { type: "code", name: "ch1_checked_math.rs", code: `fn main() {
+    let max_u8: u8 = 250;
+    println!("checked_add(10): {:?}", max_u8.checked_add(10));
+    println!("saturating_sub: {}", 30u64.saturating_sub(80));
+} `, expected: "checked_add(10): None\nsaturating_sub: 0" },
         { type: "tip", kind: "warn", title: "不会自动混算不同位宽", body: "<code>let a: u32 = 5; let b: u64 = 10; a + b</code> 会直接报错，必须显式写 <code>(a as u64) + b</code>。" }
       ]
     },
@@ -74,7 +79,7 @@ window.COURSE_CHAPTER = {
       lead: "Rust 区分「语句（带分号，不产值）」和「表达式（不带分号，产出一个值）」。函数最后一行不写分号就是返回值。",
       blocks: [
         { type: "syntax", html: `<span class="kw">fn</span> <span class="var">max_u64</span>(<span class="var">a</span>: <span class="ty">u64</span>, <span class="var">b</span>: <span class="ty">u64</span>) -&gt; <span class="ty">u64</span> {\n    <span class="kw">if</span> a &gt; b { a } <span class="kw">else</span> { b }  <span class="cmt">// 没有分号，直接返回表达式结果</span>\n}` },
-        { type: "p", html: "循环有三种：<code>loop</code>（可带返回值跳出 <code>break val;</code>）、<code>while</code> 和 <code>for x in 1..=5</code>（<code>..</code> 不含右端，<code>..=</code> 含右端）。" },
+        { type: "p", html: "循环有三种：<code>loop</code>（可带返回值跳出 <code>break val;</code>）、<code>while</code> 和 <code>for x in 1..=5</code>（<code>..</code> 不含右端，<code>..=</code> 含右端）。嵌套循环时可以用循环标签 <code>'outer: loop</code> 直接跳出外层循环。" },
         { type: "code", name: "ch1_expr_flow.rs", code: `fn classify_fee(gas: u64) -> &'static str {
     if gas < 21_000 {
         "too-low"

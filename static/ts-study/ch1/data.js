@@ -39,6 +39,19 @@ const chainName = "Ethereum"; // 自动推断为字面量 "Ethereum"
 let isSynced = true;
 
 console.log(chainName, blockHeight, isSynced);`, expected: "Ethereum 21450000 true" },
+        { type: "h2", text: "null、undefined、void 与 never" },
+        { type: "table", headers: ["类型", "含义", "常见位置"], rows: [
+          ["<code>undefined</code>", "属性未赋值 / 可选参数没传", "<code>memo?: string</code> 实际类型是 <code>string | undefined</code>"],
+          ["<code>null</code>", "刻意表示「空值」", "JSON 数据、查无记录返回值"],
+          ["<code>void</code>", "函数执行完没有有意义的返回值", "事件回调、打印日志函数"],
+          ["<code>never</code>", "永远不会正常返回（抛异常或死循环）", "<code>throw</code> 辅助函数、穷举兜底"]
+        ]},
+        { type: "code", name: "ch1_null_void.ts", code: `function logGas(gas: number | undefined): void {
+    console.log("gas:", gas ?? 21000);
+}
+
+logGas(undefined);
+logGas(30000);`, expected: "gas: 21000\ngas: 30000" },
         { type: "tip", kind: "warn", title: "不要随便写 any", body: "<code>any</code> 会直接关掉类型检查，等于退回裸 JS。真不确定外部数据长什么样时，后面第 3 章会学用更安全的 <code>unknown</code>。" },
         { type: "h2", text: "试试让编译器抓错" },
         { type: "p", html: "下面这段代码里故意留了一处正常计算，你可以试着把 <code>amount = 100</code> 改成 <code>amount = \"100\"</code> 再点运行，看 TS 编译器会报什么错。" },

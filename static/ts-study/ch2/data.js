@@ -33,11 +33,16 @@ window.COURSE_CHAPTER = {
         { type: "ul", items: [
           "<code>tip: bigint = 0n</code>：带默认值的参数，不传时自动用 <code>0n</code>。",
           "<code>note?: string</code>：可选参数，在函数体内它的类型其实是 <code>string | undefined</code>。",
+          "<code>...fees: bigint[]</code>：剩余参数（Rest Parameters），把任意多个实参收进数组。",
           "函数也可以作为参数传入（回调），写成 <code>(x: number) => string</code>。"
         ]},
         { type: "code", name: "ch2_functions.ts", code: `function formatAmount(amount: bigint, symbol = "ETH", decimals?: number): string {
     const dec = decimals ?? 18;
     return \`\${amount} \${symbol} (decimals=\${dec})\`;
+}
+
+function sumFees(...fees: bigint[]): bigint {
+    return fees.reduce((acc, f) => acc + f, 0n);
 }
 
 const applyFee = (base: number, rate: (n: number) => number): number => {
@@ -46,7 +51,8 @@ const applyFee = (base: number, rate: (n: number) => number): number => {
 
 console.log(formatAmount(2n));
 console.log(formatAmount(500n, "USDT", 6));
-console.log("含费总额:", applyFee(100, (x) => x * 0.03));`, expected: "2 ETH (decimals=18)\n500 USDT (decimals=6)\n含费总额: 103" }
+console.log("总手续费:", sumFees(10n, 25n, 5n));
+console.log("含费总额:", applyFee(100, (x) => x * 0.03));`, expected: "2 ETH (decimals=18)\n500 USDT (decimals=6)\n总手续费: 40\n含费总额: 103" }
       ]
     },
     {
@@ -75,6 +81,26 @@ const tx: TransferReq = {
 };
 console.log(previewTx(tx));
 console.log(previewTx({ from: "0xA", to: "0xB", amount: 10n, memo: "午饭" }));`, expected: "0xAlice -> 0xBob: 500\n0xA -> 0xB: 10 [午饭]" },
+        { type: "h2", text: "接口继承（extends）与交叉类型（&）" },
+        { type: "code", name: "ch2_extends_intersection.ts", code: `interface BaseTx {
+    readonly chainId: number;
+    from: string;
+}
+
+interface SignedTx extends BaseTx {
+    signature: string;
+}
+
+type WithTimestamp = { createdAt: number };
+type StampedTx = SignedTx & WithTimestamp;
+
+const item: StampedTx = {
+    chainId: 1,
+    from: "0xAlice",
+    signature: "0xsig",
+    createdAt: 1700000000
+};
+console.log(item.chainId, item.from, item.createdAt);`, expected: "1 0xAlice 1700000000" },
         { type: "h2", text: "interface 和 type 的区别" },
         { type: "table", headers: ["特性", "interface", "type"], rows: [
           ["描述对象结构", "支持（最常用）", "支持"],

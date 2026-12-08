@@ -154,7 +154,19 @@ const [ethPrice, usdtPrice] = await Promise.all([
     getPrice("ETH"),
     getPrice("USDT"),
 ]);
-console.log("ETH:", ethPrice, "USDT:", usdtPrice);`, expected: "ETH: 3200 USDT: 1" }
+console.log("ETH:", ethPrice, "USDT:", usdtPrice);`, expected: "ETH: 3200 USDT: 1" },
+        { type: "h2", text: "Promise.allSettled 与 Promise.race" },
+        { type: "p", html: "<code>Promise.allSettled</code> 保证每个任务都出结果（不会因为单个报错而丢掉其余成功项）；<code>Promise.race</code> 取最先完成或最先报错的那个结果，常用于加超时保护。" },
+        { type: "code", name: "ch5_settled_race.ts", code: `async function ping(name: string, fail: boolean): Promise<string> {
+    if (fail) throw new Error(name + " down");
+    return name + " ok";
+}
+
+const settled = await Promise.allSettled([ping("rpc1", false), ping("rpc2", true)]);
+for (const item of settled) {
+    if (item.status === "fulfilled") console.log("UP:", item.value);
+    else console.log("ERR:", item.reason instanceof Error ? item.reason.message : String(item.reason));
+}`, expected: "UP: rpc1 ok\nERR: rpc2 down" }
       ]
     },
     {

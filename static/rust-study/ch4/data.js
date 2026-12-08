@@ -56,7 +56,16 @@ fn main() {
     let mut acc = Account::new("0xAlice", 100);
     acc.deposit(250);
     println!("{}", acc.info());
-}`, expected: "0xAlice: 350" }
+}`, expected: "0xAlice: 350" },
+        { type: "h2", text: "派生宏 #[derive(...)] 与元组结构体" },
+        { type: "code", name: "ch4_derive_tuple_struct.rs", code: `#[derive(Debug, Clone, PartialEq)]
+struct Wei(u64);
+
+fn main() {
+    let a = Wei(500);
+    let b = a.clone();
+    println!("{:?}, equal={}", a, a == b);
+}`, expected: "Wei(500), equal=true" }
       ]
     },
     {
@@ -114,7 +123,15 @@ fn main() {
     if let Status::Confirmed(height) = s1 {
         println!("已上链高度: {}", height);
     }
-}`, expected: "err: out of gas\n已上链高度: 21450000" }
+
+    // 搭配弹出队列循环使用 while let
+    let mut stack = vec![10, 20, 30];
+    let mut sum = 0;
+    while let Some(top) = stack.pop() {
+        sum += top;
+    }
+    println!("出栈求和: {}", sum);
+}`, expected: "err: out of gas\n已上链高度: 21450000\n出栈求和: 60" }
       ]
     },
     {

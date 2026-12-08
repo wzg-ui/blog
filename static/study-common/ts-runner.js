@@ -34,6 +34,7 @@ interface ObjectConstructor {
   keys(o: object): string[];
   values<T>(o: { [s: string]: T } | ArrayLike<T>): T[];
   entries<T>(o: { [s: string]: T } | ArrayLike<T>): [string, T][];
+  fromEntries<T = any>(entries: Iterable<readonly [PropertyKey, T]>): { [k: string]: T };
   assign<T extends {}, U>(target: T, source: U): T & U;
   hasOwn(o: object, v: PropertyKey): boolean;
   freeze<T>(o: T): Readonly<T>;
@@ -100,6 +101,7 @@ interface String {
   replace(searchValue: string | RegExp, replaceValue: string): string;
   replaceAll(searchValue: string | RegExp, replaceValue: string): string;
   padStart(maxLength: number, fillString?: string): string;
+  padEnd(maxLength: number, fillString?: string): string;
   repeat(count: number): string;
   match(regexp: string | RegExp): RegExpMatchArray | null;
   [index: number]: string;
@@ -128,6 +130,7 @@ interface ReadonlyArray<T> {
   join(separator?: string): string;
   slice(start?: number, end?: number): T[];
   map<U>(callbackfn: (value: T, index: number, array: readonly T[]) => U): U[];
+  flatMap<U>(callbackfn: (value: T, index: number, array: readonly T[]) => U | readonly U[]): U[];
   filter(predicate: (value: T, index: number, array: readonly T[]) => unknown): T[];
   filter<S extends T>(predicate: (value: T, index: number, array: readonly T[]) => value is S): S[];
   find(predicate: (value: T, index: number, array: readonly T[]) => unknown): T | undefined;
@@ -155,6 +158,7 @@ interface Array<T> {
   reverse(): T[];
   sort(compareFn?: (a: T, b: T) => number): this;
   map<U>(callbackfn: (value: T, index: number, array: T[]) => U): U[];
+  flatMap<U>(callbackfn: (value: T, index: number, array: T[]) => U | readonly U[]): U[];
   filter(predicate: (value: T, index: number, array: T[]) => unknown): T[];
   filter<S extends T>(predicate: (value: T, index: number, array: T[]) => value is S): S[];
   find(predicate: (value: T, index: number, array: T[]) => unknown): T | undefined;
@@ -248,6 +252,18 @@ declare var console: {
   warn(...data: any[]): void;
   error(...data: any[]): void;
 };
+
+interface Date {
+  getTime(): number;
+  toISOString(): string;
+  toString(): string;
+}
+interface DateConstructor {
+  new(): Date;
+  new(value: number | string): Date;
+  now(): number;
+}
+declare var Date: DateConstructor;
 
 declare function setTimeout(handler: (...args: any[]) => void, timeout?: number): number;
 declare function clearTimeout(id?: number): void;

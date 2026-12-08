@@ -3,7 +3,7 @@ window.COURSE_CHAPTER = {
   chapterKey: "rust-ch6",
   chapterNum: "第 6 章",
   prev: { dir: "ch5", label: "第 5 章 · 错误处理与集合" },
-  next: null,
+  next: { dir: "ch7", label: "第 7 章 · 闭包与迭代器" },
   sections: [
     {
       id: "intro",
@@ -19,6 +19,7 @@ window.COURSE_CHAPTER = {
           "<strong>6.1 Trait 定义、实现与泛型约束</strong>",
           "<strong>6.2 什么时候必须写生命周期 'a</strong>",
           "<strong>6.3 综合示例：完整 Ledger 账本</strong>",
+          "<strong>6.4 常见错误</strong>",
           "<strong>练习题</strong>：共 9 题"
         ]}
       ]
@@ -113,6 +114,18 @@ fn main() {
     println!("超额测试: {:?}", ledger.transfer("0xAlice", "0xBob", 900));
     println!("Alice={}, Bob={}", ledger.balance_of("0xAlice"), ledger.balance_of("0xBob"));
 }`, expected: "转账结果: Ok(())\n超额测试: Err(\"insufficient\")\nAlice=650, Bob=350" }
+      ]
+    },
+    {
+      id: "pitfalls",
+      title: "6.4 常见错误汇总",
+      lead: "泛型、Trait 与生命周期常见问题。",
+      blocks: [
+        { type: "table", headers: ["问题", "原因", "怎么改"], rows: [
+          ["孤儿规则报错（E0117）", "不能在当前包里为外部 Trait 实现外部类型（如为 <code>Vec</code> 实现 <code>Display</code>）", "用元组结构体包一层 <code>struct MyVec(Vec&lt;u64&gt;);</code> 再实现"],
+          ["<code>impl Trait</code> vs <code>dyn Trait</code>", "集合里要混装不同结构体时，编译期静态分发 <code>Vec&lt;impl Trait&gt;</code> 装不下", "改用动态分发特征对象 <code>Vec&lt;Box&lt;dyn Trait&gt;&gt;</code>"],
+          ["<code>E0106: missing lifetime specifier</code>", "函数接收多个引用又返回一个引用", "显式加 <code>&lt;'a&gt;</code> 标明输入输出引用关系"]
+        ]}
       ]
     },
     {

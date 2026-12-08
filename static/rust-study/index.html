@@ -20,19 +20,24 @@
   <main id="top">
     <div class="index-intro">
       <div class="course-wrap">
-        <span class="lang-pill">Rust 2021 · 官方 rustc 沙盒真实编译检查与运行</span>
+        <span class="lang-pill">Rust 2021 · 基础补齐 + 系统 / 网络 / 并发</span>
         <h1>Rust 交互语法课</h1>
-        <p>如果你写过 C++ / Python，这里用最直观的内存与读写锁视角讲清 Rust：从默认不可变、所有权转移、借用检查器一路走到结构体、Result 错误处理与链上账本实战。</p>
+        <p>前 8 章把 Rust 所有权、借用、枚举匹配、错误处理、闭包迭代器与模块 Trait 全部讲透；第 9–11 章切入系统底层内存/字节、网络协议分包与多线程并发。</p>
       </div>
     </div>
     <div class="course-wrap">
       <ul class="chapter-grid" aria-label="课件章节">
-        <li><a href="ch1/" data-ch="rust-ch1"><div class="chapter-top"><span class="chapter-number">第 1 章</span><span class="chapter-progress">0 / 9</span></div><span>变量、mut 与表达式控制流</span><span class="chapter-desc">默认不可变、遮蔽、标量类型、语句 vs 表达式与循环。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="ch2/" data-ch="rust-ch2"><div class="chapter-top"><span class="chapter-number">第 2 章</span><span class="chapter-progress">0 / 9</span></div><span>所有权、Move 与 Clone</span><span class="chapter-desc">Copy vs Move、String 堆内存转移、函数传参归属与步进演示。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="ch3/" data-ch="rust-ch3"><div class="chapter-top"><span class="chapter-number">第 3 章</span><span class="chapter-progress">0 / 9</span></div><span>引用、借用检查器与切片</span><span class="chapter-desc">&T 与 &mut T 互斥规则、NLL 释放、悬垂引用拦截与切片。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="ch4/" data-ch="rust-ch4"><div class="chapter-top"><span class="chapter-number">第 4 章</span><span class="chapter-progress">0 / 9</span></div><span>结构体、枚举与 match 模式匹配</span><span class="chapter-desc">struct 与 impl 方法块、携带数据的 enum、match 穷举与 if let。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="ch5/" data-ch="rust-ch5"><div class="chapter-top"><span class="chapter-number">第 5 章</span><span class="chapter-progress">0 / 9</span></div><span>错误处理与常用集合</span><span class="chapter-desc">Option、Result、? 传播链步进演示，以及 Vec / HashMap 记账。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="ch6/" data-ch="rust-ch6"><div class="chapter-top"><span class="chapter-number">第 6 章</span><span class="chapter-progress">0 / 9</span></div><span>泛型、Trait、生命周期与账本实战</span><span class="chapter-desc">Trait 行为约束、基础生命周期标注 'a 与完整 Ledger 账本实现。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch1/" data-ch="rust-ch1"><div class="chapter-top"><span class="chapter-number">第 1 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>变量、mut 与表达式控制流</span><span class="chapter-desc">默认不可变、checked 溢出保护、标量类型、表达式与循环标签。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch2/" data-ch="rust-ch2"><div class="chapter-top"><span class="chapter-number">第 2 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>所有权、Move 与 Clone</span><span class="chapter-desc">Copy vs Move、部分移动、String 堆内存转移与步进演示。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch3/" data-ch="rust-ch3"><div class="chapter-top"><span class="chapter-number">第 3 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>引用、借用检查器与切片</span><span class="chapter-desc">&T 与 &mut T 互斥规则、NLL 释放、&mut 切片原地修改与演示。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch4/" data-ch="rust-ch4"><div class="chapter-top"><span class="chapter-number">第 4 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>结构体、枚举与 match 模式匹配</span><span class="chapter-desc">struct / derive 派生宏、携带数据的 enum、match 与 while let。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch5/" data-ch="rust-ch5"><div class="chapter-top"><span class="chapter-number">第 5 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>错误处理与常用集合</span><span class="chapter-desc">Option 组合子、Result、? 传播链步进演示，以及 Vec / HashMap。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch6/" data-ch="rust-ch6"><div class="chapter-top"><span class="chapter-number">第 6 章 · 基础</span><span class="chapter-progress">0 / 9</span></div><span>泛型、Trait、生命周期与账本实战</span><span class="chapter-desc">Trait 行为约束、生命周期标注 'a、孤儿规则与 Ledger 账本实现。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch7/" data-ch="rust-ch7"><div class="chapter-top"><span class="chapter-number">第 7 章 · 基础补齐</span><span class="chapter-progress">0 / 9</span></div><span>闭包、迭代器与模式匹配进阶</span><span class="chapter-desc">Fn / FnMut / FnOnce、move、惰性迭代器链与 match 守卫解构。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch8/" data-ch="rust-ch8"><div class="chapter-top"><span class="chapter-number">第 8 章 · 基础补齐</span><span class="chapter-progress">0 / 9</span></div><span>模块系统、标准 Trait 与自定义错误</span><span class="chapter-desc">mod / pub / use 可见性、Display / From 转换衔接 ? 与单元测试。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch9/" data-ch="rust-ch9"><div class="chapter-top"><span class="chapter-number">第 9 章 · 系统</span><span class="chapter-progress">0 / 9</span></div><span>内存布局、智能指针与字节编解码</span><span class="chapter-desc">Box / Rc / RefCell 引用计数与运行时借用演示、大小端字节与 unsafe 边界。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch10/" data-ch="rust-ch10"><div class="chapter-top"><span class="chapter-number">第 10 章 · 网络</span><span class="chapter-progress">0 / 9</span></div><span>网络 I/O、地址解析与二进制协议分包</span><span class="chapter-desc">SocketAddr 解析、Cursor/Read/Write 流读写、帧编解码与粘包半包拆包。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="ch11/" data-ch="rust-ch11"><div class="chapter-top"><span class="chapter-number">第 11 章 · 并发</span><span class="chapter-progress">0 / 9</span></div><span>线程、mpsc 通道、Arc&lt;Mutex&gt; 与异步</span><span class="chapter-desc">spawn+move、Send/Sync 安全、Arc&lt;Mutex&gt; 加锁演示与 Future 原理。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </main>
