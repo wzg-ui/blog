@@ -389,7 +389,7 @@ L_0\sum_{i=1}^{N}p_i^{\mathrm{in}}
 +\sum_{i=1}^{N}p_i^{\mathrm{out}}O_i
 }_{\text{常数 }C_0}\\
 &+\underbrace{
-\sum_{1\leq h<k\leq N}
+\sum_{1 \le h \lt k \le N}
 O_{\pi_h}p_{\pi_k}^{\mathrm{in}}
 }_{\mathrm{VarCost}(\pi)}
 \end{aligned}
@@ -416,24 +416,13 @@ O_Ap_B^{\mathrm{in}}
 
 把所有前人写、后人读的成本加起来，就是：
 
-\[
-\mathrm{VarCost}(\pi)
-=
-\sum_{1\leq h<k\leq N}
-O_{\pi_h}p_{\pi_k}^{\mathrm{in}}
-\]
+$$\mathrm{VarCost}(\pi) = \sum_{1 \le h \lt k \le N} O_{\pi_h} p_{\pi_k}^{\mathrm{in}}$$
 
 也就是说，\(C_0\) 是固定死账，**唯一能靠排序优化的只有这些成对交叉项**。
 
 所以，原本看起来很复杂的总成本问题，现在就变成了：
 
-\[
-\boxed{
-\min_{\pi}
-\sum_{1\leq h<k\leq N}
-O_{\pi_h}p_{\pi_k}^{\mathrm{in}}
-}
-\]
+$$\boxed{\min_{\pi} \sum_{1 \le h \lt k \le N} O_{\pi_h} p_{\pi_k}^{\mathrm{in}}}$$
 
 **2. 相邻交换：先看看两个人换位置会发生什么**
 
@@ -477,15 +466,7 @@ C_{\mathrm{after}}=O_jp_i^{\mathrm{in}}
 
 所以交换后的差价就是：
 
-\[
-\boxed{
-\Delta\mathrm{VarCost}
-=
-\text{换完后的钱}-\text{换之前的钱}
-=
-O_jp_i^{\mathrm{in}}-O_ip_j^{\mathrm{in}}
-}
-\]
+$$\boxed{\Delta \mathrm{VarCost} = \text{换完后的钱} - \text{换之前的钱} = O_j p_i^{\mathrm{in}} - O_i p_j^{\mathrm{in}}}$$
 
 **3. 从交换差价推出排序条件**
 
