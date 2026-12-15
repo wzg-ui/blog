@@ -1,4 +1,5 @@
 const COURSES = [
+  { prefix: "/study", title: "课程中心", brand: "PIEMM · 课程" },
   { prefix: "/c-study", title: "C 交互课程", brand: "PIEMM · C" },
   { prefix: "/cpp-study", title: "C++ 交互课程", brand: "PIEMM · C++" },
   { prefix: "/python-study", title: "Python 交互课程", brand: "PIEMM · Python" },

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课程中心 · PIEMM</title>
+  <link rel="stylesheet" href="../study-common/course-base.css">
+</head>
+<body class="handout-index">
+  <header class="index-header">
+    <div class="course-wrap">
+      <a class="site-brand" href="#top">PIEMM · 课程中心</a>
+      <nav aria-label="相关页面">
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="index-intro">
+      <div class="course-wrap">
+        <span class="lang-pill">全站交互课程 · 5 门语言 + 3 本经典教材</span>
+        <h1>课程中心</h1>
+        <p>全站 8 门课程统一打包收纳，一次验证密码即可互通访问；代码支持在线编译/运行与自动判题，学习进度自动保存在当前浏览器。</p>
+        <div class="total-progress-bar">
+          <span id="hub-total-label">总进度：0 / 118 章完成（已答对 0 题）</span>
+          <span class="total-progress-track"><i class="total-progress-fill" id="hub-total-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="course-wrap parts-wrap">
+      <section class="part-section" data-part-sec="langs">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">语言与工程 · 5 门</span>
+            <h2 class="part-title">编程语言</h2>
+          </div>
+          <span class="part-progress" data-part-progress="langs">0 / 43 章完成</span>
+          <p class="part-sub">涵盖系统底层 C/C++20、Python 讲义与课件、TypeScript 交互/业务/跨端开发，以及 Rust 系统/网络/并发编程。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="编程语言课程">
+          <li><a href="../c-study/" data-part="langs" data-course-prefix="c-ch" data-chapter-count="10"><div class="chapter-top"><span class="chapter-number">C17 · 3 Parts / 10 章</span><span class="chapter-progress">0 / 10 章</span></div><span>C</span><span class="chapter-desc">系统语言语法与工程实践：定宽类型、UB 防线、指针与对齐、Arena、Opaque ABI、vtable、原子与 pthread。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="../cpp-study/" data-part="langs" data-course-prefix="cpp-ch" data-chapter-count="11"><div class="chapter-top"><span class="chapter-number">C++20 · 3 Parts / 11 章</span><span class="chapter-progress">0 / 11 章</span></div><span>C++</span><span class="chapter-desc">现代 C++20 语法与产品工程开发：内存布局、RAII、Concepts、Ranges、并发、PIMPL 与 C ABI 互操作。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="../python-study/" data-part="langs"><div class="chapter-top"><span class="chapter-number">Python 3 · 讲义 + 课件</span><span class="chapter-progress">讲义 + 10 课件</span></div><span>Python</span><span class="chapter-desc">博客关联语法讲义与 10 套 Pyodide 交互课件，支持照着写、从空白写与在线判题。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="../ts-study/" data-part="langs" data-course-prefix="ts-ch" data-chapter-count="11"><div class="chapter-top"><span class="chapter-number">TypeScript 5.6 · 11 章</span><span class="chapter-progress">0 / 11 章</span></div><span>TypeScript</span><span class="chapter-desc">基础补齐 + 交互 / 业务 / 跨端实战：类型收窄、泛型工具类型、异步状态机、品牌类型与跨端适配器。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="../rust-study/" data-part="langs" data-course-prefix="rust-ch" data-chapter-count="11"><div class="chapter-top"><span class="chapter-number">Rust 2021 · 11 章</span><span class="chapter-progress">0 / 11 章</span></div><span>Rust</span><span class="chapter-desc">基础补齐 + 系统 / 网络 / 并发实战：所有权、借用生命周期、错误处理、底层字节、分包与多线程并发。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+      <section class="part-section" data-part-sec="books">
+        <div class="part-header">
+          <div class="part-header-left">
+            <span class="part-badge">经典教材 · 3 本</span>
+            <h2 class="part-title">经典计算机教材</h2>
+          </div>
+          <span class="part-progress" data-part-progress="books">0 / 75 章完成</span>
+          <p class="part-sub">严格按原书章节顺序编排，一章一页，全部核心算法与系统模拟器均配可运行实现与自动判题。</p>
+        </div>
+        <ul class="chapter-grid" aria-label="经典计算机教材课程">
+          <li><a href="../clrs-study/" data-part="books" data-course-prefix="clrs-ch" data-chapter-count="35"><div class="chapter-top"><span class="chapter-number">C++20 · 7 Parts / 35 章</span><span class="chapter-progress">0 / 35 章</span></div><span>CLRS</span><span class="chapter-desc">《算法导论》第 3 版原书全 35 章：红黑树、B 树、斐波那契堆、最大流、FFT/NTT、计算几何与近似算法。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="../csapp-study/" data-part="books" data-course-prefix="csapp-ch" data-chapter-count="12"><div class="chapter-top"><span class="chapter-number">C17 · 3 Parts / 12 章</span><span class="chapter-progress">0 / 12 章</span></div><span>CSAPP</span><span class="chapter-desc">《深入理解计算机系统》第 3 版原书全 12 章：IEEE 754、五级流水线、组相联 Cache、ELF 链接、Malloc 与 RIO。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="../aima-study/" data-part="books" data-course-prefix="aima-ch" data-chapter-count="28"><div class="chapter-top"><span class="chapter-number">Python 3 · 7 Parts / 28 章</span><span class="chapter-progress">0 / 28 章</span></div><span>AIMA</span><span class="chapter-desc">《人工智能：现代方法》第 4 版原书全 28 章：A*/α-β/CSP、概率推理与 MDP、自动微分、强化学习与安全对齐。</span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const partStats = new Map();
+      let totalDoneCh = 0;
+      let totalCh = 0;
+      let totalCorrectEx = 0;
+      let totalExpectedEx = 0;
+
+      document.querySelectorAll("[data-course-prefix]").forEach((link) => {
+        const prefix = link.dataset.coursePrefix;
+        const count = Number(link.dataset.chapterCount || 0);
+        const pid = link.dataset.part;
+        if (!partStats.has(pid)) partStats.set(pid, { done: 0, total: 0 });
+        const ps = partStats.get(pid);
+        ps.total += count;
+        totalCh += count;
+
+        let courseDoneCh = 0;
+        for (let i = 1; i <= count; i++) {
+          let correct = 0;
+          let chTotal = 9;
+          try {
+            const raw = localStorage.getItem("study-summary:" + prefix + i);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (typeof parsed.correct === "number") correct = parsed.correct;
+              if (typeof parsed.total === "number" && parsed.total > 0) chTotal = parsed.total;
+            }
+          } catch {}
+          totalCorrectEx += correct;
+          totalExpectedEx += chTotal;
+          if (chTotal > 0 && correct === chTotal) {
+            courseDoneCh++;
+            ps.done++;
+            totalDoneCh++;
+          }
+        }
+
+        const badge = link.querySelector(".chapter-progress");
+        const isDone = count > 0 && courseDoneCh === count;
+        if (badge) {
+          badge.textContent = isDone ? `${courseDoneCh} / ${count} 章 ✓` : `${courseDoneCh} / ${count} 章`;
+          badge.classList.toggle("is-done", isDone);
+        }
+      });
+
+      partStats.forEach((ps, pid) => {
+        const el = document.querySelector(`[data-part-progress="${pid}"]`);
+        if (el) {
+          el.textContent = `${ps.done} / ${ps.total} 章完成`;
+          el.classList.toggle("is-done", ps.total > 0 && ps.done === ps.total);
+        }
+      });
+
+      const lbl = document.getElementById("hub-total-label");
+      const fill = document.getElementById("hub-total-fill");
+      if (lbl) lbl.textContent = `总进度：${totalDoneCh} / ${totalCh} 章完成（已答对 ${totalCorrectEx} 题）`;
+      if (fill && totalExpectedEx > 0) {
+        fill.style.width = ((totalCorrectEx / totalExpectedEx) * 100).toFixed(1) + "%";
+      }
+    })();
+  </script>
+</body>
+</html>
