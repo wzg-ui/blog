@@ -204,7 +204,7 @@ $$
 
 $$
 \begin{aligned}
-\operatorname{pos}_\pi(i)&<\operatorname{pos}_\pi(j)&&\forall(i,j)\in\mathcal D,\\
+\operatorname{pos}_\pi(i)&\lt \operatorname{pos}_\pi(j)&&\forall(i,j)\in\mathcal D,\\
 l_i&\le\operatorname{pos}_\pi(i)\le r_i&&\forall i\in\{1,\ldots,N\},\\
 \mathrm{Cost}(\pi)&\le B.
 \end{aligned}
@@ -249,8 +249,7 @@ $$
 当 \(U>0\) 且 \(Q+G(\pi)>0\) 时，原始得分取对数后得到
 
 $$
-\ln \mathrm{Points}(\pi)
-=
+\ln \mathrm{Points}(\pi)=
 \underbrace{\ln\frac{100}{U}-\frac{C_0}{B}}_{\text{与排列无关}}
 +\ln\!\bigl(Q+G(\pi)\bigr)
 -\frac{\mathrm{VarCost}(\pi)}{B}
@@ -271,7 +270,7 @@ $$
 -0.002E(\pi)\\
 \mathrm{s.t.}\quad&
 \pi\in\mathfrak S_N,\\
-&\operatorname{pos}_\pi(i)<\operatorname{pos}_\pi(j)
+&\operatorname{pos}_\pi(i)\lt \operatorname{pos}_\pi(j)
 &&\forall(i,j)\in\mathcal D,\\
 &l_i\le\operatorname{pos}_\pi(i)\le r_i
 &&\forall i\in\{1,\ldots,N\},\\
