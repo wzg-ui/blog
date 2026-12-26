@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 2 章：区块链的基础概念 · 区块链导论 · PIEMM</title>
+  <link rel="stylesheet" href="../../study-common/course-base.css">
+  <link rel="stylesheet" href="../bc-study.css">
+  <link rel="stylesheet" href="../../katex/katex.min.css">
+</head>
+<body class="bc-page" data-bc-summary-key="bc-ch3">
+  <header class="bc-topbar">
+    <div class="bc-topbar-inner">
+      <a class="bc-brand" href="../">PIEMM · 区块链导论</a>
+      <nav class="bc-top-nav" aria-label="课程导航">
+        <a href="../">课程总览</a>
+        <a href="../../study/">课程中心</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="bc-shell">
+    <aside class="bc-sidebar" aria-label="本章目录">
+      <div class="bc-side-progress">
+        <div id="bc-side-progress-text">本章复习进度：0 / 4 项 (0%)</div>
+        <div class="bc-side-bar"><i id="bc-side-progress-fill"></i></div>
+      </div>
+      <div class="bc-side-title">本章目录</div>
+      <ul class="bc-toc">
+        <li><a href="#part-1" class="is-part">Part 1 · 分布式系统与 CAP 一致性 (P01–P11)</a></li>
+<li><a href="#p1-s1" class="">P01 · 封面：第二章 区块链的基础概念</a></li>
+<li><a href="#p1-s2" class="">P02 · 本章目录：三大核心板块</a></li>
+<li><a href="#p1-s3" class="">P03 · 章节过渡：1 分布式系统</a></li>
+<li><a href="#p1-s4" class="">P04 · 2.1.1 集中式系统的概念与痛点</a></li>
+<li><a href="#p1-s5" class="">P05 · 2.1.1 分布式系统的概念与架构</a></li>
+<li><a href="#p1-s6" class="">P06 · 2.1.1 分布式系统的两层定义与四大特征</a></li>
+<li><a href="#p1-s7" class="">P07 · 2.1.2 FLP 不可能性定理</a></li>
+<li><a href="#p1-s8" class="">P08 · 2.1.2 CAP 原理（一致性、可用性、分区容错性）</a></li>
+<li><a href="#p1-s9" class="">P09 · 2.1.3 分布式系统的一致性与影响因素</a></li>
+<li><a href="#p1-s10" class="">P10 · 2.1.3 容错率与达成一致性的三大基本要求</a></li>
+<li><a href="#p1-s11" class="">P11 · 2.1.3 强一致性 vs 弱一致性（最终一致性）</a></li>
+<li><a href="#part-2" class="is-part">Part 2 · 三类区块链与应用场景界定 (P12–P23)</a></li>
+<li><a href="#p2-s1" class="">P12 · 2.1.4 分布式系统的安全可信</a></li>
+<li><a href="#p2-s2" class="">P13 · 章节过渡：2 区块链的分类</a></li>
+<li><a href="#p2-s3" class="">P14 · 2.2.1 公有链（Public Blockchain）</a></li>
+<li><a href="#p2-s4" class="">P15 · 2.2.2 联盟链（Consortium Blockchain）</a></li>
+<li><a href="#p2-s5" class="">P16 · 2.2.3 私有链（Private Blockchain）</a></li>
+<li><a href="#p2-s6" class="">P17 · 章节过渡：3 区块链的应用</a></li>
+<li><a href="#p2-s7" class="">P18 · 2.3.1 公有链的应用与“三种货币”概念界定</a></li>
+<li><a href="#p2-s8" class="">P19 · 2.3.1 什么是 Token（通证）？</a></li>
+<li><a href="#p2-s9" class="">P20 · 2.3.2 联盟链的应用场景（金融与非金融）</a></li>
+<li><a href="#p2-s10" class="">P21 · 2.3.3 区块链应用发展的三个阶段</a></li>
+<li><a href="#p2-s11" class="">P22 · 2.3.3 优势、性能瓶颈与多技术融合</a></li>
+<li><a href="#p2-s12" class="">P23 · 结尾页：第二章 谢谢</a></li>
+<li><a href="#p2-s13" class="">📝 本章高频自测与复习（先自测，再展开看答案）</a></li>
+      </ul>
+    </aside>
+
+    <main class="bc-main">
+      <section class="bc-hero">
+        <span class="lang-pill">第 2 章 · 基础</span>
+        <h1>第 2 章：区块链的基础概念</h1>
+        <p>集中式 vs 分布式系统、FLP 不可能原理、CAP 定理、一致性与公链/联盟链/私有链三分法。</p>
+        <div class="bc-hero-meta">
+          <span class="bc-chip">通俗例子 + 408 / DB / 算法精讲</span>
+          <span class="bc-chip">本地 KaTeX + Mermaid 离线渲染</span>
+          
+        </div>
+      </section>
+
+      
+
+      <article class="bc-article bc-content">
+        <div class="bc-section-divider" id="part-1"><h2>Part 1 · 分布式系统与 CAP 一致性 (P01–P11)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：区块链不是凭空冒出来的黑魔法，它本质上是<strong>分布式系统</strong>这个计算机老牌学科里长出来的新物种。本篇用最直白的语言，把 <strong>集中式 vs 分布式架构、主从数据库、缓存加速、FLP 不可能性定理、CAP 权衡、容错率手算（CFT vs BFT）、强一致 vs 最终一致</strong> 这些 408/分布式核心硬骨头彻底嚼碎。
+</p>
+</blockquote>
+<hr>
+<h2 id="p1-s1">P01 · 封面：第二章 区块链的基础概念</h2>
+<blockquote>
+<p><strong>本页导读</strong>：正式进入教材第二章，本章回答三个最基础的问题——区块链建在什么地基上（分布式系统）、区块链按开放程度分哪几类（公有/联盟/私有链）、以及它们各自能干什么（应用与演进趋势）。</p>
+</blockquote>
+<hr>
+<h2 id="p1-s2">P02 · 本章目录：三大核心板块</h2>
+<blockquote>
+<p><strong>本页导读</strong>：全章分三块层层递进：先打好 <strong>分布式系统</strong> 的理论地基（CAP、一致性、安全可信），再按权限与信任边界划分 <strong>区块链的分类</strong>，最后落地到 <strong>区块链的应用</strong> 与行业发展趋势。</p>
+</blockquote>
+<hr>
+<h2 id="p1-s3">P03 · 章节过渡：1 分布式系统</h2>
+<blockquote>
+<p><strong>本页导读</strong>：第一小节从“为什么单台大电脑扛不住”讲起，一步步引出分布式系统最大的噩梦——<strong>网络会断、机器会挂、大家怎么把账对齐</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="p1-s4">P04 · 2.1.1 集中式系统的概念与痛点</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：所谓<strong>集中式系统</strong>，就是把所有数据和计算都塞进“一个总大脑”（中心服务器 + 中心数据库），所有用户的电脑和手机都得排着队找它办事。</li>
+<li><strong>生活例子</strong>：全校 2 万名学生吃饭，整个学校却只开了<strong>唯一一个打饭窗口</strong>。平时人少时管理特别省心（就一个窗口、一本账）；但一到中午 12 点下课，队伍排到操场（扩展性不足），万一打饭阿姨今天生病请假，全校 2 万人直接集体饿肚子（单点故障）。</li>
+</ul>
+<h3>二、计算机科班视角（C/S 架构、纵向扩展天花板与单点故障 SPOF）</h3>
+<p>看 PPT 左侧示意图：云朵里面只有一份集中的“数据库”和“服务器”，下面的“PC 用户”和“移动用户”全部直连这一个中心点。这里藏着计算机系统结构里的三个经典概念：</p>
+<ol>
+<li><strong>什么是“可扩展性不足”？（纵向扩展 Scale-Up 的物理极限）</strong>
+   - <strong>是什么</strong>：集中式系统变慢了，只能给这台中心机换更强的 CPU、插更大的内存条、换更快的 SSD（这叫<strong>纵向扩展 / Scale-Up</strong>，也叫买更贵的小型机/大型机）。
+   - <strong>底层瓶颈</strong>：单台主板插槽数量有限、CPU 主频受功耗和散热墙（Power Wall）限制，性能提升是非线性烧钱的——买一台性能翻倍的顶配服务器，价格可能翻 10 倍，而且总有一个物理上限突破不了。</li>
+<li><strong>什么是“单点故障（SPOF, Single Point of Failure）”？</strong>
+   - <strong>是什么</strong>：整个系统里存在某个“一倒全倒”的关键节点，没有任何替补。
+   - <strong>用数字算一下可用性差距</strong>：假设单台服务器全年正常运行的概率是 <strong>99%</strong>（两个 9），那它一年要宕机 $365 \times 1\% = 3.65$ 天；如果拆成 3 台互为备份的独立机器（哪怕每台仍是 99%），3 台同时挂掉的概率骤降到 $(1\%)^3 = 0.0001\%$，可用性飙升到 <strong>99.9999%（六个 9）</strong>，全年停机时间缩短到 <strong>约 31 秒</strong>！</li>
+<li><strong>集中式系统的真实优点（别一棒子打死）</strong>
+   - 在并发量不大、且所有用户都信任这个中心管理员的场景（如学校教务处成绩查询、小公司内部 OA），集中式系统<strong>部署简单、数据永远天然一致（没有多机同步烦恼）、运维成本最低</strong>，反而是最优解。</li>
+</ol>
+<hr>
+<h2 id="p1-s5">P05 · 2.1.1 分布式系统的概念与架构</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：既然一台“超级电脑”既贵又怕挂，那就换思路——买<strong>一堆便宜的普通电脑</strong>，用网线连成一张网，大家分工合作、互通消息，共同对外干活，这就是<strong>分布式系统</strong>。</li>
+<li><strong>生活例子</strong>：把刚才那个“唯一的总打饭窗口”拆分成现代化连锁餐厅后厨：<strong>1 个主厨配菜（主数据库）+ 3 个帮厨分装（从数据库）+ 前台迎宾分流（代理服务器）+ 热菜保温台（缓存服务器）</strong>，各司其职，人再多也能同时出餐。</li>
+</ul>
+<h3>二、计算机科班视角（把 PPT 左图 2-2 里的每个服务器名词全讲透！）</h3>
+<p>PPT 左侧的“图 2-2 分布式系统构架示意图”画得非常工程化，把里面出现的组件一次性讲明白：</p>
+<ol>
+<li><strong>数据库集群：主数据库（Master）+ 多个从数据库（Slave）</strong>
+   - <strong>是什么</strong>：MySQL 等关系型数据库最常见的<strong>主从复制（Master-Slave Replication）与读写分离</strong>架构。
+   - <strong>底层原理怎么跑</strong>：写操作（新增订单、转账扣款）统一发给“主数据库”，主库把改动记录成 <code>binlog</code> 日志异步/半同步发给 3 个“从数据库”照抄；而占网站流量 80%~90% 的读操作（刷商品页、查余额）直接分摊给多个“从数据库”，扛住高并发。</li>
+<li><strong>应用服务器集群（Web / 文件 / 邮件 / 代理 / 缓存服务器）</strong>
+   - <strong>代理服务器（如 Nginx）</strong>：站在最前面的“交通警察”，收到 PC 和手机发来的 HTTP 请求后，按负载均衡算法（轮询、最少连接等）均匀转发给后端空闲服务器，防止某一台被压垮。
+   - <strong>缓存服务器（如 Redis）</strong>：把最热门的数据提前放在<strong>内存（RAM）</strong> 里。为什么快？计组存储层次给你算笔账：<strong>读内存耗时约 100 纳秒，读机械硬盘约 10 毫秒，相差整整 10 万倍</strong>（就算对比高速 NVMe SSD 也要快几十到上百倍）！</li>
+<li><strong>节点之间怎么协作？——“消息传递（Message Passing）”而非“共享内存”</strong>
+   - <strong>和单机多线程的区别</strong>：同一台电脑里的两个线程可以直接读写同一块内存变量；但分布式系统里的计算机各自独立（物理上可能隔着几千公里），只能通过计算机网络（TCP/IP、HTTP、RPC）发数据包来回沟通——<strong>而网线是会延迟、会丢包、会被挖断的，这就是后面 FLP 和 CAP 所有难题的总源头</strong>。</li>
+</ol>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    subgraph Central[&quot;集中式系统 (单点风险)&quot;]
+        C_U1[&quot;PC用户&quot;] --&gt; C_S[&quot;单台中心服务器\n+ 单一数据库&quot;]
+        C_U2[&quot;移动用户&quot;] --&gt; C_S
+        C_S -.-&gt; C_Risk[&quot;一旦宕机 = 全员停服\n(单点故障 SPOF)&quot;]
+    end
+
+    subgraph Dist[&quot;分布式系统 (集群协作与冗余)&quot;]
+        D_U1[&quot;PC/移动用户&quot;] --&gt; Proxy[&quot;代理服务器\n(负载均衡分流)&quot;]
+        Proxy --&gt; App1[&quot;Web/文件/邮件\n应用服务器集群&quot;]
+        Proxy --&gt; Cache[&quot;缓存服务器 Redis\n(内存级微秒加速)&quot;]
+        App1 --&gt; Master[&quot;主数据库 Master\n(负责写操作)&quot;]
+        Master --&gt; Slave1[&quot;从数据库 1\n(副本与读分摊)&quot;]
+        Master --&gt; Slave2[&quot;从数据库 2\n(副本与读分摊)&quot;]
+    end</div></div>
+<hr>
+<h2 id="p1-s6">P06 · 2.1.1 分布式系统的两层定义与四大特征</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：分布式系统对内是“一群各自独立的电脑靠发消息协同打工”，但对外必须装得像“一台完美无瑕的大电脑”，让普通用户压根感觉不到后台换了几台机器。</li>
+<li><strong>生活例子</strong>：你在购物 App 上点下单，后台其实是北京的推荐服务器、杭州的订单服务器、上海的支付服务器和深圳的库存服务器在 100 毫秒内狂发消息协作；但对你来说，就像在操作手机里“一个统一的 App”。</li>
+</ul>
+<h3>二、计算机科班视角（拆解定义 ② 与四大特征背后的 408 原理）</h3>
+<p>定义里特别强调：<strong>② 用户从功能逻辑上就像访问单个计算机系统一样</strong>，这在操作系统与分布式教材里叫做<strong>透明性（Transparency，包括位置透明、故障透明、复制透明）</strong>。再逐个拆解它的四大特征：</p>
+<ol>
+<li><strong>分布性（跨地理空间）</strong>
+   - 节点可以部署在机房不同机架，甚至全球不同洲。物理限制决定了光在光纤里的传播速度约 $2 \times 10^8\text{ m/s}$，北京发一个包到纽约绕一圈（RTT）物理极限也要上百毫秒，<strong>不可能实现绝对零延迟</strong>。</li>
+<li><strong>可扩展性（水平扩展 Scale-Out）</strong>
+   - 对比集中式的“买更贵的单机（纵向扩展）”，分布式系统采用<strong>水平扩展（Scale-Out）</strong>：双十一流量暴涨 10 倍，直接临时多加 100 台普通云主机并入集群；流量回落再自动释放，弹性极强。</li>
+<li><strong>对等性（去中心化 + 副本冗余）</strong>
+   - 注意这里的进阶区分：普通互联网分布式集群（如 P05 的主从库）往往还有“主/从”之分；而<strong>对等式分布式系统（P2P 网络，区块链正是典型代表）</strong> 里所有节点地位平等，没有“总司令主机”。每份数据在多个节点保留副本，挂掉一两台机器，直接从别的副本读取，数据不丢。</li>
+<li><strong>并发性（OS 并发控制与竞态条件）</strong>
+   - <strong>原理与坑点</strong>：多个独立节点在同一毫秒修改同一份共享资源（比如库存只剩 1 件商品，节点 A 和节点 B 同时读到 <code>stock = 1</code>，都以为够卖，双双扣减成功导致超卖），这就是操作系统里的<strong>竞态条件（Race Condition）</strong>。
+   - <strong>区别</strong>：单机操作系统用 CPU 原子指令和内存互斥锁（Mutex）解决；分布式系统没有共享内存，只能靠<strong>分布式锁、乐观锁版本号或全局共识排序</strong>来解决——这也直接呼应了《第一课》逻辑 02：<strong>防双花本质就是解决并发冲突的全局排序</strong>。</li>
+</ol>
+<h3>三、私链关联</h3>
+<p>在“Rust + TS 加密记忆私链”项目中，每个成员运行的 Rust 节点都是<strong>对等节点（P2P）</strong>：没有中心云服务器，任何一台电脑离线或损坏，都可以从其他成员节点的副本完整恢复加密账本。</p>
+<hr>
+<h2 id="p1-s7">P07 · 2.1.2 FLP 不可能性定理</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：1985 年三位计算机大牛用纯数学证明了一条让人绝望的铁律——<strong>在消息随时可能迟到（异步网络）的环境里，只要允许哪怕 1 台电脑随时可能死机，就绝对造不出一个“既保证大家永远意见一致、又保证一定能在有限时间内出结果”的完美算法</strong>。</li>
+<li><strong>生活例子</strong>：你给异地室友发微信问“今晚吃火锅吗？”，半小时没收到回复。你彻底陷入两难：他到底是<strong>手机摔碎关机了（节点宕机）</strong>，还是<strong>正在坐高铁进隧道没信号，再等 5 分钟就会回（网络异步延迟）</strong>？如果你不等了直接自己决定去吃烧烤，可能他 1 秒后回复“吃火锅”导致意见分裂；如果你死等他回复，万一他真关机了，你们就永远决定不下来（无限卡死）！</li>
+</ul>
+<h3>二、计算机科班视角（为什么 FLP 被称为分布式领域最伟大的定理之一？）</h3>
+<p>小白千万别只背名字，一定要懂它成立的<strong>三个严格前提</strong>，因为工程界所有共识算法都是在“悄悄打破其中一个前提”来活命的：</p>
+<ol>
+<li><strong>前提一：纯异步通信模型（Asynchronous Network）</strong>
+   - <strong>是什么</strong>：网络没有“最长送达时间上限”。一个数据包可能 1 毫秒到，也可能堵在路由器里 3 天才到，你永远无法通过“等了 10 秒没回”就 100% 断定对方死了。
+   - <strong>对比同步网络</strong>：如果物理上规定“发出去的消息 100 毫秒内必达，超过 100 毫秒没回就 100% 死了”，那共识其实是很容易做到的——但真实互联网不是同步网络！</li>
+<li><strong>前提二：确定性算法（Deterministic）</strong>
+   - <strong>是什么</strong>：给定相同的输入状态，节点下一步动作完全固定，不允许靠“掷骰子/随机数”碰运气。</li>
+<li><strong>前提三：至少允许 1 个节点崩溃失效（Crash Fault）</strong>
+   - 哪怕不考虑坏人作恶（不考虑拜占庭故障），仅仅是允许 1 台机器突然断电死机，FLP 结论就依然成立！</li>
+</ol>
+<ul>
+<li><strong>既然数学证明“不可能”，为什么今天的 Raft、PBFT、比特币都能跑？</strong></li>
+<li><strong>破局套路 A（放弃纯异步 -&gt; 改用“部分同步” + 超时重试）</strong>：如 Raft、Paxos、PBFT。它们保证<strong>安全性（绝对不出错/不分叉）</strong> 永远成立，只在网络恢复正常的一段时间窗口内保证很快出结果；极端断网时宁可先卡住暂停，也不乱下结论。</li>
+<li><strong>破局套路 B（放弃确定性 -&gt; 引入随机化）</strong>：如比特币 PoW，大家靠随机猜 <code>nonce</code> 哈希“掷骰子”选出记账人，在概率意义上极高概率达成收敛。</li>
+</ul>
+<hr>
+<h2 id="p1-s8">P08 · 2.1.2 CAP 原理（一致性、可用性、分区容错性）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：分布式系统里有三个大家都想要的好东西——<strong>账本时刻完全同步（C）、随时来问都立刻给答复（A）、网线挖断成两截系统还能顶着干活（P）</strong>；但铁律规定，<strong>你最多只能保住其中两个，必须委屈第三个</strong>。</li>
+<li><strong>生活例子</strong>：一家网红奶茶店开了东校区、西校区两家分店，共用一张电子充值卡，平时靠宽带实时同步余额。某天施工队把两校区之间的光纤挖断了（<strong>发生网络分区 P</strong>），这时小明拿着卡里仅剩的 20 块钱走进东校区点单，店长面临终极二选一：</li>
+<li><strong>保 C 弃 A（CP 模式）</strong>：为了绝对防止小明刚在东校区刷完 20 块、马上跑去西校区再刷 20 块（双花！），东校区店长果断挂出“系统断网维护，暂停刷卡”的牌子。余额绝对安全一致，但顾客没法用（牺牲可用性）。</li>
+<li><strong>保 A 弃 C（AP 模式）</strong>：店长怕得罪顾客，决定东、西两店先各自照常收钱扣款，等晚上光纤修好再合并对账。顾客随时都能买到奶茶（保住可用性），但断网期间两店账本出现不一致甚至短暂透支（牺牲强一致性）。</li>
+</ul>
+<h3>二、计算机科班视角（拆解 CAP 三字母 + 必看避坑提醒！）</h3>
+<ol>
+<li><strong>精确定义拆解</strong>
+   - <strong>C — 一致性（Consistency，特指线性一致性）</strong>：任意时刻对任意节点发起读请求，拿到的都必须是<strong>全网最新一次写操作</strong>的结果（仿佛所有副本合为一份）。
+   - <strong>A — 可用性（Availability）</strong>：只要某个节点本身没宕机，收到请求后<strong>必须在有限时间内返回一个正常响应</strong>（不能报错拒绝服务，也不能无限死等）。
+   - <strong>P — 分区容错性（Partition Tolerance）</strong>：当节点之间的通信链路中断，集群被劈成两个互不相通的“孤岛”时，系统整体依然能对外运作。</li>
+<li><strong>⚠️ 科班避坑指南：考试口径 vs 现代工程口径</strong>
+   - <strong>看 PPT 最后一句</strong>：“大部分时候网络都是可靠的，网络分区出现概率小但很难完全避免，所以实际情况一般弱化分区容错性。”——<strong>做课程客观题/填空题时请记住教材这句话</strong>，它对应的是单机房高可靠局域网或传统单库场景（即追求 <strong>CA</strong>，如单机 MySQL / 传统银行集中式核心库）。
+   - <strong>但做真实分布式/区块链架构设计时必须清楚</strong>：只要多台机器跨网络互联，交换机故障、光纤被挖断、路由器拥塞丢包（<strong>P</strong>）是客观物理事实，<strong>你不可能用代码禁止挖掘机挖断网线</strong>！因此跨网络的分布式系统必须默认接受 <strong>P 会发生</strong>，真正能选的只有两条路：<ul>
+<li><strong>CP 路线（断网宁停服，绝不分叉）</strong>：如 ZooKeeper、etcd、以及采用 PBFT/Tendermint 的<strong>联盟链/许可链</strong>——少数派孤岛直接拒绝出块，保证金融账本绝不双花。</li>
+<li><strong>AP 路线（断网继续出块，事后再收敛）</strong>：如 Cassandra、DNS、以及<strong>比特币/以太坊等 PoW 公链</strong>——哪怕海底光缆断了，亚洲矿工和美洲矿工照样各自正常出块（高可用），等光缆修好后，按“最长链原则”扔掉短的那条分叉，慢慢回到<strong>最终一致</strong>。</li>
+</ul>
+</li>
+</ol>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    Event[&quot;分布式集群运行中:\n突发网线断开形成网络分区 (P)&quot;] --&gt; Choice{&quot;架构师的终极二选一&quot;}
+    Choice --&gt;|&quot;金融/强账本优先:\n选 CP (牺牲 A)&quot;| CP[&quot;少数派分区拒绝写入/暂停服务\n绝对不产生分叉和双花&quot;]
+    Choice --&gt;|&quot;开放/永不宕机优先:\n选 AP (牺牲强 C)&quot;| AP[&quot;两边孤岛各自继续接收交易出块\n短暂出现两条不一致的分叉账本&quot;]
+    CP --&gt; CP_Ex[&quot;典型代表:\n联盟链 PBFT / Raft / ZooKeeper&quot;]
+    AP --&gt; AP_Ex[&quot;典型代表:\n比特币 PoW (网通后靠最长链恢复最终一致)&quot;]</div></div>
+<hr>
+<h2 id="p1-s9">P09 · 2.1.3 分布式系统的一致性与影响因素</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：<strong>分布式系统的一致性</strong>，就是不管网络多卡、电脑快慢差多少，大家按同一套规矩把同一批操作执行完之后，<strong>每个人手里算出来的最终账本必须一模一样</strong>。</li>
+<li><strong>生活例子</strong>：班里 4 个班委各自拿一个小本本同步记班费：A 同学写字飞快（高性能节点），B 同学一边记一边刷手机慢半拍（算力弱/长尾延迟），C 同学突然去上厕所了（临时宕机），D 同学离得远没听清刚才谁交了 50 块（网络延迟/丢包）。一致性协议要干的活，就是确保折腾完一圈后，4 个本子上的最终余额分毫不差。</li>
+</ul>
+<h3>二、计算机科班视角（状态机复制 SMR 与现实世界的“四大捣乱源”）</h3>
+<p>在分布式数据库和区块链底层，实现一致性的统一数学模型叫<strong>状态机复制（SMR, State Machine Replication）</strong>：
+- <strong>核心公式</strong>：<code>相同的初始状态 + 严格相同顺序的输入操作日志 = 100% 相同的最终状态</code>。
+- <strong>为什么在真实计算机里极难做到？</strong>（对应 PPT 列出的 4 个现实干扰因素）：
+  1. <strong>地理位置分散 &amp; 物理链路故障（CN 计算机网络）</strong>：IP 协议本身是“尽力而为、不可靠”的，跨洲路由随时可能丢包、乱序（后发的转账 B 先到达上海节点，先发的转账 A 先到达伦敦节点），哪怕用 TCP 重传也会带来几百毫秒到数秒的抖动。
+  2. <strong>硬件异构与计算速度差异（CO 计算机组成 + OS 操作系统）</strong>：有的节点是顶配服务器 NVMe SSD，有的节点是老旧机械硬盘；甚至同一台机器里，Java/Go 突然触发一次垃圾回收（GC Stop-The-World）或操作系统磁盘 I/O 堵塞，都会让该节点处理慢半拍（<strong>木桶效应 / 长尾延迟</strong>）。
+  3. <strong>节点崩溃宕机（Crash）</strong>：断电、内核蓝屏（Kernel Panic）、进程 OOM 被操作系统杀掉，导致任务执行到一半突然中断。
+- <strong>目标</strong>：一致性协议不是消灭硬件故障（不可能消灭），而是<strong>在明知上述故障随时会发生的前提下，通过心跳检测、超时重传、多数派投票与日志回放，依然收敛出唯一的全局状态</strong>。</p>
+<hr>
+<h2 id="p1-s10">P10 · 2.1.3 容错率与达成一致性的三大基本要求</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：一个靠谱的分布式共识协议，首先得能扛住一部分“掉链子甚至捣乱的队友”（容错率），其次决策过程必须满足三条底线：<strong>别吵到天黑没结论（收敛性）、最后结果大家得统一（一致性）、且结果必须是正经提案而不是瞎编的默认值（有效性）</strong>。</li>
+<li><strong>生活例子</strong>：402 寝室 4 个人投票决定晚上吃什么：</li>
+<li><strong>收敛性</strong>：最多讨论 10 分钟必须定下来，不能一直扯皮饿到明天（PPT 蓝框提示：这是服务能正常用的前提）；</li>
+<li><strong>一致性</strong>：不能最后张三和李四去了火锅店，王五和赵六去了烧烤店；</li>
+<li><strong>有效性</strong>：不能为了偷懒强行写死“不管大家提什么，一律输出‘去喝西北风’”——最终定下来的餐厅必须是某位室友真实提议过的方案（PPT 蓝框提示：结果必须是节点执行产生的）。</li>
+</ul>
+<h3>二、计算机科班视角（Safety vs Liveness + 两种容错率手算公式！）</h3>
+<ol>
+<li><strong>把 PPT 里的三大要求翻译成分布式顶级论文的标准术语</strong>
+   - <strong>收敛性（Termination / 活性 Liveness）</strong>：“好事情终究会发生”——有限时间内一定能算出最终结果，系统不死锁。
+   - <strong>一致性（Agreement）+ 有效性（Validity）= 安全性（Safety）</strong>：“坏事情绝对不发生”——既不会出现两个好节点得出不同账本，也不会凭空输出一个没人提议过的无效结果。</li>
+<li><strong>核心必考手算：什么是容错率？CFT 和 BFT 的数学门槛差多少？</strong>
+   - <strong>容错率定义</strong>：系统能容忍的最大故障节点数 $f$ 占总节点数 $N$ 的比例（$f / N$）。
+   - <strong>第一类：崩溃容错（CFT, Crash Fault Tolerance）——只防死机/断网，假设节点都是好人不会撒谎</strong><ul>
+<li>代表算法：Raft、Paxos（常见于传统分布式数据库与内部私有链）。</li>
+<li>数学公式：<strong>$N \ge 2f + 1$</strong>（只要超过一半节点活着就能拍板，容错率上限 <strong>$&lt;\,50\%$</strong>）。</li>
+<li><strong>手算例子</strong>：要容忍 $f = 1$ 台机器宕机，最少需要 $2 \times 1 + 1 = 3$ 台机器；如果是 5 台机器，最多容忍 2 台同时宕机。</li>
+<li><strong>第二类：拜占庭容错（BFT, Byzantine Fault Tolerance）——节点可能死机，还可能当叛徒两面三刀发假消息！</strong></li>
+<li>代表算法：PBFT、HotStuff（常见于联盟链与现代 PoS 公链）。</li>
+<li>数学公式：<strong>$N \ge 3f + 1$</strong>（必须超过 $2/3$ 的节点诚实，容错率上限 <strong>$&lt;\,33.3\%$</strong>）。</li>
+<li><strong>手算例子</strong>：要容忍 $f = 1$ 个叛徒节点，最少需要 $3 \times 1 + 1 = 4$ 个节点！为什么 3 个不行？因为 1 个叛徒同时给 A 说“同意”、给 B 说“反对”，剩下的 2 个好人各执一词谁也说服不了谁；只有 4 个节点时，3 个好人凑齐多数就能稳稳压死 1 个叛徒。</li>
+</ul>
+</li>
+</ol>
+<h3>三、私链关联</h3>
+<p>在“Rust + TS 加密记忆私链”中，删除某条敏感记忆需要获得成员节点的 <strong>$&gt; 50\%$ 多数共识墓碑签名</strong>，其底层正是借用了 CFT 多数派法定人数（Quorum）的思想——防止单个成员私自销毁共同记忆，同时允许少数成员临时离线。</p>
+<hr>
+<h2 id="p1-s11">P11 · 2.1.3 强一致性 vs 弱一致性（最终一致性）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：<strong>强一致性</strong>是“我刚改完账，下一毫秒全地球任何人查都必须立刻看到新数字”；<strong>弱一致性（最典型是最终一致性）</strong> 是“先允许慢半拍，大家花几秒钟慢慢同步，保证过一会儿全网账本肯定完全一样”。</li>
+<li><strong>生活例子</strong>：</li>
+<li><strong>强一致性</strong>：你在银行柜台把卡里 1000 元全部取现，下一秒你马上在手机 App 里查余额，<strong>必须瞬间显示 0 元</strong>，绝对不能延迟 10 秒还显示 1000 元让你再转走一次；</li>
+<li><strong>最终一致性</strong>：你刚发了一条朋友圈，身边的室友 0.1 秒就刷出来了，远在海外的同学可能 5 秒后才刷出来——这 5 秒内大家看到的信息短暂不一致，但无伤大雅，过 5 秒后全世界看到的都一模一样。</li>
+</ul>
+<h3>二、计算机科班视角（为什么真实工程大量用“最终一致性”替代“强一致性”？）</h3>
+<ol>
+<li><strong>底层通信代价的硬核对比</strong>
+   - <strong>强一致性（如同步主从复制 / Raft / PBFT）</strong>：用户发一笔写请求，主节点必须通过网络把数据发给所有/多数副本，<strong>原地死等大家落盘并回复 <code>ACK</code> 确认后</strong>，才能告诉用户“写入成功”。跨城网络一次往返（RTT）动辄 30~100 毫秒，如果某个副本卡顿，整个写请求全被拖慢，吞吐量（TPS）受限。
+   - <strong>最终一致性（BASE 理论：基本可用 + 软状态 + 最终一致）</strong>：用户发一笔写请求，本地节点写入成功<strong>直接秒回用户“OK”</strong>（延迟低至 1 毫秒！），后台再慢慢异步广播给其他副本同步。
+   - <strong>代价是什么？</strong> 在同步完成的短暂窗口期（比如几百毫秒到几分钟）内，去读还没同步完的副本，可能会读到“过期旧数据”（Stale Read）。</li>
+<li><strong>直接串联区块链（呼应《第一课》逻辑 02 终局性）</strong>
+   - <strong>联盟链（PBFT）偏强一致性</strong>：每一块必须超过 $2/3$ 节点两轮投票锁死才出块，出块即<strong>确定性终局</strong>，绝不回滚；
+   - <strong>比特币公链（PoW）偏最终一致性</strong>：允许全球矿工同时挖出临时分叉，刚入块时全网视角短暂不一致；等后面连续接上 6 个区块（约 60 分钟）后，全网在极高概率下收敛到唯一最长链，属于典型的<strong>最终一致性</strong>。</li>
+</ol>
+<div class="bc-mermaid-wrap"><div class="mermaid">sequenceDiagram
+    autonumber
+    participant Client as 用户客户端
+    participant Leader as 主节点 / 出块节点
+    participant Replica as 其他副本节点
+
+    Note over Client,Replica: 模式一: 强一致性 (同步等待多数派 ACK)
+    Client-&gt;&gt;Leader: 写操作: 余额减 100
+    Leader-&gt;&gt;Replica: 同步日志副本
+    Replica--&gt;&gt;Leader: 落盘成功 ACK
+    Leader--&gt;&gt;Client: 返回成功 (高延迟, 但任何副本立即可读最新值)
+
+    Note over Client,Replica: 模式二: 最终一致性 (异步后台扩散)
+    Client-&gt;&gt;Leader: 写操作: 发动态 / 广播交易
+    Leader--&gt;&gt;Client: 立刻返回已接收 (极低延迟)
+    Leader-)Replica: 后台异步 Gossip 慢慢同步
+    Note right of Replica: 短暂窗口内可能读到旧值，有限时间后全网完全一致</div></div>
+<hr>
+<blockquote></blockquote><div class="bc-section-divider" id="part-2"><h2>Part 2 · 三类区块链与应用场景界定 (P12–P23)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：打完分布式系统的地基后，本篇正式给区块链做“体检分类”与“落地盘点”：算清<strong>副本冗余换可信</strong>的存储账，彻底分清<strong>公有链 / 联盟链 / 私有链</strong>的底层权限与性能差异，厘清最容易考混的 <strong>数字货币 / 加密货币 / 虚拟货币 / Token</strong>，最后看懂区块链从 <strong>1.0 转账 -&gt; 2.0 智能合约（DApps）-&gt; 3.0 行业落地</strong> 的演进与性能破局。文末附 <strong>4 道章末高频自测题</strong>。
+</p>
+</blockquote>
+<hr>
+<h2 id="p2-s1">P12 · 2.1.4 分布式系统的安全可信</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：分布式系统靠两招让你敢把身家性命托付给它——<strong>安全（坏人打瘫几台机器，整体照常转）</strong> 和<strong>可信（大家人手一份防篡改账本副本，谁偷偷改账一对比立刻露馅）</strong>。</li>
+<li><strong>生活例子</strong>：班里拍了张珍贵的毕业大合影，如果只存在班长一个人的 U 盘里，U 盘丢了或者班长恶作剧把你 P 没了，你欲哭无泪；如果发给全班 40 位同学人手存一份，并且附上照片的防伪哈希指纹，就算有 3 个人的电脑中病毒把图毁了，只要比对大多数人的原图，就能 100% 还原真相。</li>
+</ul>
+<h3>二、计算机科班视角（“冗余存储换可信”的量化成本账）</h3>
+<ol>
+<li><strong>安全性 vs 可信性有什么区别？</strong>
+   - <strong>安全性（Availability &amp; Resilience under Attack）</strong>：强调<strong>抗打击能力</strong>。黑客发起 DDoS 流量攻击把 1 台中心服务器打死只需几分钟；但想把分布在全球 100 个国家的 1 万台比特币节点全部打瘫，几乎不可能。
+   - <strong>可信性（Integrity &amp; Auditability）</strong>：强调<strong>结果绝对保真</strong>。底层靠两件武器叠加：① <strong>多副本冗余</strong>（每个全节点都存一份全局状态）；② <strong>密码学链式不可篡改</strong>（每个区块包含上一个区块的哈希值，改 1 个字节整条链后面的指纹全崩）。</li>
+<li><strong>用数字算一笔空间复杂度账（没有免费午餐！）</strong>
+   - <strong>普通集中式数据库（MySQL）</strong>：存 1 GB 业务数据，算上 1 个主库 + 2 个备库，总共只占 <strong>3 GB 硬盘</strong>，空间复杂度 $O(D)$。
+   - <strong>全节点分布式区块链</strong>：假设全网有 $M = 10,000$ 个全节点，每个节点都要存完整一份 1 GB 账本，全网总存储开销高达 <strong>$10,000\text{ GB} = 10\text{ TB}$</strong>，空间复杂度飙升为 <strong>$O(M \cdot D)$</strong>！
+   - <strong>结论</strong>：区块链的“高可信性”绝不是免费变出来的，而是实打实用 <strong>上千倍的存储冗余和全网重复验算</strong> 硬砸出来的。</li>
+</ol>
+<h3>三、私链关联</h3>
+<p>在“Rust + TS 加密记忆私链”里，几个亲密好友各自保存一份账本副本并靠区块哈希链逐块校验：虽然多了几份轻量级冗余存储，却换来了<strong>哪怕某一人设备彻底损毁、或者有人本地误改数据库，整个小圈子的记忆账本依然安全可信</strong>。</p>
+<hr>
+<h2 id="p2-s2">P13 · 章节过渡：2 区块链的分类</h2>
+<blockquote>
+<p><strong>本页导读</strong>：从本节开始，我们按“谁能进门、谁能读写、谁能记账”这三把尺子，把区块链精准切分为<strong>公有链、联盟链、私有链</strong>三大门派。</p>
+</blockquote>
+<hr>
+<h2 id="p2-s3">P14 · 2.2.1 公有链（Public Blockchain）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：<strong>公有链</strong>就是“零门槛、全世界随便进”的公开大广场——不查身份证、不用写申请，任何人只要下个开源软件，就能查账、发交易、甚至参与挖矿记账（PPT 图中间展示了三大知名公链图标：<strong>ETH 以太坊、TRON 波场、EOS</strong>，以及文字提到的比特币）。</li>
+<li><strong>生活例子</strong>：就像一个 24 小时不锁门、全透明玻璃墙的全球公共公告栏。谁都能往里贴合规公告、谁都能抄走整面墙的记录，所以<strong>极难作假</strong>；但反过来，你绝不能把公司的商业机密报价单或个人身份证号贴在这面全人类都能围观的玻璃墙上。</li>
+</ul>
+<h3>二、计算机科班视角（Permissionless 网络的底层原理与性能代价）</h3>
+<ol>
+<li><strong>底层特征：非许可（Permissionless）+ 匿名 P2P 广播</strong>
+   - 节点随时自由上线或拔网线离开（网络拓扑高度动态变化），消息靠 <strong>Gossip（八卦洪泛）协议</strong> 一传十、十传百扩散到全球。</li>
+<li><strong>为什么公链速度慢（TPS 低）且必须发币？</strong>
+   - <strong>防女巫攻击（呼应《第一课》逻辑 05）</strong>：因为完全匿名不查身份，不能按“1 个 IP 一票”投票，必须用 <strong>PoW（算力挖矿）或 PoS（资金质押）</strong> 抬高作恶成本，再靠发行原生加密代币给诚实矿工发工资。
+   - <strong>性能数字对比</strong>：Visa 中心化机房每秒可处理 <strong>24,000+ 笔（TPS）</strong>；而比特币公链为了等全球上万个节点把区块同步完、避免频繁分叉，人为把出块间隔定在约 10 分钟、区块大小限制在 MB 级，实际吞吐量只有 <strong>约 7 TPS</strong>（以太坊主网也仅约 <strong>15~30 TPS</strong>）！</li>
+<li><strong>适用边界</strong>：极度适合“陌生人全球价值流转、防审查、公开可信存证”；<strong>极不适合</strong>高频商业交易和强隐私保密业务。</li>
+</ol>
+<hr>
+<h2 id="p2-s4">P15 · 2.2.2 联盟链（Consortium Blockchain）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：<strong>联盟链</strong>是多家有合作关系的机构（比如 10 家银行、或者一条汽车供应链上的几家厂商）共同组建的 <strong>“实名制 VIP 俱乐部”</strong>——外人进不来，内部按权限分角色读写和记账，<strong>既保护商业机密，又跑得飞快，还不用发币挖矿</strong>。</li>
+<li><strong>生活例子</strong>：全国 15 家商业银行合伙建一套“跨行转账对账网”。只有拿到银联/联盟签发电子牌照的这 15 家银行机房才能接入；普通路人看不了银行间机密流水，且每家银行都是实名签过法律合同的，谁敢恶意篡改账本直接踢出联盟并吃官司。</li>
+</ul>
+<h3>二、计算机科班视角（许可链的 PKI/CA 准入与高吞吐原理）</h3>
+<ol>
+<li><strong>进门先验明正身：CA / PKI 数字证书机制</strong>
+   - <strong>是什么</strong>：和浏览器访问银行网站验证 HTTPS 证书是同一套密码学体系（公钥基础设施 PKI）。在著名联盟链框架 <strong>Hyperledger Fabric</strong> 里叫 <strong>MSP（成员服务提供者）</strong>：新节点想入网，必须先向联盟的 CA 机构申请签发 X.509 身份证书。
+   - <strong>受控读写权限</strong>：类似传统数据库和操作系统里的 <strong>RBAC（基于角色的访问控制）</strong>——可以精细规定“A 公司只能提交订单、B 银行能查看并背书、只有 7 家核心理事节点参与共识出块”，外人连数据都读不到，天然保护隐私。</li>
+<li><strong>为什么联盟链性能远超公链、成本却低得多？</strong>
+   - <strong>节点规模与网络质量</strong>：公链有成千上万个跑在家庭宽带上的陌生节点；联盟链通常只有 <strong>4~100 个</strong> 部署在专线机房的高配服务器节点，网络延迟极低（几毫秒）。
+   - <strong>共识算法升级</strong>：因为身份已知、数量有限，不需要烧电挖矿（无需原生代币激励，实现<strong>链币分离</strong>），可以直接跑 <strong>PBFT / Raft</strong> 等高效投票共识，吞吐量轻松达到 <strong>数千 TPS</strong>，而且一旦出块瞬间<strong>确定性终局</strong>，绝不回滚！</li>
+</ol>
+<hr>
+<h2 id="p2-s5">P16 · 2.2.3 私有链（Private Blockchain）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：<strong>私有链</strong>是“自家的封闭后花园”——整个网络里的所有节点都归<strong>同一家公司、组织或个人</strong>所有，权限高度集中，甚至可以只派一台高性能服务器负责记账；它是三类链里<strong>最快、最保密、最便宜，但也最不“去中心化”</strong> 的一种。</li>
+<li><strong>生活例子</strong>：某大型集团财务部在公司内网架了一套私有链专门记录各分公司的报销与审计日志。外人完全碰不到，速度跟普通内部软件一样快，普通会计想偷偷改去年的旧账会因为哈希校验失败当场被审计系统报警抓包；但如果集团董事长亲自下令把公司机房全停了重写数据，技术上是拦不住的。</li>
+</ul>
+<h3>二、计算机科班视角（横向对比三类区块链 + 灵魂拷问：私有链和 MySQL 差在哪？）</h3>
+<p>PPT 最后一句点得非常犀利：<strong>“由于私有链较为集中的权限控制与管理并非真正的分布式系统，其一般只应用于企业内部，主要应用于数据管理、审计等金融场景。”</strong></p>
+<ul>
+<li><strong>面试/考试高频对比：三类区块链核心维度一览表</strong></li>
+</ul>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">对比维度</th>
+<th style="text-align: left;">公有链（Public）</th>
+<th style="text-align: left;">联盟链（Consortium）</th>
+<th style="text-align: left;">私有链（Private）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>开放与准入</strong></td>
+<td style="text-align: left;">完全开放，匿名免许可</td>
+<td style="text-align: left;">半开放，联盟 CA 实名许可</td>
+<td style="text-align: left;">封闭，单组织/个人许可</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>记账与共识节点</strong></td>
+<td style="text-align: left;">全网任何人可参与</td>
+<td style="text-align: left;">授权的部分可信联盟节点</td>
+<td style="text-align: left;">单组织内部指定节点（甚至单节点）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>典型共识机制</strong></td>
+<td style="text-align: left;">PoW / PoS</td>
+<td style="text-align: left;">PBFT / Raft 等投票共识</td>
+<td style="text-align: left;">Raft / 单主节点授权出块</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>是否需要原生代币</strong></td>
+<td style="text-align: left;">必须（防女巫 + 安全预算）</td>
+<td style="text-align: left;">不需要（链币分离，靠法律/身份）</td>
+<td style="text-align: left;">不需要</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>性能（TPS）与成本</strong></td>
+<td style="text-align: left;">最低（个位数~几十），成本高</td>
+<td style="text-align: left;">较高（千级），成本低</td>
+<td style="text-align: left;">最高（可达万级），成本最低</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>隐私性与去中心化</strong></td>
+<td style="text-align: left;">最透明、最去中心化</td>
+<td style="text-align: left;">较好隐私、多中心化</td>
+<td style="text-align: left;">最强隐私、弱去中心化（准中心化）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>典型代表与场景</strong></td>
+<td style="text-align: left;">比特币、以太坊、TRON、EOS</td>
+<td style="text-align: left;">Hyperledger Fabric、跨行清算、供应链</td>
+<td style="text-align: left;">企业内部审计、个人/小团队私有存证</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    Start[&quot;业务选型起点:\n需要记录与共享数据&quot;] --&gt; Q1{&quot;是否有多方共同写入\n且互不完全信任?&quot;}
+    Q1 --&gt;|&quot;否 (单一公司/个人内部用)&quot;| Q2{&quot;是否只需防内部单人暗改\n并留存链式审计日志?&quot;}
+    Q2 --&gt;|&quot;否 (普通高频增删改查)&quot;| DB[&quot;选传统关系型数据库\n(如 MySQL / PostgreSQL)&quot;]
+    Q2 --&gt;|&quot;是 (内部合规审计/个人私链)&quot;| Priv[&quot;选私有链\n(高性能, 强隐私, 单组织管控)&quot;]
+    Q1 --&gt;|&quot;是 (多方无共同上级)&quot;| Q3{&quot;参与者是否实名固定\n且数据涉及商业隐私?&quot;}
+    Q3 --&gt;|&quot;是 (银行/政企/供应链B2B)&quot;| Cons[&quot;选联盟链\n(CA准入, 链币分离, 高TPS)&quot;]
+    Q3 --&gt;|&quot;否 (面向全球陌生人开放)&quot;| Pub[&quot;选公有链\n(匿名免许可, 靠代币激励防女巫)&quot;]</div></div>
+<h3>三、私链关联</h3>
+<p>“Rust + TS 加密记忆私链”正是典型的<strong>个人/亲密小圈子私有许可链</strong>：不发行代币、不搞费电挖矿，成员通过预共享密钥和设备白名单准入，既有极低的单机运行成本与端到端隐私保护，又能通过区块链哈希链防止记忆记录被意外破坏或单方面篡改。</p>
+<hr>
+<h2 id="p2-s6">P17 · 章节过渡：3 区块链的应用</h2>
+<blockquote>
+<p><strong>本页导读</strong>：第三小节把视角从底层技术拉回现实世界——先厘清四个最容易混淆的“货币与通证”概念，再看清公有链、联盟链的真实落地版图，以及区块链三代演进与技术瓶颈。</p>
+</blockquote>
+<hr>
+<h2 id="p2-s7">P18 · 2.3.1 公有链的应用与“三种货币”概念界定</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：很多新闻把“数字货币、加密货币、虚拟货币”混着瞎叫，其实它们范围完全不同——<strong>数字货币</strong>是最大的大帽子（只要是电子数字形态的钱都算）；<strong>加密货币</strong>强调“用了密码学和区块链”；<strong>虚拟货币</strong>强调“它不是国家认的真钱，没有法偿性”。</li>
+<li><strong>生活例子</strong>：把三种常见的“电子钱”往里一对号，瞬间秒懂：</li>
+<li><strong>数字人民币（e-CNY，央行数字货币 CBDC）</strong>：国家央行发行的<strong>法定数字货币</strong>，全国商家必须无条件拒收违法（有法偿性），但它<strong>不是</strong>虚拟货币；</li>
+<li><strong>比特币（BTC）</strong>：基于公有链和密码学的<strong>加密货币</strong>（属于数字货币分支），因为没有国家强制法偿背书，在很多法规语境下也常被归入<strong>虚拟货币</strong>；</li>
+<li><strong>王者荣耀点券 / Q 币</strong>：腾讯发行的<strong>虚拟货币</strong>，只能在自家生态里买皮肤，既不是国家法币，也没用区块链密码学共识（不是加密货币）。</li>
+</ul>
+<h3>二、计算机科班视角（技术底座与法偿属性的二维拆解）</h3>
+<p>从系统架构角度看，这三类“货币”在<strong>账本数据库形态</strong>和<strong>信任背书</strong>上泾渭分明：
+1. <strong>电子/数字货币（如 CBDC）</strong>：本质是<strong>国家信用背书的电子化法币</strong>，底层可以采用中心化高可用金融账本，或可控的联盟链/混合架构，强调高并发、防伪造、可控匿名与监管合规。
+2. <strong>加密货币（Cryptocurrency）</strong>：技术核心是<strong>非对称加密数字签名 + 哈希链 + 分布式共识算法</strong>（如比特币的 UTXO 模型、以太坊的账户余额模型），不依赖单一银行总账，靠数学与去中心化网络维护稀缺性和防双花。
+3. <strong>虚拟货币（Virtual Currency）</strong>：像游戏点券，底层通常只是互联网公司机房里 MySQL 表里的一个普通整数字段 <code>UPDATE user_wallet SET coins = coins - 100 WHERE uid = 1</code>，公司随时可以增发、打折或关服清零。</p>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    DC[&quot;数字货币 Digital Currency\n(最广义: 所有数字化形态货币)&quot;] --&gt; CBDC[&quot;央行数字货币 CBDC\n(例: 数字人民币 e-CNY)\n国家法偿性, 非虚拟货币&quot;]
+    DC --&gt; Crypto[&quot;加密货币 Cryptocurrency\n(例: 比特币 BTC / 以太坊 ETH)\n强依赖密码学与公有链&quot;]
+    VC[&quot;虚拟货币 Virtual Currency\n(强调非法定货币, 无法偿性)&quot;] --&gt; Game[&quot;生态虚拟币\n(例: 游戏点券 / Q币)\n中心化数据库字段, 非加密货币&quot;]
+    VC -.-&gt;|&quot;概念交叉重叠区&quot;| Crypto</div></div>
+<hr>
+<h2 id="p2-s8">P19 · 2.3.1 什么是 Token（通证）？</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：<strong>Token（中文译作“通证”）</strong> 千万别狭隘理解成“炒币的币”！它的本意是 <strong>“数字化权利通行证”</strong>——凡是能写到区块链上的权益（积分、门票、股权、投票权、房产凭证、学历证明），打包成一个防伪数字对象，统统叫 Token。</li>
+<li><strong>生活例子</strong>：你去游乐场门口换的<strong>通玩手环</strong>、咖啡店盖满 10 个章换一杯拿铁的<strong>集点卡</strong>、学校图书馆的<strong>借书证</strong>，本质都是现实里的 Token；把它们搬到区块链上，让全世界都能毫秒验真、点对点流转、还绝不会被 PS 伪造，就是区块链通证。</li>
+</ul>
+<h3>二、计算机科班视角（Web 开发里的 Token vs 区块链里的 Token）</h3>
+<p>学过前后端开发的小白一定会问：“我写登录接口用的 JWT Token，和区块链 Token 是一个东西吗？”——这里一次性帮你打通概念：
+1. <strong>Web 开发里的 Token（如 JWT / Session Token）</strong>：本质是<strong>中心化服务器签发的一张“临时身份证”</strong>，每次 HTTP 请求塞进 Header 里证明“我是已登录用户小明”，离了这个服务器就毫无意义。
+2. <strong>区块链里的 Token（通证）</strong>：在底层数据结构上，它其实是<strong>部署在区块链智能合约里的一个持久化状态映射表（类似 <code>HashMap&lt;Address, Amount&gt;</code> 或 <code>HashMap&lt;TokenId, OwnerAddress&gt;</code>）</strong>：
+   - <strong>同质化通证（FT，如以太坊 ERC-20 标准）</strong>：每 1 个 Token 之间完全等价、可拆分（像 100 元钞票或积分，我的 10 积分和你的 10 积分没区别）；
+   - <strong>非同质化通证（NFT，如以太坊 ERC-721 标准）</strong>：每个 Token 都有全球唯一的 <code>tokenId</code>，不可拆分、互不等价（适合代表独一无二的演唱会第 3 排 5 座门票、数字艺术品版权或某一张特定发票）。
+3. <strong>发行载体的架构权衡（呼应 PPT 底部）</strong>：面向全球自由交易的加密资产常用公有链提升公信力；但<strong>央行数字货币（CBDC）</strong> 或<strong>企业合规票据</strong>因为必须支持反洗钱审计、冻结止付和极高并发，通常会选择<strong>联盟链或私有链架构</strong>来发行（直接呼应《第一课》逻辑 06：开放与合规的权衡）。</p>
+<hr>
+<h2 id="p2-s9">P20 · 2.3.2 联盟链的应用场景（金融与非金融）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：联盟链专治 <strong>“几家大机构要一起做生意对账，但谁也不想把自家账本交给竞争对手管，又绝对不能把商业机密公开给全网路人看”</strong> 的疑难杂症。</li>
+<li><strong>生活例子</strong>：</li>
+<li><strong>金融场景（供应链金融）</strong>：一家大车企（核心企业）欠一级零件厂 1000 万，一级厂又欠二级螺丝厂 100 万。以前银行不敢给二级小厂贷款，怕它的合同是 PS 伪造的；现在车企、各级供应商和银行上了同一条联盟链，车企在链上签发一张不可篡改的电子应付账款凭证，还能拆分流转给二级小厂，银行 1 秒验真直接放款！</li>
+<li><strong>非金融场景（商品溯源）</strong>：你买了一盒进口奶粉，扫码看到的不是商家自己写的网页，而是<strong>海外牧场、出口海关、远洋冷链、中国口岸、零售商</strong>五方各自用私钥签名上链的完整交接记录，任何中间商想偷改保质期都会验签报错。</li>
+</ul>
+<h3>二、计算机科班视角（为什么联盟链是 B2B 跨机构协作的工程甜蜜区？）</h3>
+<p>用系统架构选型眼光看，PPT 提到的支付清算、征信、电子政务、医疗健康共享，全部精准踩中了联盟链的三个结构优势：
+1. <strong>打破“信息孤岛”但不强行合并数据库</strong>：以前 A 医院和 B 医院不互通病历，因为谁也不愿把自家数据库最高权限交给对方；联盟链用“共享不可篡改索引 + 授权加密交换”的方式，让多方在保留各自数据主权的前提下完成跨库对账。
+2. <strong>数据隐私保护（通道隔离 / 零知识 / 加密存证）</strong>：例如联盟链支持“通道（Channel）”机制，银行 A 和银行 B 的交易账本只对 A、B 可见，同一联盟里的银行 C 看不到具体商业报价，完美解决公链明文裸奔痛点。
+3. <strong>别忘《第一课》铁律（源头真实性边界）</strong>：链上代码能保证“记录一旦上链绝不篡改”，但解决不了“牧场在装箱时故意把假奶粉贴真码”的物理世界造假（<strong>Garbage In, Garbage Out</strong>），必须结合物联网防拆封签、传感器签名与线下法律追责。</p>
+<hr>
+<h2 id="p2-s10">P21 · 2.3.3 区块链应用发展的三个阶段</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：区块链这十几年的进化史，简直跟手机进化史一模一样——<strong>1.0 是只能打电话的大哥大（比特币只管转账），2.0 是装了 App Store 的智能手机（以太坊让代码跑上链变成 DApps），3.0 是融入各行各业的万物互联（区块链 + 实体经济）</strong>。</li>
+<li><strong>生活例子</strong>：</li>
+<li><strong>1.0 时代</strong>：像一台纯功能电子计算器，专门负责精准记账“张三转给李四 1 个币”，干别的干不了；</li>
+<li><strong>2.0 时代</strong>：像升级成了可编程电脑，你可以写一段自动执行的规则（<strong>智能合约</strong>）——比如“如果航班官方数据延误超过 2 小时，合约自动把 200 元理赔金打进乘客账户”，全程无人干预；</li>
+<li><strong>3.0 时代</strong>：不再局限于金融发币，而是像水电煤一样的底层信任组件，悄悄嵌进政务电子证照、跨境贸易、物流溯源、版权保护里。</li>
+</ul>
+<h3>二、计算机科班视角（从非图灵完备脚本 -&gt; 图灵完备虚拟机 EVM）</h3>
+<p>小白很容易把 1.0 和 2.0 的区别只背成“比特币 vs 以太坊”，从编译原理与操作系统视角看，它们之间隔着一次巨大的计算能力跃迁：</p>
+<ol>
+<li><strong>区块链 1.0（比特币）：刻意设计的“非图灵完备”脚本系统</strong>
+   - <strong>是什么</strong>：比特币内置了一套很简陋的堆栈脚本语言（Bitcoin Script），<strong>刻意不支持循环（<code>for</code>/<code>while</code>）和复杂状态跳转</strong>。
+   - <strong>为什么这么设计？</strong> 安全第一！如果允许陌生人在公链上随便写 <code>while(true)</code> 死循环，全网所有矿工验算这笔交易时就会集体卡死瘫痪。</li>
+<li><strong>区块链 2.0（以太坊与 DApps）：图灵完备 + 共享虚拟机（EVM）+ Gas 计费</strong>
+   - <strong>是什么</strong>：以太坊在每个全节点里塞进了一个沙盒虚拟机 <strong>EVM（Ethereum Virtual Machine，类似全网同步运行的精简版 JVM）</strong>，开发者可以用 Solidity 等高级语言写任意复杂逻辑的<strong>智能合约</strong>，前端网页直连合约就构成了<strong>去中心化应用（DApps, Decentralized Applications）</strong>。
+   - <strong>怎么防死循环？</strong> 发明了极天才的 <strong>Gas（燃料费）机制</strong>：每执行一条 CPU 字节码指令（如一次加法消耗 3 Gas，一次写硬盘消耗 20,000 Gas）都要花真金白银买燃料；就算黑客写死循环，燃料烧光虚拟机立刻强行中断回滚，既保护了全网，又罚没了黑客的手续费！</li>
+<li><strong>区块链 3.0（区块链 + 行业）</strong>：重点不再是造一条“万能公链包打天下”，而是通过联盟链、跨链协议、隐私计算与实体产业深度对接，把区块链真正做成可规模化的数字基础设施。</li>
+</ol>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    S1[&quot;第一阶段: 区块链 1.0\n点对点支付时代&quot;] --&gt;|&quot;引入智能合约\n与图灵完备 EVM&quot;| S2[&quot;第二阶段: 区块链 2.0\n智能合约时代&quot;]
+    S2 --&gt;|&quot;结合许可链/跨链/\n隐私计算赋能实体&quot;| S3[&quot;第三阶段: 区块链 3.0\n区块链+行业时代&quot;]
+
+    S1_D[&quot;代表: 比特币\n定位: 电子现金与分布式账本\n局限: 非图灵完备, 仅做简单支付&quot;] --- S1
+    S2_D[&quot;代表: 以太坊与 DApps\n定位: 全球共享状态机\n创新: 可编程金融与自动执行合约&quot;] --- S2
+    S3_D[&quot;代表: 政企/供应链/医疗/溯源\n定位: 行业通用可信基础设施\n目标: 解决真实产业多方协作痛点&quot;] --- S3</div></div>
+<hr>
+<h2 id="p2-s11">P22 · 2.3.3 优势、性能瓶颈与多技术融合</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：区块链最大的杀手锏是 <strong>“在互相提防的多方之间低成本建立信任”</strong>；但它的短板也极其明显——<strong>又慢又占硬盘</strong>，所以千万别把它当万能神药，必须和其他成熟技术打组合拳。</li>
+<li><strong>生活例子</strong>：银行里的<strong>重型防火防弹保险柜</strong>极其安全，但你绝不会把家里 500 斤大米和 1000 部电影光盘全塞进保险柜里——聪明做法是把大米放普通仓库、电影存高速网盘，<strong>只在保险柜里锁上仓库钥匙和一份防伪清单指纹</strong>！</li>
+</ul>
+<h3>二、计算机科班视角（拆解两大资源瓶颈 + “区块链 + X”的工程破局套路）</h3>
+<ol>
+<li><strong>为什么区块链天然存在“计算复杂度 + 存储冗余度”双高瓶颈？</strong>
+   - <strong>反直觉真相</strong>：在普通分布式集群（如 Hadoop/Spark）里，加 100 台机器是为了<strong>把大任务切碎并行算，速度变快 100 倍</strong>；但在基础区块链里，加 100 个全节点是为了<strong>让 100 台机器把同一笔交易重复算 100 遍互相盯梢防作弊</strong>——节点越多，速度不仅不会变快，全网总算力和总硬盘消耗反而线性膨胀！</li>
+<li><strong>PPT 提到的底层技术大杂烩（408 全家桶集成）</strong>
+   - 区块链不是单一新算法，而是 <strong>P2P 网络通信（计网 CN） + 非对称加密与哈希（密码学） + 分布式共识与数据库日志（OS/DB）</strong> 的系统级工程集成。</li>
+<li><strong>“区块链 + 其他技术”如何突破瓶颈？</strong>
+   - <strong>链上链下分离（+ 分布式存储 IPFS / 对象存储）</strong>：大文件（视频、高清病历、合同 PDF）放链下廉价高速存储，链上只存 <strong>32 字节（256 位）的哈希指纹</strong>——把 TB 级存储压力压缩成几十字节！
+   - <strong>链下计算扩容（+ Layer 2 Rollup / 零知识证明 ZKP）</strong>：把成千上万笔交易打包到链下高速算完，只把最终状态摘要和一份极小的数学证明提交到主链验证，把链上复杂度从 $O(N)$ 压到 $O(1)$。
+   - <strong>+ 物联网（IoT）与 AI</strong>：靠硬件芯片在采集端直接给源头数据签名防掉包，靠区块链为 AI 训练数据确权和审计溯源。</li>
+</ol>
+<h3>三、私链关联</h3>
+<p>“Rust + TS 加密记忆私链”完美践行了<strong>链上链下分离</strong>思路：照片、语音等大体积加密媒体不直接硬塞进区块体，而是独立分片加密存储，区块里只记录加密内容的哈希指纹与精简元数据，彻底避免了手机/笔记本运行私链时的硬盘爆炸问题。</p>
+<hr>
+<h2 id="p2-s12">P23 · 结尾页：第二章 谢谢</h2>
+<blockquote>
+<p><strong>本页导读</strong>：第二章圆满收官！回顾全章脉络：<strong>分布式系统（FLP/CAP/一致性/冗余可信）</strong> 决定了区块链的物理与数学边界；<strong>公有/联盟/私有链</strong> 决定了不同的信任与性能取舍；<strong>货币/通证辨析与三代演进</strong> 指明了技术落地的真实方向。赶紧做完下面 4 道自测题检验掌握程度吧！</p>
+</blockquote>
+<hr>
+<h2 id="p2-s13">📝 本章高频自测与复习（先自测，再展开看答案）</h2>
+<blockquote>
+<p><strong>做题建议</strong>：先自己拿草稿纸想 2 分钟再点开折叠区，每题都标出了与《第一课》六条基本逻辑的呼应关系。</p>
+</blockquote>
+<h3>第 1 题（核心概念辨析 · CAP 权衡）</h3>
+<p>某跨国电商平台希望用区块链搭建一套“全球陌生人可自由参与、且即使中美海底光缆突发中断（网络分区）也能让两地节点照常接收交易出块”的公有链系统。请问在网络分区发生期间，该系统必须弱化 CAP 中的哪一个特性？它最终靠什么机制让全网账本重新对齐？</p>
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+- **参考答案**：必须弱化 **C（强一致性 Consistency）**，即选择 **AP 路线（保可用性 A 与分区容错性 P）**；网通后靠**最终一致性**（如比特币 PoW 的**最长链原则**）丢弃较短的分叉链，让全网账本重新收敛对齐。
+- **深度解析**：
+  1. 根据 **CAP 定理**，跨广域网发生网络分区（P）时，C 和 A 不可兼得。题目明确要求“断网期间两边节点照常接收交易出块”，这保住了**可用性（A）**，因此断网期间亚洲和美洲的账本必然短暂出现分叉不一致（牺牲了瞬时强一致性 C）。
+  2. 如果换作银行间联盟链（要求绝不分叉、绝不双花），则应反过来走 **CP 路线**（少数派孤岛宁可暂停出块拒绝服务，也绝不破坏强一致）。
+- **呼应《第一课》基本逻辑**：**逻辑 06（设计皆权衡，没有免费午餐）** + **逻辑 02（分叉与终局性：概率性最终一致 vs 确定性终局）**。
+
+</details>
+
+<hr>
+<h3>第 2 题（硬核手算 · 分布式系统容错率）</h3>
+<p>某企业准备部署一个分布式记账集群，要求系统最多能够同时容忍 <strong>$f = 2$</strong> 个故障节点而不瘫痪。请分别计算：
+1. 如果集群部署在公司高度受控内网，只需防机器崩溃宕机（CFT，如 Raft），最少需要部署多少台节点？
+2. 如果集群是跨公司联盟链，需要防范节点被黑客攻破后蓄意发送虚假矛盾消息（BFT，如 PBFT），最少需要部署多少台节点？此时系统容错率约为多少？</p>
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+- **参考答案**：
+  1. **CFT（防崩溃）**：套用公式 $N \ge 2f + 1$，代入 $f = 2$ 得最少需要 **$2 \times 2 + 1 = 5$ 台**节点。
+  2. **BFT（防拜占庭恶意作恶）**：套用公式 $N \ge 3f + 1$，代入 $f = 2$ 得最少需要 **$3 \times 2 + 1 = 7$ 台**节点；此时系统容错率为 **$2 / 7 \approx 28.57\%$**（BFT 理论容错率上限严格小于 $1/3 \approx 33.3\%$）。
+- **易错点提醒**：千万别把 7 算成 6！若只有 6 个节点且混进 2 个叛徒，当出现网络延迟或叛徒分别向两组各 2 个好人发相反投票时，两边都凑不够绝对多数，系统会陷入分裂或卡死；必须 $3f + 1 = 7$ 才能在扣除 $f=2$ 个不响应节点后，剩下的 $5$ 个节点里好人（至少 3 个）仍严格多于叛徒（2 个）。
+- **呼应《第一课》基本逻辑**：**逻辑 03（信任会迁移：把信任迁移到“诚实节点占足够多数”的数学假设上）**。
+
+</details>
+
+<hr>
+<h3>第 3 题（架构选型判断 · 三类区块链 vs 传统数据库）</h3>
+<p>请为以下三个真实业务场景挑选最合适的底层架构（选项：<code>传统中心化数据库</code> / <code>公有链</code> / <code>联盟链</code> / <code>私有链</code>），并各用一句话说明理由：
+- <strong>场景 A</strong>：某高校教务处开发本校内部的选课与成绩管理系统，全校师生只信任教务处。
+- <strong>场景 B</strong>：省内 8 家三甲医院与医保局合作共建跨院病历核验与医保结算系统，要求保护患者隐私、高并发、且无需发币。
+- <strong>场景 C</strong>：一个面向全球开源社区的无国界点对点数字资产网络，不设准入门槛，任何人都能随时接入记账与验证。</p>
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+- **参考答案**：
+  - **场景 A $\rightarrow$ 传统中心化数据库（如 MySQL）**：单一可信主体（教务处）管理、没有多方互不信任问题，用传统数据库性能最高、开发运维成本最低，没必要硬上区块链。
+  - **场景 B $\rightarrow$ 联盟链**：多机构跨主体协作（8 家医院 + 医保局）、实名固定成员、强隐私合规要求、高 TPS 且链币分离，完美契合联盟链甜蜜区。
+  - **场景 C $\rightarrow$ 公有链**：面向全球陌生人零门槛开放（非许可网络），必须通过公有链的开放 P2P 网络与原生代币激励防女巫攻击。
+- **呼应《第一课》基本逻辑**：**逻辑 05（开放网络靠激励，许可网络靠身份）** + **逻辑 06（按场景做工程权衡，不盲目神化区块链）**。
+
+</details>
+
+<hr>
+<h3>第 4 题（高频易混辨析 · 数字货币 / 加密货币 / 虚拟货币 / Token）</h3>
+<p>判断下面 4 句话的对错，并简述理由：
+1. “央行发行的数字人民币（CBDC）属于虚拟货币。”
+2. “某网游里充钱买的钻石点券属于加密货币。”
+3. “区块链里的 Token（通证）只能用来当钱炒作，不能代表票据或投票权。”
+4. “区块链 2.0 相比 1.0 最大的跨越，是引入了支持复杂逻辑的智能合约与 DApps。”</p>
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+- **参考答案与解析**：
+  1. **错**：数字人民币（CBDC）是由国家央行发行、具备强制法偿性的**法定数字货币**；而“虚拟货币”特指非真实法定货币、不具备法偿性的代币（如游戏币）。
+  2. **错**：游戏点券属于**虚拟货币**，底层只是游戏公司中心化数据库里的余额数字，并未采用密码学签名与分布式区块链共识，因此不是加密货币。
+  3. **错**：**Token（通证）** 本质是链上可验证的价值或权利凭证，范围极广，可以代表积分、门票、票据、股权、分红权、投票权、版权证明等各种权益，远不止“货币”一种形态。
+  4. **对**：1.0 时代以比特币为代表，主打点对点支付转账（非图灵完备脚本）；2.0 时代以以太坊为代表，引入图灵完备智能合约与虚拟机，开启了可编程金融与去中心化应用（DApps）时代。
+- **呼应《第一课》基本逻辑**：**逻辑 01（资产即记录：Token 只是链上权益记录，现实效力仍依赖发行方与法律背书）**。
+
+</details>
+        
+<section class="bc-quiz-box" aria-label="本章学习打卡">
+  <div class="bc-quiz-head">
+    <h3>✅ 本章复习进度打卡（自动保存至浏览器）</h3>
+    <div class="bc-lab-row">
+      <span id="bc-quiz-score" style="font-size:.86rem;font-weight:700;color:var(--primary);">0 / 4 已掌握</span>
+      <button type="button" class="bc-btn bc-btn-ghost" id="bc-mark-all-btn">全部标为已掌握</button>
+    </div>
+  </div>
+  <div class="bc-quiz-list">
+    <label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q1"><span>已完成第 1 题自测并理解解析</span></label><label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q2"><span>已完成第 2 题自测并理解解析</span></label><label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q3"><span>已完成第 3 题自测并理解解析</span></label><label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q4"><span>已完成第 4 题自测并理解解析</span></label>
+  </div>
+</section>
+
+      </article>
+
+      <nav class="bc-pager" aria-label="章节翻页">
+        <a href="../ch1/">← 上一章：第 1 章 · 绪论</a>
+        <a href="../ch3/">下一章：第 3 章 · 分层模型 →</a>
+      </nav>
+      <p class="bc-footer-note">本页精炼自本科《区块链导论》学习笔记，不含原版课件截图；公式与流程图全部由博客本地资源离线渲染。</p>
+    </main>
+  </div>
+
+  <script defer src="../../katex/katex.min.js"></script>
+  <script defer src="../../katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../mermaid/mermaid.min.js"></script>
+  <script defer src="../bc-study.js"></script>
+</body>
+</html>

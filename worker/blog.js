@@ -8,6 +8,7 @@ const COURSES = [
   { prefix: "/clrs-study", title: "CLRS · 算法导论", brand: "PIEMM · CLRS" },
   { prefix: "/csapp-study", title: "CSAPP · 深入理解计算机系统", brand: "PIEMM · CSAPP" },
   { prefix: "/aima-study", title: "AIMA · 人工智能：现代方法", brand: "PIEMM · AIMA" },
+  { prefix: "/blockchain-study", title: "区块链导论", brand: "PIEMM · 区块链" },
 ];
 const RUST_RUN_PATH = "/api/rust-run";
 const CPP_RUN_PATH = "/api/cpp-run";

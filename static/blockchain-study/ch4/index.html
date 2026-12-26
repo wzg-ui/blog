@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4 章：比特币——区块链的首个应用 · 区块链导论 · PIEMM</title>
+  <link rel="stylesheet" href="../../study-common/course-base.css">
+  <link rel="stylesheet" href="../bc-study.css">
+  <link rel="stylesheet" href="../../katex/katex.min.css">
+</head>
+<body class="bc-page" data-bc-summary-key="bc-ch5">
+  <header class="bc-topbar">
+    <div class="bc-topbar-inner">
+      <a class="bc-brand" href="../">PIEMM · 区块链导论</a>
+      <nav class="bc-top-nav" aria-label="课程导航">
+        <a href="../">课程总览</a>
+        <a href="../../study/">课程中心</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="bc-shell">
+    <aside class="bc-sidebar" aria-label="本章目录">
+      <div class="bc-side-progress">
+        <div id="bc-side-progress-text">本章复习进度：0 / 4 项 (0%)</div>
+        <div class="bc-side-bar"><i id="bc-side-progress-fill"></i></div>
+      </div>
+      <div class="bc-side-title">本章目录</div>
+      <ul class="bc-toc">
+        <li><a href="#part-1" class="is-part">Part 1 · 概述与数据结构 (P01–P21)</a></li>
+<li><a href="#p1-s1" class="">P01 · 封面：比特币——区块链的首个应用</a></li>
+<li><a href="#p1-s2" class="">P02 · 本章目录</a></li>
+<li><a href="#p1-s3" class="">P03 · 过渡页：1. 比特币概述</a></li>
+<li><a href="#p1-s4" class="">P04 · 比特币核心参数与中本聪简介</a></li>
+<li><a href="#p1-s5" class="">P05 · 过渡页：2. 无中介支付体系基础问题</a></li>
+<li><a href="#p1-s6" class="">P06 · 无中介支付的前四个核心难题</a></li>
+<li><a href="#p1-s7" class="">P07 · 无中介支付的后两个核心难题：防双花与改协议</a></li>
+<li><a href="#p1-s8" class="">P08 · 过渡页：3. 比特币实现原理</a></li>
+<li><a href="#p1-s9" class="">P09 · 公有链的三大核心组成部分</a></li>
+<li><a href="#p1-s10" class="">P10 · 电子现金系统与只增底账（Ledger）</a></li>
+<li><a href="#p1-s11" class="">P11 · 分布式对等网络、PoW 矿工与发行安全一体化</a></li>
+<li><a href="#p1-s12" class="">P12 · 比特币的链式数据结构与 SHA-256 雪崩效应</a></li>
+<li><a href="#p1-s13" class="">P13 · 比特币 vs 以太坊：底层密码学与树结构对比</a></li>
+<li><a href="#p1-s14" class="">P14 · 比特币区块的物理组成与 80 字节区块头</a></li>
+<li><a href="#p1-s15" class="">P15 · 真实区块解剖（高度 628,888）与内存池排队</a></li>
+<li><a href="#p1-s16" class="">P16 · 区块链 P2P 网络基本结构</a></li>
+<li><a href="#p1-s17" class="">P17 · 节点四大功能模块与 SPV 轻钱包原理</a></li>
+<li><a href="#p1-s18" class="">P18 · 比特币普通交易的整体数据结构</a></li>
+<li><a href="#p1-s19" class="">P19 · 普通交易核心解剖：输入结构（解锁）与输出结构（锁定）</a></li>
+<li><a href="#p1-s20" class="">P20 · 比特币铸币交易（Coinbase Transaction）结构</a></li>
+<li><a href="#p1-s21" class="">P21 · Coinbase 数据的妙用与 100 区块成熟期规定</a></li>
+<li><a href="#part-2" class="is-part">Part 2 · UTXO 记账与 PoW 挖矿 (P22–P37)</a></li>
+<li><a href="#p2-s1" class="">P22 · 支付宝 vs 比特币：中心化记账与开放公链的三大差异</a></li>
+<li><a href="#p2-s2" class="">P23 · UTXO 思想本质：“电子货币 = 数字签名的一条链”</a></li>
+<li><a href="#p2-s3" class="">P24 · UTXO 转账与“找零”实战手算（含教材小笔误勘误）</a></li>
+<li><a href="#p2-s4" class="">P25 · UTXO 记账法则与以太坊“账户模型”的深层对比</a></li>
+<li><a href="#p2-s5" class="">P26 · 区块奖励：所有比特币的唯一合法出生证明</a></li>
+<li><a href="#p2-s6" class="">P27 · 公有链的经济激励共性：从无到有的区块奖励</a></li>
+<li><a href="#p2-s7" class="">P28 · 比特币的两层混合数据结构：块间链表 + 块内 Merkle 树</a></li>
+<li><a href="#p2-s8" class="">P29 · 10 分钟出块节奏、记账奖励构成与四年“减半”表</a></li>
+<li><a href="#p2-s9" class="">P30 · 2140 年发行终局：2100 万封顶与纯手续费时代</a></li>
+<li><a href="#p2-s10" class="">P31 · 争夺记账权：免许可网络与分布式共识协议定义</a></li>
+<li><a href="#p2-s11" class="">P32 · 争夺记账权前奏：原生的经济激励设计</a></li>
+<li><a href="#p2-s12" class="">P33 · 争夺记账权核心：PoW 挖矿的“双层随机数”计算差距</a></li>
+<li><a href="#p2-s13" class="">P34 · 争夺记账权后续：最长链原则与“6 区块确认”</a></li>
+<li><a href="#p2-s14" class="">P35 · 挖矿难度、Bits 十六进制编码与全网算力解析</a></li>
+<li><a href="#p2-s15" class="">P36 · 10 分钟“心跳”的奥秘：2016 区块动态难度调整公式</a></li>
+<li><a href="#p2-s16" class="">P37 · 本节全景总结：比特币记账方式的三大支柱</a></li>
+<li><a href="#part-3" class="is-part">Part 3 · 公私钥钱包与转账分叉 (P38–P50)</a></li>
+<li><a href="#p3-s1" class="">P38 · 3.3 比特币钱包与比特币地址：无中介账户体系总览</a></li>
+<li><a href="#p3-s2" class="">P39 · 私钥所有权与公开可验的数字签名</a></li>
+<li><a href="#p3-s3" class="">P40 · 私钥的绝对责任：遗失不可找回</a></li>
+<li><a href="#p3-s4" class="">P41 · 非对称密码学基石：椭圆曲线乘法（secp256k1）</a></li>
+<li><a href="#p3-s5" class="">P42 · 单向派生链：私钥 → 公钥 → 比特币地址</a></li>
+<li><a href="#p3-s6" class="">P43 · 私钥的本质：256 位真随机数与宇宙原子级的碰撞概率</a></li>
+<li><a href="#p3-s7" class="">P44 · 视觉拆解：由公钥生成比特币地址的完整算法（图 4-11）</a></li>
+<li><a href="#p3-s8" class="">P45 · 钱包、地址与助记词：钱包里到底存了什么？</a></li>
+<li><a href="#p3-s9" class="">P46 · 热钱包 vs 冷钱包：便捷性与物理隔离的博弈</a></li>
+<li><a href="#p3-s10" class="">P47 · 非确定性钱包 vs 确定性钱包（种子密钥钱包）</a></li>
+<li><a href="#p3-s11" class="">P48 · 3.4 比特币的转账交易：一笔交易的完整生命周期（图 4-12）</a></li>
+<li><a href="#p3-s12" class="">P49 · 交易确认与意外分叉：为什么全网不可能瞬间完全一致？</a></li>
+<li><a href="#p3-s13" class="">P50 · 意外分叉的自动收敛与孤块淘汰（图 4-14）</a></li>
+<li><a href="#part-4" class="is-part">Part 4 · 防双花演进与软硬分叉 (P51–P62)</a></li>
+<li><a href="#p4-s1" class="">P51 · 3.5 比特币成功解决双花问题：最初步的电子纸条方案</a></li>
+<li><a href="#p4-s2" class="">P52 · 改进方案之一：序列号与中心化在线验证</a></li>
+<li><a href="#p4-s3" class="">P53 · 改进方案之二：盲签（Blind Signature）</a></li>
+<li><a href="#p4-s4" class="">P54 · 改进方案之三：加密机制与事后惩罚（秘密分割）</a></li>
+<li><a href="#p4-s5" class="">P55 · 视觉拆解：从“上帝协议”到“三式记账法”的思想跃迁</a></li>
+<li><a href="#p4-s6" class="">P56 · 视觉拆解：比特币破解防双花与去中心化的三大核心问答</a></li>
+<li><a href="#p4-s7" class="">P57 · 工程上的完美破局：区块链成为数字价值转移的基石</a></li>
+<li><a href="#p4-s8" class="">P58 · 3.6 比特币协议的升级：去中心化网络的治理难题</a></li>
+<li><a href="#p4-s9" class="">P59 · 三大核心分叉对比：意外分叉 vs 软分叉 vs 硬分叉</a></li>
+<li><a href="#p4-s10" class="">P60 · 硬分叉的“一分为二”效应与 1MB 扩容之争</a></li>
+<li><a href="#p4-s11" class="">P61 · 硬分叉实战历史：BTC → BCH（8MB）→ BSV（128MB / 2GB）</a></li>
+<li><a href="#p4-s12" class="">P62 · 本章结语（谢谢）</a></li>
+<li><a href="#p4-s13" class="">📝 本章高频自测与复习（先自测，再展开看答案）</a></li>
+      </ul>
+    </aside>
+
+    <main class="bc-main">
+      <section class="bc-hero">
+        <span class="lang-pill">第 4 章 · 实战</span>
+        <h1>第 4 章：比特币——区块链的首个应用</h1>
+        <p>无中介支付六问、UTXO 模型、SPV 轻节点、PoW 挖矿难度调整、确定性种子钱包与软硬分叉。</p>
+        <div class="bc-hero-meta">
+          <span class="bc-chip">通俗例子 + 408 / DB / 算法精讲</span>
+          <span class="bc-chip">本地 KaTeX + Mermaid 离线渲染</span>
+          <span class='bc-chip'>含前端交互小实验</span>
+        </div>
+      </section>
+
+      
+<section class="bc-lab" id="lab-hash-avalanche">
+  <div class="bc-lab-head">
+    <strong>交互小实验 ③：SHA-256 雪崩效应 &amp; 简易 PoW 挖矿</strong>
+    <span class="bc-lab-badge">Web Crypto 浏览器原生计算</span>
+  </div>
+  <div class="bc-lab-body">
+    <div class="bc-hash-grid">
+      <div>
+        <label for="hash-a">原始记录 A</label>
+        <input id="hash-a" type="text" value="2026-12-22 班费支出 50 元">
+        <div class="bc-lab-out bc-mono" id="hash-out-a" style="margin-top:6px;font-size:.78rem;"></div>
+      </div>
+      <div>
+        <label for="hash-b">对照记录 B（试试只改 1 个数字或空格）</label>
+        <input id="hash-b" type="text" value="2026-12-22 班费支出 51 元">
+        <div class="bc-lab-out bc-mono" id="hash-out-b" style="margin-top:6px;font-size:.78rem;"></div>
+      </div>
+    </div>
+    <div id="hash-diff-stat" class="bc-lab-out"></div>
+    <div class="bc-lab-row">
+      <button type="button" class="bc-btn" id="pow-run-btn">⛏️ 模拟 PoW 挖矿（找开头为 000 的哈希）</button>
+    </div>
+    <div id="pow-out" class="bc-lab-out" style="font-size:.82rem;">点击上方按钮，体验“计算难、验证只需 1 次哈希”的工作量证明。</div>
+  </div>
+</section>
+
+
+      <article class="bc-article bc-content">
+        <div class="bc-section-divider" id="part-1"><h2>Part 1 · 概述与数据结构 (P01–P21)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：这一篇正式进入区块链世界的“创世样板间”——<strong>比特币（Bitcoin）</strong>。我们先理清比特币的核心货币参数和“无中介支付必须回答的 6 道生死考题”，然后像拆一台精密机械表一样，一层层拆开它的底层数据结构：<strong>哈希指针链表、Merkle 树、80 字节区块头、P2P 网络与 SPV 轻节点、普通交易的输入/输出脚本，以及凭空印钱的铸币（Coinbase）交易</strong>。
+</p>
+</blockquote>
+<hr>
+<h2 id="p1-s1">P01 · 封面：比特币——区块链的首个应用</h2>
+<blockquote>
+<p><strong>导读</strong>：本章聚焦区块链技术的第一个完整工程落地系统——比特币（Bitcoin），从设计动机、底层数据结构、记账与共识机制、钱包密码学一直讲到防双花与协议升级。</p>
+</blockquote>
+<hr>
+<h2 id="p1-s2">P02 · 本章目录</h2>
+<blockquote>
+<p><strong>导读</strong>：全章按“先看全貌 → 再抛问题 → 最后拆解实现”的逻辑推进，分为三大模块：<strong>1. 比特币概述</strong>、<strong>2. 无中介支付体系基础问题</strong>、<strong>3. 比特币实现原理</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="p1-s3">P03 · 过渡页：1. 比特币概述</h2>
+<blockquote>
+<p><strong>导读</strong>：先用一页核心参数表，建立对比特币总量、发行节奏、难度控制和起源历史的直观坐标。</p>
+</blockquote>
+<hr>
+<h2 id="p1-s4">P04 · 比特币核心参数与中本聪简介</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币是一套<strong>没有央行、没有客服、全靠代码写死发行规律</strong>的点对点电子现金系统——总量封顶 2100 万枚、每 10 分钟出一页新账本、每 4 年发币量砍一半、每两周自动调一次出题难度。</li>
+<li><strong>生活例子</strong>：想象一座由全自动机器人看管的“数字金矿”。矿山开业时写死了铁律：地下一共只埋了 2100 万克黄金；机器人每 10 分钟开放一批挖矿名额；头 4 年每批挖出 50 克，下 4 年变 25 克，再下 4 年变 12.5 克……而且如果来挖矿的人变多了、大家 5 分钟就挖完了，两周后机器人就会把锄头变重一倍，硬把节奏控回“平均 10 分钟出一批”。</li>
+</ul>
+<h3>二、计算机科班视角（408 + 计组 + 算法小白精讲）</h3>
+<p>这页虽然全是数字，但背后藏着 4 个非常经典的计算机工程设计：</p>
+<ol>
+<li><strong>为什么最小单位是 <code>1 聪 = 10^-8 BTC</code>？（计组 / 金融系统定点整数设计）</strong>
+   - <strong>是什么</strong>：比特币底层代码里<strong>压根不用浮点数（<code>float</code> / <code>double</code>）存余额</strong>，而是用 64 位整数（<code>int64</code>）存“聪（Satoshi）”的数量。
+   - <strong>为什么不能用浮点数？</strong><ul>
+<li>在计算机组成原理里，IEEE 754 二进制浮点数无法精确表示很多十进制小数（比如 <code>0.1 + 0.2 = 0.30000000000000004</code>）。如果在全网几万台不同 CPU 上用浮点数记账，微小舍入误差积累起来就会导致全网账本对不上（分叉崩溃）！</li>
+<li>对比 MySQL/银行系统：现实银行用 <code>DECIMAL</code> 定点数或直接以“分”为整数单位存钱；比特币用“聪”为整数单位，总供应量 $2.1 \times 10^7 \times 10^8 = 2.1 \times 10^{15}$ 聪，远小于 64 位有符号整数上限（约 $9.22 \times 10^{18}$），既永不溢出，又绝对零误差。</li>
+</ul>
+</li>
+<li><strong>2100 万枚是怎么算出来的？（等比数列收敛）</strong>
+   - 最初每块奖励 50 BTC，每 $210,000$ 个区块减半一次：</li>
+</ol>
+<div class="bc-math-block">$$\text{总量} = 210,000 \times (50 + 25 + 12.5 + 6.25 + \dots) = 210,000 \times \frac{50}{1 - 0.5} = 21,000,000 \text{ BTC}$$</div>
+<ul>
+<li>因为最小单位是整数 <code>1 聪</code>，经过约 33 次减半后，整数右移（位运算 <code>&gt;&gt; 1</code>）会把奖励截断为 <code>0</code>，所以实际发行量略小于 2100 万枚。
+3. <strong>每 2016 个区块调整难度（反馈控制系统）</strong></li>
+<li>$2016 \times 10\text{ 分钟} = 20,160\text{ 分钟} = 14\text{ 天}$（刚好 2 周）。这就像空调的恒温负反馈：太快了就加难度，太慢了就降难度，防止硬件算力暴涨把 2100 万枚提前挖光。
+4. <strong>点对点（P2P）网络 vs 中心化（C/S）网络（计算机网络）</strong></li>
+<li>普通微信支付是 <strong>C/S（客户端-服务器）架构</strong>：所有消息先发给腾讯中心机房，由中心拍板；</li>
+<li>比特币是 <strong>P2P（Peer-to-Peer）对等网络</strong>：没有老大，每台节点既当客户端又当服务器，互相转发交易和区块。</li>
+</ul>
+<hr>
+<h2 id="p1-s5">P05 · 过渡页：2. 无中介支付体系基础问题</h2>
+<blockquote>
+<p><strong>导读</strong>：要理解比特币为什么要造这么多复杂组件，最好的办法是先问自己：<strong>如果把银行、支付宝全部撤掉，靠陌生人互转电子现金，究竟会卡死在哪些基础问题上？</strong></p>
+</blockquote>
+<hr>
+<h2 id="p1-s6">P06 · 无中介支付的前四个核心难题</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：没有银行当裁判，陌生人之间记账必须先解决 4 件头等大事：<strong>谁来记账且大家服气？怎么防止账本被偷改？没人发银行卡怎么开户？怎么确保只有本人能把钱转走？</strong></li>
+<li><strong>生活例子</strong>：402 寝室 4 个人不想选班长管公费，决定自己记公共账。立刻遇到 4 个麻烦：① 谁负责写今天的外卖开销？干活没好处谁愿意天天写？（记账权与激励）；② 万一老三半夜偷偷用修正液把欠款 50 改成 5 块怎么办？（防篡改）；③ 隔壁寝室想入伙，没有宿管发门禁卡怎么分配账号？（去中心化开户）；④ 老二写了一行“老大转我 100 块”，怎么证明不是老二假冒的？（安全转账）。</li>
+</ul>
+<h3>二、计算机科班视角（408 + 安全工程小白精讲）</h3>
+<p>这 4 个问题，恰好一一对应比特币的四大技术支柱：</p>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">业务难题</th>
+<th style="text-align: left;">传统中心化数据库（如 MySQL + 支付宝）怎么解</th>
+<th style="text-align: left;">比特币去中心化体系怎么解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 如何记账</strong></td>
+<td style="text-align: left;">单机或主从集群，由公司指定的主节点（Master）说了算</td>
+<td style="text-align: left;"><strong>PoW 共识 + 经济激励</strong>：靠算力公平抽签抢记账权，记对给钱</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 防篡改</strong></td>
+<td style="text-align: left;">靠防火墙、权限控制（RBAC）和运维审计日志</td>
+<td style="text-align: left;"><strong>哈希链 + Merkle 树</strong>：改 1 个字节会导致后面所有区块哈希雪崩崩盘</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 注册与产生账户</strong></td>
+<td style="text-align: left;">填手机号+身份证，后台在 <code>users</code> 表插入一行 <code>INSERT</code></td>
+<td style="text-align: left;"><strong>非对称加密（本地离线生成私钥→公钥→地址）</strong>：无需向任何人申请，自己掷硬币就能开户</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 如何转账</strong></td>
+<td style="text-align: left;">输入登录密码/支付密码，服务器校验后执行 <code>UPDATE balance</code></td>
+<td style="text-align: left;"><strong>数字签名 + UTXO 解锁脚本</strong>：私钥本地签字授权，全网用公钥 $O(1)$ 验真</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="p1-s7">P07 · 无中介支付的后两个核心难题：防双花与改协议</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：数字文件天生可以 <code>Ctrl+C / Ctrl+V</code> 复制，所以必须防止 <strong>“同一块钱花给两个人（双花）”</strong>；同时全网没有总经理，以后代码要修 Bug 或扩容升级时，怎么让全世界互不认识的电脑平稳过渡而不撕裂，也是大难题。</li>
+<li><strong>生活例子</strong>：① <strong>双花</strong>：就像你把一张电影票的二维码截图发给两个朋友，两个人同时冲向检票口，如果检票机不联网核销，两人都进去了就乱套了；② <strong>改协议</strong>：就像全班 50 个人各自按纸质规则玩桌游，突然有人想把“赢 3 局算胜利”改成“赢 5 局”，要是有一半人同意、一半人拒绝，一桌游戏就会拆成两桌各玩各的（分叉）。</li>
+</ul>
+<h3>二、计算机科班视角（分布式系统 + 并发控制 + 协议兼容）</h3>
+<ol>
+<li><strong>双花问题的计算机本质 = 分布式并发竞争与全局定序</strong>
+   - <strong>是什么</strong>：在数据库（DB）里，如果两个事务同时读取余额 <code>100</code> 元并各自扣 <code>100</code> 元，就会出现经典的<strong>丢失更新 / 竞态条件（Race Condition）</strong>。
+   - <strong>中心化怎么解</strong>：MySQL 用行级排他锁（<code>SELECT ... FOR UPDATE</code>）或事务隔离级别，把两个请求排个先后队，第 1 个扣成 0，第 2 个失败。
+   - <strong>区块链怎么解</strong>：没有单台锁服务器，所以通过<strong>区块打包 + 最长链全局时间戳顺序</strong>，强制全网对哪笔交易排在前面达成一致——排前面的生效，排后面的因为引用的钱已经花光而直接拒收。</li>
+<li><strong>协议更改的计算机本质 = 分布式状态机版本兼容（向前/向后兼容）</strong>
+   - 普通 App 升级，服务器停服维护 10 分钟、客户端弹窗“请升级到最新版才能登录”即可。
+   - 比特币没有中心开关，节点遍布全球，不可能要求所有人同一秒重启更新。如果新旧节点校验规则打架，账本就会分裂——这就是后面第 3.6 节要重点讲的<strong>软分叉（Soft Fork）与硬分叉（Hard Fork）</strong>。</li>
+</ol>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    Q[&quot;无中介支付体系的 6 大基础考题&quot;]
+    Q --&gt; Q1[&quot;1. 如何记账\n解法: PoW 算力竞争 + 区块奖励&quot;]
+    Q --&gt; Q2[&quot;2. 如何防篡改\n解法: 哈希指针链 + Merkle 树&quot;]
+    Q --&gt; Q3[&quot;3. 如何无中介开户\n解法: 本地随机私钥 -&gt; 公钥 -&gt; 地址&quot;]
+    Q --&gt; Q4[&quot;4. 如何安全转账\n解法: 椭圆曲线数字签名 + 脚本解锁&quot;]
+    Q --&gt; Q5[&quot;5. 如何防止双花\n解法: UTXO 一次性消费 + 最长链定序&quot;]
+    Q --&gt; Q6[&quot;6. 如何升级协议\n解法: 软分叉(兼容) / 硬分叉(不兼容)&quot;]</div></div>
+<hr>
+<h2 id="p1-s8">P08 · 过渡页：3. 比特币实现原理</h2>
+<blockquote>
+<p><strong>导读</strong>：前面提完了 6 道大题，接下来正式揭晓中本聪交出的工程答卷——从宏观架构到每一个字节的数据结构，逐层拆解比特币的运行原理。</p>
+</blockquote>
+<hr>
+<h2 id="p1-s9">P09 · 公有链的三大核心组成部分</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币网络 2009 年 1 月 3 日正式上线，任何一条完整的公有链本质上都是由 <strong>“三件套”</strong> 拼成的：<strong>一张互相传话的网 + 一本人手一份的账 + 一套发给干活人的钱</strong>。</li>
+<li><strong>生活例子</strong>：就像一个自治的“校园互助跑腿社团”：① <strong>微信大群（分布式网络）</strong>：谁发需求、谁接单，群里一广播全员都能听见；② <strong>共享积分表格（分布式账本）</strong>：记录每个人从社团成立第一天起帮过谁、赚了多少分；③ <strong>社团积分币（价值表示物）</strong>：用来激励大家积极跑腿、维护秩序的筹码。</li>
+</ul>
+<h3>二、计算机科班视角（分层架构拆解）</h3>
+<p>从软件工程和系统架构视角看，公有链把三层高度耦合地粘在一起：
+1. <strong>分布式网络（P2P 网络层，对应计网）</strong>：基于 TCP 协议组成的无中心覆盖网（Overlay Network），负责节点发现（DNS 种子节点）、交易和区块的泛洪广播（Gossip 协议）。
+2. <strong>分布式账本（数据与存储层，对应 DS + DB）</strong>：每个全节点本地磁盘上存着一套完整副本（比特币 Core 默认使用 <strong>LevelDB</strong> 键值数据库存储索引与 UTXO 集，原始区块存为二进制 <code>.dat</code> 文件）。
+3. <strong>价值表示物（激励层，对应博弈论）</strong>：原生的 BTC（或其他链的 Token）。没有这层经济激励，开放网络里没人愿意白白花电费、买硬盘替陌生人维护账本。</p>
+<h3>三、私链关联</h3>
+<p>在“Rust + TS 加密记忆私链”项目中，底层同样拆分为“链式账本存储层（区块与加密记忆条目）+ 网络同步/接口层”；因为是私链而非开放公链，不需要靠发币维持安全，因此不引入原生代币激励层。</p>
+<hr>
+<h2 id="p1-s10">P10 · 电子现金系统与只增底账（Ledger）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币账本不是一张只写着“张三现在有 50 块”的余额表，而是一本<strong>从开业第一秒（创世区块）开始、一笔不漏记录每一笔进出流水的厚底账</strong>——想知道谁有多少钱，顺着历史流水算一遍就能 100% 推出来。</li>
+<li><strong>生活例子</strong>：银行卡有两种记法：① <strong>黑板擦余额法</strong>：黑板上写 <code>小明=100</code>，花 30 就擦掉改成 <code>70</code>，以前怎么来的全忘了；② <strong>复式流水底账法（比特币）</strong>：本子第一页写“第 0 笔：发给小明 100”，第二页写“第 1 笔：小明把这 100 拆成 30 给小红、70 找零给自己”。虽然本子越写越厚，但<strong>每一分钱的来龙去脉全都能查清、赖不掉账</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（数据库：Event Sourcing 事件溯源 vs 状态表）</h3>
+<ul>
+<li><strong>它是什么？</strong> 比特币采用的是计算机架构里非常著名的 <strong>事件溯源（Event Sourcing） / 追加写日志（Append-Only Ledger）</strong> 思想。</li>
+<li><strong>底层原理与 MySQL 对比</strong>：</li>
+<li>传统 MySQL 业务表（CRUD）直接 <code>UPDATE accounts SET balance = balance - 30</code>，原地覆盖旧状态，查当前余额是 $O(1)$，但单靠状态表本身无法自证“这 70 块钱是不是运维偷偷改出来的”；</li>
+<li>比特币账本只允许 <code>APPEND</code>（追加新区块），绝不允许 <code>UPDATE</code> 或 <code>DELETE</code> 历史交易。全网任意一个新加入的节点，只要从第 0 号<strong>创世区块（Genesis Block）</strong> 重放一遍所有历史交易，就能独立推导出完全一致的“谁拥有什么”状态，无需相信任何人给它的快照。</li>
+</ul>
+<hr>
+<h2 id="p1-s11">P11 · 分布式对等网络、PoW 矿工与发行安全一体化</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：没有中间人怎么决定“这 10 分钟的账本听谁的”？比特币设计了一场<strong>全世界任何人都能随时参加的算力竞赛（PoW 挖矿）</strong>：谁最先解出数学难题，谁就有权写这一页账本并拿走系统新发行的比特币奖励——<strong>发币和保安全，用同一套机制一箭双雕</strong>。</li>
+<li><strong>生活例子</strong>：一个大集市没有管理员，为了防止流氓乱记账，规定每 10 分钟全场举行一次“高难度魔方盲拧比赛”。谁先拧好，谁就把这 10 分钟大家的交易抄在公告板上，同时奖励他一枚新铸的金币。想造假改账？你得比全世界所有参赛者拧得还快，成本高到根本不划算！</li>
+</ul>
+<h3>二、计算机科班视角（408 + 分布式共识 + 密码学经济）</h3>
+<ol>
+<li><strong>无须许可（Permissionless）与女巫攻击防御</strong>
+   - <strong>为什么不能“一人一票”？</strong> 在开放的互联网（CN）上，注册 10 万个虚拟账号或 IP 地址几乎零成本（这叫<strong>女巫攻击 Sybil Attack</strong>）。如果按节点数投票，黑客租几台云服务器开 10 万个进程就能操纵全网。
+   - <strong>PoW 的破解之道</strong>：把投票权从“账号数（免费）”绑定到<strong>物理世界的算力与电力（极贵）</strong>——你有多少算力，就有多大概率抢到记账权，从物理层面封死了低成本刷票。</li>
+<li><strong>只追加（Append-Only）特性</strong>
+   - 课件特别强调：<code>账本维护和更改（对区块链账本来说仅是添加）</code>。在操作系统文件系统和数据库里，追加写（Sequential Append）不仅最利于审计防篡改，在磁盘 I/O 上也比随机写更友好。</li>
+<li><strong>发行机制与安全机制合二为一</strong>
+   - 新币通过 <strong>铸币（Coinbase）奖励</strong> 公平流向付出真实电费算力的矿工，同时正是这笔奖励吸引了海量算力聚集，把攻击全网的硬件门槛抬高到了几十亿美元级别。</li>
+</ol>
+<hr>
+<h2 id="p1-s12">P12 · 比特币的链式数据结构与 SHA-256 雪崩效应</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：每个区块像一节火车车厢，车头不仅装着<strong>本车厢所有交易压榨出的唯一指纹（Merkle 根）</strong>，还焊死了一根指向<strong>上一节车厢指纹的“防伪封条”（父区块哈希）</strong>；只要有人偷改历史里哪怕一个空格，哈希指纹立刻面目全非，后面整列火车全部脱节报错！</li>
+<li><strong>生活例子</strong>：你看图左下角的真实演示：原文 <code>区块链导论</code> 算出的 SHA-256 开头是 <code>0ed7c0...</code>；只要在中间悄悄多敲一个空格变成 <code>区块链 导论</code>，算出的结果立刻完全变成 <code>6647ce...</code>；把空格挪一个字变成 <code>区块链导 论</code>，又变成毫不相干的 <code>79e90a...</code>。就像快递盒上盖了骑缝章，动一根头发丝都会当场露馅。</li>
+</ul>
+<h3>二、计算机科班视角（408 数据结构：哈希指针链表 + SHA-256）</h3>
+<ol>
+<li><strong>哈希指针（Hash Pointer） vs C/C++ 普通指针（DS 核心对比！）</strong>
+   - <strong>普通链表指针</strong>（<code>struct Node* prev;</code>）：只存一个<strong>内存地址</strong>，告诉你“上一个节点在哪”，但不管里面的数据有没有被偷偷篡改。
+   - <strong>哈希指针</strong>（图 4-1 所示）：既能定位上一个区块，还存着<strong>上一整个区块头的 SHA-256 哈希值</strong>！
+   - <strong>底层防篡改传导链</strong>：如果黑客改了第 10 号区块里的 1 笔交易 → 第 10 号区块的 <strong>Merkle 根</strong> 剧变 → 第 10 号区块头的哈希剧变 → 第 11 号区块头里存的“父区块哈希”立刻对不上！黑客想圆谎就必须把 11、12、13……直到最新区块全部重新挖一遍，算力上完全不可能。</li>
+<li><strong>SHA-256 哈希函数到底怎么跑？</strong>
+   - <strong>是什么</strong>：美国国家安全局（NSA）设计的密码学安全散列算法，输出固定 <strong>256 比特 = 32 字节 = 64 个十六进制字符</strong>。
+   - <strong>三大铁律</strong>：① <strong>单向不可逆</strong>（看指纹推不出原文）；② <strong>抗碰撞</strong>（找不到两段不同原文算出同一指纹，暴力碰的概率约 $2^{-128}$）；③ <strong>雪崩效应</strong>（输入改 1 bit，输出平均有 50% 的 bit 翻转）。
+   - <strong>注意细节</strong>：比特币中区块头哈希和 Merkle 树节点实际常用 <strong>双 SHA-256</strong>（即 <code>SHA256(SHA256(data))</code>），防止长度扩展攻击。</li>
+</ol>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    subgraph B0[&quot;创世区块 (高度 0)&quot;]
+        H0[&quot;区块头 Header\nPrevHash: 0000...0000\nMerkleRoot: M0&quot;]
+        T0[&quot;交易区\nMerkle 树汇总&quot;]
+        T0 --&gt; H0
+    end
+    subgraph B1[&quot;区块 #1&quot;]
+        H1[&quot;区块头 Header\nPrevHash: Hash(H0)\nMerkleRoot: M1&quot;]
+        T1[&quot;交易区\nMerkle 树汇总&quot;]
+        T1 --&gt; H1
+    end
+    subgraph B2[&quot;区块 #2&quot;]
+        H2[&quot;区块头 Header\nPrevHash: Hash(H1)\nMerkleRoot: M2&quot;]
+        T2[&quot;交易区\nMerkle 树汇总&quot;]
+        T2 --&gt; H2
+    end
+    H1 --&gt;|&quot;哈希指针指向上一块&quot;| H0
+    H2 --&gt;|&quot;哈希指针指向上一块&quot;| H1</div></div>
+<h3>三、私链关联</h3>
+<p>在“Rust + TS 加密记忆私链”项目中，这正是核心链式结构模块（<code>BlockHeader</code> 保存 <code>prev_hash</code> 与 <code>merkle_root</code>），用于确保每一条存入私链的加密记忆一经落块即不可被后台静默篡改。</p>
+<hr>
+<h2 id="p1-s13">P13 · 比特币 vs 以太坊：底层密码学与树结构对比</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币和以太坊是区块链界两位老大哥，它们用的是<strong>同一把签名算法钥匙（<code>secp256k1</code>）</strong>，但在“榨指纹机器（哈希函数）”和“怎么整理账本（树结构）”上各有升级——比特币只记转账流水所以 <strong>1 棵树</strong>就够，以太坊还要跑智能合约、查实时余额所以用了 <strong>3 棵更高级的字典树</strong>。</li>
+<li><strong>生活例子</strong>：比特币像一家只卖矿泉水的小卖部，账本里只放 <strong>1 本流水账（1 棵 Merkle 树）</strong>；以太坊像一座大型综合商场，不仅有流水，还有会员余额、商品库存、电子合同执行回执，所以每个区块头里要同时管 <strong>3 本分类索引目录（3 棵 MPT 树）</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（408 数据结构：Merkle 树 vs MPT 树）</h3>
+<p>精准解读图中的 <strong>表 4-1 比特币与以太坊的部分异同点比较</strong>：</p>
+<ol>
+<li><strong>哈希函数：<code>SHA-256</code> vs <code>Keccak-256</code></strong>
+   - 比特币诞生于 2009 年，选用当时最成熟的 SHA-2 家族中的 <code>SHA-256</code>；
+   - 以太坊诞生于 2015 年，选用更新一代、结构完全不同（海绵结构，天生免疫长度扩展攻击）的 <code>Keccak-256</code>（SHA-3 标准的前身）。</li>
+<li><strong>全局状态数据结构：<code>1 棵 Merkle 树</code> vs <code>3 棵 Merkle Patricia 树（MPT）</code></strong>
+   - <strong>比特币的 Merkle 树</strong>：普通二叉树，按区块里交易出现的顺序从左到右排列，适合验证“某笔交易在不在这个区块里”（复杂度 $O(\log_2 N)$），但<strong>不能直接按账户地址快速查余额</strong>。
+   - <strong>以太坊的 MPT（默克尔帕特里夏树）</strong>：把 <strong>408 字符串算法里的压缩前缀树（Radix/Patricia Trie）</strong> 和 <strong>Merkle 哈希树</strong> 缝合在一起！<ul>
+<li><strong>有什么用？</strong> 既支持按地址键（Key）在 $O(k)$（$k$ 为地址长度）内精准增删改查账户余额和合约变量，又能算出一个唯一的树根哈希锁进区块头！</li>
+<li><strong>哪 3 棵树？</strong> 分别是：<strong>状态树（State Trie，存所有账户余额与合约状态）</strong>、<strong>交易树（Transactions Trie）</strong>、<strong>收据树（Receipts Trie，存交易日志与 Gas 消耗）</strong>。</li>
+</ul>
+</li>
+<li><strong>椭圆曲线加密算法：两者都用 <code>secp256k1</code></strong>
+   - 为什么不用更常见的 <code>secp256r1</code>？因为 <code>secp256k1</code> 的曲线参数 $y^2 = x^3 + 7$ 极其简洁透明，避免外界怀疑标准组织（NIST）在复杂随机参数里暗藏“后门”，而且计算速度比同类曲线快约 30%。</li>
+</ol>
+<hr>
+<h2 id="p1-s14">P14 · 比特币区块的物理组成与 80 字节区块头</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：一个完整的比特币区块就像一个标准集装箱——最前面贴着 4 字节固定条形码（幻数）和箱体大小，接着是<strong>精简到只有 80 字节的“微型封面（区块头）”</strong>，后面紧跟着最多约 1MB 的密密麻麻的交易明细。</li>
+<li><strong>生活例子</strong>：你寄一个装满 2000 份文件的快递大箱子（1MB 交易记录），快递单（区块头）却只有巴掌大（80 字节）。快递分拣员（手机轻钱包）不需要拆箱翻那 2000 份文件，只要扫一眼 80 字节的快递单，就能核对这箱货是从哪一站发来的、有没有被中途调包。</li>
+</ul>
+<h3>二、计算机科班视角（计组字节序 + 协议二进制封装）</h3>
+<p>精准拆解原图 <strong>表 4-2 比特币区块具体组成字段及其含义</strong>：</p>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">数据域</th>
+<th style="text-align: left;">长度</th>
+<th style="text-align: left;">底层工程作用（小白秒懂）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>幻数（Magic No.）</strong></td>
+<td style="text-align: left;">4 字节</td>
+<td style="text-align: left;">固定常量 <code>0xD9B4BEF9</code>。在磁盘连续二进制流或网络 TCP 字节流里，用来标明 <strong>“注意！一个比特币主网新区块从这里开始”</strong>（类似 PNG 文件开头固定是 <code>89 50 4E 47</code>，防止粘包拆包错位）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>区块大小（Block Size）</strong></td>
+<td style="text-align: left;">4 字节</td>
+<td style="text-align: left;">无符号 32 位整数，告诉解析程序“紧接着要往后读多少字节才算读完这整个区块”。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>区块头（Block Header）</strong></td>
+<td style="text-align: left;"><strong>固定 80 字节</strong></td>
+<td style="text-align: left;">极其精炼！里面刚好塞了 6 个定长字段：版本号(4B) + 父区块哈希(32B) + Merkle 根(32B) + 时间戳(4B) + 难度目标 Bits(4B) + 随机数 Nonce(4B) = $4+32+32+4+4+4 = 80$ 字节！</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>交易计数（Transaction Counter）</strong></td>
+<td style="text-align: left;">1~9 字节</td>
+<td style="text-align: left;">采用 <strong>变长整数编码（VarInt）</strong>：交易少于 253 笔时只占 1 字节，多了才自动扩成 3/5/9 字节，省空间！</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>交易记录（Transactions）</strong></td>
+<td style="text-align: left;">可变（原始上限约 1MB）</td>
+<td style="text-align: left;">区块内全部交易的二进制明细，<strong>顺序必须与 Merkle 树叶子节点从左到右完全一致</strong>，否则算出的 Merkle 根会对不上。</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>算一笔存储账（为什么 80 字节区块头是神来之笔？）</strong>：</li>
+<li>比特币每 10 分钟 1 个块，一年产块 $6 \times 24 \times 365 = 52,560$ 个；</li>
+<li>10 年下来约 52.5 万个区块，<strong>所有区块头加起来仅仅 $525,600 \times 80\text{ B} \approx 42\text{ MB}$</strong>！一张手机照片都几 MB，所以普通手机轻钱包轻松存下 10 多年的全部区块头，而完整区块数据则高达几百 GB！</li>
+</ul>
+<h3>三、私链关联</h3>
+<p>在“Rust + TS 加密记忆私链”项目中，设计区块二进制序列化/JSON 结构时，同样把固定元信息（版本号、前块哈希、Merkle 根、时间戳）收拢在精简的 <code>BlockHeader</code> 中，与变长的记忆条目数组 <code>Entries</code> 分离，便于轻客户端快速同步和验链。</p>
+<hr>
+<h2 id="p1-s15">P15 · 真实区块解剖（高度 628,888）与内存池排队</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：在区块浏览器里，我们可以用“页码（区块高度）”或“指纹（哈希）”查到任意一页历史账本的完整体检报告；因为每页最多只装约 1MB（约两三千笔交易），<strong>高峰期塞不进去的交易只能留在等候区排队，等下一班车</strong>。</li>
+<li><strong>生活例子</strong>：比特币就像每 10 分钟发一班、限载 2000 人的高铁。平时人少，买了普通票（低手续费）直接上车；春运高峰期广场挤了 10 万人（交易拥堵），矿工列车长会优先让<strong>愿意加钱买商务座（高手续费）</strong> 的乘客先上车，给钱少的只能延迟到后面几班车。</li>
+</ul>
+<h3>二、计算机科班视角（结合图右 表 4-3 真实数据手算验账！）</h3>
+<p>看原图右侧 <strong>表 4-3 高度为 628,888 的比特币区块信息</strong>（2020-05-04，恰好在第三次减半前一周），每一个数字都藏着硬核知识点：</p>
+<ol>
+<li><strong>为什么大小是 <code>1,285,235 Bytes</code>（约 1.28 MB），超过了“1MB 上限”？</strong>
+   - 因为 2017 年比特币激活了<strong>隔离见证（SegWit）软分叉</strong>，把交易里的签名（见证数据）拆出单独按权重计算，实际物理字节数可以略超 1MB（最高约 2~4 MB）。</li>
+<li><strong>注意看表底部的“会计恒等式”（超强实证！）</strong>：
+   - <code>块内输入数量</code> = <code>12,984.59182638 BTC</code>
+   - <code>块内输出数量</code> = <code>12,997.09182638 BTC</code>
+   - 拿输出减去输入：$12,997.09182638 - 12,984.59182638 = \mathbf{12.50000000\text{ BTC}}$！
+   - 多出来的这 <strong>12.5 BTC</strong> 刚好就是表里写的 <strong><code>出块奖励 = 12.50000000 BTC</code></strong>（凭空新铸的币）！至于 <code>交易手续费 = 0.78215093 BTC</code>，它并不是凭空变出来的，而是原本就包含在用户的输入里、由矿工打包收走转移到矿工输出里的！</li>
+<li><strong>内存池（Mempool）与优先级队列（408 数据结构）</strong>
+   - 没被打包的交易存在全网节点的内存缓存区——<strong>内存池（Mempool）</strong> 中。矿工打包时按 <strong>“单位字节手续费率（sat/vByte）”</strong> 从高到低排序（本质类似一个<strong>最大堆 / 优先队列</strong>），挑出收益最高的一批交易填满区块，剩余的继续留在池里排队。</li>
+<li><strong>“反复的哈希计算”与两个随机数</strong>：
+   - 矿工先调整区块头 4 字节的 <strong>头部随机数（<code>Nonce</code>，表中为 <code>0xc2e41c9c</code>）</strong>；如果 $2^{32}$（约 42.9 亿）种组合全试完还没中奖，再去改第一笔交易里的 <strong>币基交易随机数（<code>Extra Nonce</code>）</strong>，触发 Merkle 根刷新后继续新一轮猛算。</li>
+</ol>
+<hr>
+<h2 id="p1-s16">P16 · 区块链 P2P 网络基本结构</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：整个区块链网络就像一张<strong>没有总部的蛛网</strong>——核心由成千上万个互联互通、人手一份完整账本的“记账节点”撑起来；普通人不用自己买大硬盘存账本，手机连上附近任意一个节点就能查询和转账。</li>
+<li><strong>生活例子</strong>：你不需要把整个国家图书馆的书全搬回寝室才能查资料——只要连上周围任意一家分馆（记账/全节点），把你的查书或借书请求递进去，各家分馆之间会自己互通同步最新馆藏目录。</li>
+</ul>
+<h3>二、计算机科班视角（计算机网络：网状拓扑 + 泛洪广播）</h3>
+<p>观察原图 <strong>图 4-2 区块链网络基本结构</strong>：
+1. <strong>网络拓扑结构（CN）</strong>：
+   - 传统银行是<strong>星型拓扑（Star Topology）</strong>：所有用户只连中心服务器，中心一断全网瘫痪（单点故障 SPOF）。
+   - 比特币节点之间是<strong>非结构化网状 P2P 拓扑（Mesh Topology）</strong>：每个全节点默认主动连出约 8~10 个邻居节点，并可接受多达上百个入站连接。哪怕一半的节点突然断电或被封禁，消息依然能沿着剩余边绕道传遍全网，具备极强的<strong>抗毁性（Fault Tolerance）</strong>。
+2. <strong>数据怎么传遍全网？（Gossip 流行病协议）</strong>
+   - 节点收到一笔新交易或新区块，不是直接发全量数据给所有邻居（浪费带宽），而是先发一个极小的清单消息 <code>inv</code>（只含哈希 ID）：“喂，我刚收到 ID 为 <code>0xab...</code> 的新区块，你有吗？”邻居检查本地没有，再回复 <code>getdata</code> 把正文拉过去。这种按需拉取既防网络风暴，又能在几秒内让全球上万节点同步一致。</p>
+<hr>
+<h2 id="p1-s17">P17 · 节点四大功能模块与 SPV 轻钱包原理</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：不是连进比特币网络的每台电脑都得当“挖矿巨兽”——一个全能节点有 4 项本领（存全账、转发消息、挖矿、当钱包），但普通人用的<strong>手机 SPV 轻钱包</strong>就像“极简随身卡包”：不存几百 GB 历史账本，也不挖矿，只留极小的目录封面就能独立核验别人是不是真给自己转了钱！</li>
+<li><strong>生活例子</strong>：你想确认自己中了彩票一等奖，不需要把全国所有彩民的几亿张彩票存根全背回家（全节点）；你只需要拿一张薄薄的官方开奖号码小报（80 字节区块头链），再让彩票店提供你这张票的局部核验凭证（Merkle 路径），几秒就能确认中奖真伪。</li>
+</ul>
+<h3>二、计算机科班视角（408 算法灵魂：SPV 如何做到 $O(\log_2 N)$ 验证？）</h3>
+<p>看原图右侧四宫格，比特币节点功能分为 4 大块：<strong>区块链数据库（完整账本）、网络节点路由、挖矿功能、钱包服务</strong>。按组合不同分为三类角色：
+- <strong>矿工全节点</strong>：4 项全开（存全账 + 路由 + 挖矿 + 钱包）；
+- <strong>普通全节点</strong>：开 3 项（存全账 + 路由 + 钱包，不挖矿，专门独立帮自己查账、维护网络健康）；
+- <strong>SPV 轻节点（Simple Payment Verification，简单支付验证）</strong>：只开钱包 + 基础网络通信，<strong>只下载每个区块 80 字节的区块头</strong>！</p>
+<p><strong>小白必懂：SPV 轻节点没存全部交易，怎么验证“张三确实转了我 1 BTC”？</strong>
+1. 轻节点向全节点问：“请给我 <code>Tx3</code> 的 <strong>Merkle 验证路径（Merkle Proof）</strong>！”
+2. 全节点不需要把整个区块的 2048 笔交易发过来，只需要发沿二叉树向上爬到根节点的 <strong>$\log_2(2048) = 11$ 个兄弟哈希值</strong>（总共仅 $11 \times 32 = 352$ 字节！）。
+3. 轻节点把 <code>Tx3</code> 和这 11 个哈希一路两两拼起来算 11 次 SHA-256，算出一个顶部结果，再和自己本地保存的 80 字节区块头里的 <code>Merkle Root</code> 一比对——<strong>只要严丝合缝相等，就能以密码学级确定性证明 <code>Tx3</code> 真的打包进了这个区块</strong>！
+4. <strong>复杂度与流量天壤之别</strong>：假设一个区块有 $N = 1,000,000$ 笔交易：
+   - 全量下载验证：需下载几百 MB，算 $O(N) = 100$ 万次哈希；
+   - SPV 轻节点验证：只需下载 <strong>$\log_2(1,000,000) \approx 20$ 个哈希（640 字节）</strong>，算 <strong>20 次哈希（$O(\log_2 N)$）</strong>，省流 50 万倍！</p>
+<hr>
+<h2 id="p1-s18">P18 · 比特币普通交易的整体数据结构</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币账本里只有两种交易——<strong>普通转账交易</strong>（老百姓互转）和<strong>铸币交易</strong>（系统发新币给矿工）。一笔普通交易就像一张规范的“资金拆合单”：左边列出<strong>你要花掉哪几张旧钞票（输入）</strong>，右边写清<strong>要把钱分给谁、各多少（输出）</strong>，最底下还能加个“生效时间锁”。</li>
+<li><strong>生活例子</strong>：你去超市买 35 元的东西，掏出钱包里两张 20 元旧纸币（输入数量 = 2），收银员拿走 35 元、找你一张 5 元新纸币（输出数量 = 2）。比特币的一笔交易就是把“掏出哪几张钱”和“产出哪几张新钱”白纸黑字写进同一张单子里。</li>
+</ul>
+<h3>二、计算机科班视角（表 4-4 逐字段硬核解析）</h3>
+<p>对照原图 <strong>表 4-4 比特币普通交易数据结构</strong>（注：图中教材“表 4-6 / 4-7”编号与下一页“表 4-5 / 4-6”略有错位，实际指代下一页的输入结构与输出结构）：</p>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">长度</th>
+<th style="text-align: left;">底层原理与工程含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>版本（Version）</strong></td>
+<td style="text-align: left;">4 字节</td>
+<td style="text-align: left;">标识这笔交易遵守哪一版比特币规则（比如版本 1 是经典交易，版本 2 支持相对时间锁）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>输入计数器</strong></td>
+<td style="text-align: left;">1~9 字节</td>
+<td style="text-align: left;">变长整数（VarInt），声明下面跟着多少个输入项。支持 <strong>多输入（凑零钱）</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>输入（Inputs）</strong></td>
+<td style="text-align: left;">可变长度</td>
+<td style="text-align: left;">数组，每一项精确指向以前某笔交易里还没花掉的一笔钱（UTXO），并附上签名证明“我有权花”。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>输出计数器</strong></td>
+<td style="text-align: left;">1~9 字节</td>
+<td style="text-align: left;">变长整数，声明下面产生多少个新的收款项。支持 <strong>多输出（找零或批量发工资）</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>输出（Outputs）</strong></td>
+<td style="text-align: left;">可变长度</td>
+<td style="text-align: left;">数组，每一项写明金额（聪）和“只有谁才能解锁花掉它”的锁定条件。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>锁定时间（Locktime）</strong></td>
+<td style="text-align: left;">4 字节</td>
+<td style="text-align: left;"><strong>超有趣的防提前生效开关！</strong> 若为 <code>0</code> 表示立刻生效；若 <code>&lt; 5亿</code> 表示“必须等到区块链长到这个区块高度之后才能打包”；若 <code>&gt;= 5亿</code> 表示“必须等到这个 UNIX 时间戳（秒）之后才能打包”（相当于远期支票）。</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>重要隐含规则：交易手续费藏在哪？</strong></li>
+<li>你会发现整张表里<strong>根本没有“手续费”字段</strong>！比特币的手续费是<strong>隐式计算</strong>的：</li>
+</ul>
+<div class="bc-math-block">$$\text{手续费} = \sum \text{所有输入金额} - \sum \text{所有输出金额}$$</div>
+<ul>
+<li>比如输入 10 BTC，输出 9.99 BTC，剩下没写去向的 0.01 BTC 就自动归打包该区块的矿工所有！（如果粗心忘了写“找零输出给自己”，多出来的钱会全部白白送给矿工，历史上曾有人因此一笔交了上百万手续费！）</li>
+</ul>
+<hr>
+<h2 id="p1-s19">P19 · 普通交易核心解剖：输入结构（解锁）与输出结构（锁定）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币转账不是“把钱寄过去”，而是 <strong>“开旧锁 + 挂新锁”</strong>——在<strong>输入</strong>里，你拿出老钱的位置编号和你的钥匙（解锁脚本），证明上一笔钱归你；在<strong>输出</strong>里，你把钱装进新保险箱并挂上收款人的锁（锁定脚本），以后只有收款人能打开！</li>
+<li><strong>生活例子</strong>：你在火车站寄存柜存了 100 块（这是上一笔交易的输出，上面锁着你的密码）。现在你要转给小红：你先填一张取件单（<strong>输入</strong>），写明“3 号柜 2 号箱（交易哈希 + 输出索引）”，再输入你的取件密码（<strong>解锁脚本</strong>）把钱拿出来；然后立刻把钱放进新柜子（<strong>输出</strong>），设定成小红的指纹锁（<strong>锁定脚本</strong>）。</li>
+</ul>
+<h3>二、计算机科班视角（堆栈虚拟机 + 图 4-5 / 4-6 逐字段精讲）</h3>
+<p>精准拆解原图两张核心表格：</p>
+<h4>1. 表 4-5 比特币普通交易中的输入结构（怎么定位并解锁旧钱？）</h4>
+<ul>
+<li><strong>交易哈希值（32 字节） + 输出索引（4 字节）</strong>：合称 <strong>OutPoint（前序输出指针）</strong>。因为一笔历史交易可能有多个输出（第 0 个给张三、第 1 个找零给李四），所以必须用 <code>(TXID, index)</code> 二元组精准定位到具体的哪一笔未花费输出（UTXO），索引从 <code>0</code> 开始。</li>
+<li><strong>解锁脚本大小（1~9 字节） + 解锁脚本（<code>scriptSig</code>，可变长度）</strong>：里面装的是付款人的<strong>数字签名 + 公钥</strong>，相当于“掏出钥匙”。</li>
+<li><strong>序列号（Sequence，4 字节）</strong>：最初中本聪预留用于“交易未确认前替换修改”，默认填 <code>0xFFFFFFFF</code>（二进制全 1，表示关闭替换；后来在 RBF 手续费加价替换和相对时间锁中被重新激活利用）。</li>
+</ul>
+<h4>2. 表 4-6 比特币普通交易中的输出结构（怎么给新钱上锁？）</h4>
+<ul>
+<li><strong>数量（8 字节）</strong>：64 位整数，单位是 <strong>聪（Satoshi）</strong>（例如 1 BTC 就存整数 <code>100000000</code>）。</li>
+<li><strong>锁定脚本大小（1~9 字节） + 锁定脚本（<code>scriptPubKey</code>，可变长度）</strong>：定义“未来谁能花这笔钱”的一小段代码（最常见的是规定“提供与某比特币地址匹配的公钥 + 合法签名”）。</li>
+</ul>
+<h4>3. 底层怎么执行？（408 数据结构：基于栈的虚拟机！）</h4>
+<ul>
+<li>比特币内置了一个极简的、<strong>非图灵完备（没有 <code>while/for</code> 死循环，绝对防止黑客写死循环卡死全网节点）</strong> 的逆波兰表达式 <strong>堆栈脚本引擎（Bitcoin Script）</strong>。</li>
+<li>验证一笔输入合法时，节点把当前输入的 <strong><code>解锁脚本</code> 拼在被引用输出的 <code>锁定脚本</code> 前面</strong>，依次压栈执行：
+  1. 先把付款人的 <code>&lt;签名&gt;</code> 和 <code>&lt;公钥&gt;</code> 压入栈；
+  2. 执行锁定脚本里的指令：复制公钥算哈希，核对是否等于收款地址（<code>OP_EQUALVERIFY</code>）；
+  3. 用公钥验算签名是否匹配这笔交易（<code>OP_CHECKSIG</code>）；
+  4. 最终栈顶只剩一个 <code>TRUE</code>（非零值），验证瞬间通过；否则直接判定为非法交易拒收！</li>
+</ul>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    subgraph PrevTX[&quot;历史交易 TX_old 的输出 #0 (旧钱)&quot;]
+        Amt[&quot;金额: 1.0 BTC\n(100,000,000 聪)&quot;]
+        Lock[&quot;锁定脚本 scriptPubKey:\n必须提供匹配 A 地址的公钥与签名&quot;]
+    end
+    subgraph NewTX[&quot;新交易 TX_new&quot;]
+        In[&quot;输入 Input:\n1. 指针: (TX_old, 索引 0)\n2. 解锁脚本 scriptSig: A 的签名 + A 的公钥&quot;]
+        Out[&quot;输出 Output #0:\n1. 金额: 0.9999 BTC\n2. 新锁定脚本: 仅 B 的私钥可解锁&quot;]
+    end
+    VM[&quot;比特币栈虚拟机执行:\n解锁脚本 + 旧锁定脚本&quot;]
+    In --&gt;|&quot;引用定位&quot;| PrevTX
+    In --&gt; VM
+    Lock --&gt; VM
+    VM --&gt;|&quot;栈顶返回 TRUE (合法)&quot;| Out</div></div>
+<hr>
+<h2 id="p1-s20">P20 · 比特币铸币交易（Coinbase Transaction）结构</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：全世界所有流通的比特币最初都是哪来的？全靠每个新区块<strong>排在第 1 位的特权交易——铸币（Coinbase）交易</strong>：它不需要掏出任何旧钱（没有输入），直接合法地把 <strong>“系统新发的区块奖励 + 本区块全部手续费”</strong> 打进胜出矿工自己的钱包！</li>
+<li><strong>生活例子</strong>：矿工辛辛苦苦抢答成功、帮全村抄完一页新账本。村规允许他在这一页账本的<strong>第 1 行</strong>给自己写一张特批工资条：“无需扣任何人的钱，系统直接发给我 12.5 枚新金币（基本工资）+ 本页所有转账人交的 0.78 枚手续费（绩效提成）”。</li>
+</ul>
+<h3>二、计算机科班视角（结合红框实测数据拆解）</h3>
+<p>观察原图底部红框里的真实区块数据（蚂蚁矿池 <code>AntPool</code> 挖出的区块）：
+- <strong>铸币交易的三大特殊结构（与普通交易的区别）</strong>：
+  1. <strong>必须是区块的第 0 号（第一笔）交易</strong>：全网节点在校验区块时，会强制检查 <code>tx[0]</code> 必须是且只能是唯一的铸币交易，如果第 2 笔也想凭空印钱，整个区块立刻判死刑！
+  2. <strong>输入字段是“空指针”</strong>：在二进制结构里，它依然占位以保持解析器统一，但其引用的前序交易哈希固定填全 0（<code>0000...0000</code>），输出索引固定填 <code>0xFFFFFFFF</code>（表示不花任何旧 UTXO）。
+  3. <strong>输出金额有严格上限校验</strong>：全网其他节点会独立核算 <code>铸币交易输出金额 &lt;= 当前区块高度允许的新发补贴 + 本块所有普通交易(输入-输出)之和</code>。比如红框里矿池最多只能领 $12.5 + 0.78215093 = 13.28215093\text{ BTC}$；如果矿工贪心多写了 1 聪，哪怕算力再高，全网也会一票否决这个区块！</p>
+<hr>
+<h2 id="p1-s21">P21 · Coinbase 数据的妙用与 100 区块成熟期规定</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：铸币交易里原本放解锁脚本的地方空着也是空着，系统留了 <strong>2~100 字节的自由留言板（Coinbase 数据）</strong>，既能拿来塞额外的挖矿随机数（Extra Nonce），也能刻永久纪念碑文；而且矿工刚挖到的新币<strong>必须先冻结 100 个区块（约 16.7 小时）才能花</strong>，防止刚花出去，那个区块因为分叉作废引起连锁烂账！</li>
+<li><strong>生活例子</strong>：① <strong>留言板</strong>：中本聪 2009 年 1 月 3 日在创世区块的留言板里刻下了当天英国《泰晤士报》头版标题：“财政大臣正站在对银行实施第二轮救助的边缘”，既讽刺了传统金融滥发货币，又以报纸头版为证，证明自己没有提前偷偷预挖；② <strong>100 区块冻结期</strong>：就像公司发完年终奖后规定“先锁在工资卡里冻结一天”，万一财务核账发现发重了可以立刻撤回，不至于你已经拿这笔奖金去买了车、连累车行也跟着卷进纠纷。</li>
+</ul>
+<h3>二、计算机科班视角（安全工程 + 分布式回滚灾难隔离）</h3>
+<ol>
+<li><strong>Coinbase 数据域的 3 个工程用途</strong>：
+   - <strong>前几个字节存区块高度（BIP-34 规范）</strong>：早期没强制写高度时，曾出现两笔不同区块的铸币交易内容完全一模一样导致 TXID 撞车的 Bug，后来软分叉强制在 Coinbase 开头写入区块高度，彻底保证每笔铸币交易的哈希全网唯一。
+   - <strong>存放外部随机数（Extra Nonce）</strong>：区块头 <code>Nonce</code> 只有 32 位（最多试 $2^{32} \approx 42.9$ 亿次），现在一台专业 ASIC 矿机不到 0.0001 秒就试完了！必须把额外的计数器塞进 Coinbase 留言板里，扩大搜索空间。
+   - <strong>矿池签名/历史刻字</strong>：矿池常在这里写上自己名字（如 <code>/AntPool/</code>），中本聪则在这里留下了著名的创世宣言。</li>
+<li><strong>为什么要强制等待 <code>100 个区块</code>（Coinbase Maturity）才允许花费？</strong>
+   - <strong>痛点场景</strong>：假设矿工 A 和矿工 B 几乎同时挖出高度 <code>#500</code> 的区块发生临时分叉。如果允许 A 在 <code>#501</code> 立刻把 <code>#500</code> 的挖矿奖励转给 C、C 又在 <code>#502</code> 转给 D……一旦后来 B 那条分支胜出成为最长链，A 的 <code>#500</code> 区块变成<strong>孤块（Orphan Block）</strong>，里面的铸币奖励凭空消失，<strong>紧跟着 C、D、E 一整串下游合法交易全都会像多米诺骨牌一样崩塌失效</strong>！
+   - <strong>工程隔离</strong>：硬规定铸币输出必须沉睡 <strong>100 个区块确认</strong>（约 $100 \times 10\text{ 分钟} \approx 16.7\text{ 小时}$）才解冻。100 个块之后主链早已经彻底稳固，绝不可能再被意外分叉推翻，从而把分叉带来的连环回滚风险降到了零。</li>
+</ol><div class="bc-section-divider" id="part-2"><h2>Part 2 · UTXO 记账与 PoW 挖矿 (P22–P37)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：这一篇一口气攻克比特币最硬核的两大引擎——<strong>怎么记账（UTXO 模型）</strong> 和 <strong>谁来记账（PoW 工作量证明 + 最长链 + 难度动态调整）</strong>。我们会把小白最容易懵的 <strong>UTXO 找零机制、为什么不直接存余额、矿工双层循环（Nonce vs Extra Nonce）、Bits 十六进制目标值解码、2016 区块心跳负反馈公式</strong> 全部掰开揉碎、配上手算和流程图讲透。
+</p>
+</blockquote>
+<hr>
+<h2 id="p2-s1">P22 · 支付宝 vs 比特币：中心化记账与开放公链的三大差异</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：支付宝像一家“只管替大家记余额、把机房大门锁死”的私人记账公司；比特币不仅要记转账，还要自己解决 <strong>“钱怎么公平印出来”</strong> 以及 <strong>“大门敞开让全世界的黑客随便进来、怎么保证账本还不乱”</strong> 这两件支付宝根本不用操心的难事。</li>
+<li><strong>生活例子</strong>：校园一卡通（类似支付宝）背后有保卫处和学校财务处：钱是从你的银行卡充进去的（不负责印钱），刷卡机只连学校内网（封闭安全），买份盖饭就在数据库里给你减 15 块、给食堂加 15 块。而比特币相当于在全互联网的露天广场上摆摊，没有学校财务处，既要靠规矩凭空公平地发积分，又要在满街小偷的情况下保证没人能伪造饭票。</li>
+</ul>
+<h3>二、计算机科班视角（封闭网络安全 vs 开放网络安全）</h3>
+<p>从系统安全与架构边界看，两者面对的威胁模型完全不是一个量级：</p>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">对比维度</th>
+<th style="text-align: left;">支付宝（中心化电子支付）</th>
+<th style="text-align: left;">比特币（去中心化公有链）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 转账记账方式</strong></td>
+<td style="text-align: left;"><strong>账户余额模型</strong>：数据库表直接 <code>UPDATE</code> 扣甲加乙</td>
+<td style="text-align: left;"><strong>UTXO 流水模型</strong>：通过消费旧输出、生成新输出实现转移</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 货币发行职责</strong></td>
+<td style="text-align: left;"><strong>无发行权</strong>：只是银行法定货币的数字化映射</td>
+<td style="text-align: left;"><strong>自带发行协议</strong>：通过铸币交易 + 算力竞争从无到有公平发币</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 网络安全边界</strong></td>
+<td style="text-align: left;"><strong>封闭网络安全（Perimeter Security）</strong>：靠防火墙、内网隔离、实名审计、机房门禁把坏人挡在门外</td>
+<td style="text-align: left;"><strong>开放网络安全（Zero-Trust / Byzantine Fault Tolerance）</strong>：任何人都能接入发消息，默认网络里混着大量恶意节点，靠密码学 + 博弈论自保</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="p2-s2">P23 · UTXO 思想本质：“电子货币 = 数字签名的一条链”</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：中本聪白皮书里给比特币下过一句神定义——<strong>“电子货币就是一条数字签名的链条”</strong>：每一枚比特币不是硬币，而是一份<strong>不断接力背书的所有权转移链</strong>——上一任主人用私钥签字写明“传给下一任”，下一任再接着签字传给下下一任。</li>
+<li><strong>生活例子</strong>：就像古代传家宝或商业承兑汇票上的“背书”：第一任主人 A 在纸背面写“此票归 B”并按手印；B 要花给 C 时，就在 A 的手印下面写“此票归 C”并按 B 的手印；C 只要核对从头到尾每一任手印都对得上，就 100% 确信这张票干干净净。</li>
+</ul>
+<h3>二、计算机科班视角（深度拆解原图 图 4-3 转账验证链）</h3>
+<p>仔细看原图 <strong>图 4-3 比特币链上的转账交易基本模型</strong>，里面画出了密码学验签的严密齿轮咬合关系：</p>
+<ol>
+<li><strong>交易单 1</strong>：所有者 0 把币转给所有者 1 → 交易里写明了 <strong>收款人（所有者 1）的公钥</strong>，并由所有者 0 签字确认。</li>
+<li><strong>交易单 2（虚线框重点）</strong>：现在所有者 1 想把这笔钱花给所有者 2，怎么操作？
+   - 先把 <strong>“交易单 1 的哈希（TXID）+ 新收款人（所有者 2）的公钥”</strong> 拼在一起做一次 <code>hash</code> 摘要；
+   - 然后用 <strong>所有者 1 的私钥</strong> 对这个 <code>hash</code> 进行数字签名，填在交易单 2 底部；
+   - <strong>全网节点如何“检验”？</strong> 顺着图中的虚线箭头看：节点从上一笔交易（交易单 1）里取出 <strong>所有者 1 的公钥</strong>，去验证交易单 2 底部 <strong>所有者 1 的签名</strong>！</li>
+<li><strong>底层为什么安全？</strong>
+   - 只有真正掌握所有者 1 私钥的人，才能造出能被交易单 1 公钥验过的合法签名（防冒领）；
+   - 因为签名是对 <code>hash(上一笔TXID + 新收款人公钥)</code> 签的，黑客中途哪怕想把收款人改成自己公钥，哈希一变，签名立刻作废（防篡改）。</li>
+</ol>
+<hr>
+<h2 id="p2-s3">P24 · UTXO 转账与“找零”实战手算（含教材小笔误勘误）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：在比特币世界里，你花钱<strong>就像花一张“撕不开的整钞”</strong>——A 手里有一张 25 元大钞，想给 B 转 17 元，不能拿剪刀剪掉 17 元留 8 元，而必须把整张 25 元交出去销毁，同时当场印出两张新钞：<strong>17 元写给 B，8 元找零写回给 A 自己</strong>！</li>
+<li><strong>生活例子</strong>：你口袋里只有一张 25 元面值的纪念钞，去食堂买 17 元套餐。阿姨不能把你的 25 元撕下一块，只能把整张 25 元收进抽屉（这张旧钱从此变成“已花费”），再递给你一张 8 元新票子（这就是你的新“未花费输出 UTXO”）。</li>
+</ul>
+<h3>二、计算机科班视角（逐行核对原图表格与图 4-4）</h3>
+<p>让我们逐笔追踪课件中的 3 笔交易：
+- <strong><code>TX0</code>（铸币交易）</strong>：输入为 <code>0</code>（无输入），产出输出 <code>TX0[0] = 25 BTC -&gt; A</code>。此时全网 UTXO 池里只有 <code>{TX0[0]: A的25 BTC}</code>。
+- <strong><code>TX1</code>（A 给 B 转 17 BTC）</strong>：
+  - <strong>输入</strong>：把 <code>TX0[0]</code>（A 的 25 BTC）<strong>整个消费掉</strong>（<code>TX0[0]</code> 从 UTXO 池里永久删除！）；
+  - <strong>输出 0（<code>TX1[0]</code>）</strong>：<code>17 BTC -&gt; B</code>；
+  - <strong>输出 1（<code>TX1[1]</code>）</strong>：<code>8 BTC -&gt; A</code>（注意表格里特意强调“<strong>A 给 A，不是留下</strong>”，因为旧的 25 BTC 已经彻底注销，这 8 BTC 是全新生成的一笔输出！）。
+- <strong><code>TX2</code>（B 给 C 转 17 BTC）</strong>：
+  - <strong>输入</strong>：消费掉 B 刚才收到的 <code>17 BTC</code>；
+  - <strong>输出 0（<code>TX2[0]</code>）</strong>：<code>17 BTC -&gt; C</code>（B 余额归 0，无需找零）。</p>
+<blockquote>
+<p>[!NOTE]
+<strong>助教贴心勘误提示</strong>：细心的同学一定发现了，原图上方蓝色表格第 3 行（TX2）的“输入”一栏写着 <code>17BTC（TX1的输出1）</code>，但对照上一行以及下方 <strong>图 4-4</strong> 可以清楚看到：<code>TX1[0]</code> 才是给 B 的 <code>17 BTC</code>，<code>TX1[1]</code> 是找零给 A 的 <code>8 BTC</code>！所以表格那一格是教材排版笔误，<strong>正确引用应以下方图 4-4 为准：<code>TX1[0]</code></strong>！</p>
+</blockquote>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    TX0[&quot;TX0 (铸币交易)\n输入: 无\n输出 TX0[0]: 25 BTC 给 A&quot;]
+    subgraph TX1[&quot;TX1 (A 转给 B 并找零)&quot;]
+        I1[&quot;输入:\n完整消费 TX0[0] (25 BTC)&quot;]
+        O10[&quot;输出 TX1[0]:\n17 BTC 给 B&quot;]
+        O11[&quot;输出 TX1[1] (找零):\n8 BTC 给 A (未花费 UTXO)&quot;]
+        I1 --&gt; O10
+        I1 --&gt; O11
+    end
+    subgraph TX2[&quot;TX2 (B 转给 C)&quot;]
+        I2[&quot;输入:\n完整消费 TX1[0] (17 BTC)&quot;]
+        O20[&quot;输出 TX2[0]:\n17 BTC 给 C (未花费 UTXO)&quot;]
+        I2 --&gt; O20
+    end
+    TX0 --&gt;|&quot;整张销毁&quot;| I1
+    O10 --&gt;|&quot;整张销毁&quot;| I2</div></div>
+<hr>
+<h2 id="p2-s4">P25 · UTXO 记账法则与以太坊“账户模型”的深层对比</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币账本里<strong>压根没有“余额”这个字段</strong>！你的手机钱包之所以能显示“余额 12.5 BTC”，其实是钱包在后台默默翻遍了整本账本，把<strong>所有写着你名字、而且至今还没被花掉的零钱纸条（UTXO）全加起来</strong>算出的总数。</li>
+<li><strong>生活例子</strong>：① <strong>比特币（UTXO 模型）</strong> 像你的<strong>实体钱包</strong>：里面塞着一张 50 元、一张 20 元、两张 5 元，没有哪张纸币上写着“总余额 80 元”，你想知道自己有多少钱，得把还没花掉的纸币一张张掏出来加一遍；② <strong>以太坊（账户余额模型）</strong> 像你的<strong>微信零钱</strong>：系统只维护一个数字 <code>balance = 80</code>，转账直接加减，对程序员写复杂智能合约更友好。</li>
+</ul>
+<h3>二、计算机科班视角（DB &amp; 并发性能：UTXO 模型 vs 账户模型）</h3>
+<p>这是区块链架构面试与 408 跨科高频考点，彻底搞懂两者的底层工程取舍：</p>
+<ol>
+<li><strong>UTXO 模型的原子性铁律</strong>：一笔 UTXO 状态只有两种——<strong>未使用（Unspent）</strong> 或 <strong>已使用（Spent）</strong>，绝对不允许“只花一半、剩一半继续留在原输出里”。</li>
+<li><strong>全节点是怎么快速防双花的？（内存/LevelDB 里的 UTXO 集）</strong>
+   - 如果每次收到新交易都要从 2009 年创世块开始把几百 GB 历史扫一遍查“这笔钱花过没有”，复杂度高达 $O(N)$，节点早卡死了！
+   - <strong>真实工程实现</strong>：每个全节点在本地高速键值数据库（LevelDB）和内存里维护一张专门的 <strong>UTXO 集合哈希表（<code>Chainstate</code>）</strong>，只存目前全网“还活着没被花掉”的所有 UTXO（目前仅占几 GB）。
+   - 验证一笔交易的输入时，直接拿 <code>(TXID, index)</code> 去哈希表查一次——<strong>时间复杂度 $O(1)$</strong>！查得到且签名合法，就从表里删掉它（标记已花），再把新输出插进去；查不到说明要么压根不存在、要么早被花过（双花），当场拒收！</li>
+<li><strong>UTXO vs 账户模型（以太坊）核心差异</strong>：
+   - <strong>并行验证能力</strong>：UTXO 每笔交易互相独立（像函数式编程里的不可变对象），互不依赖的交易天生适合多线程并发验签；账户模型共享同一个 <code>balance</code> 状态变量，必须严格串行排队（需要引入 <code>nonce</code> 递增序号防重放攻击）。
+   - <strong>隐私性</strong>：UTXO 每次找零都可以生成全新地址，让外人很难串联你的总资产；账户模型地址复用多，余额一眼看穿。
+   - <strong>智能合约友好度</strong>：UTXO 表达复杂全局状态很别扭；以太坊在底层签名链的基础上抽象出“账户余额 + 合约存储状态”，大幅降低了编写 DeFi、游戏等智能合约的门槛。</li>
+</ol>
+<hr>
+<h2 id="p2-s5">P26 · 区块奖励：所有比特币的唯一合法出生证明</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：前面那张表里的 <code>TX0</code> 是整条资金链的源头——它不需要花任何旧钱、也不需要任何人签字批准，只要矿工合法挖出了新区块，协议就自动允许他在第一行凭空给自己铸出 25 枚新比特币。</li>
+<li><strong>生活例子</strong>：就像大富翁游戏里，玩家每绕棋盘走完一圈经过“起点”，银行就无条件发给他 2000 游戏币。没有这一步“起点发钱”，整个游戏盘面上最初一分钱都没有，大家根本没法开始交易。</li>
+</ul>
+<h3>二、计算机科班视角（为何“不需要签名”也不会被伪造？）</h3>
+<ul>
+<li><strong>小白常问</strong>：普通交易都要私钥签名防冒领，为什么 <code>TX0</code> 铸币交易不需要任何人签名，坏人难道不会自己写一个 <code>TX0</code> 凭空给自己印 1000 万 BTC 吗？</li>
+<li><strong>底层校验逻辑</strong>：
+  1. 铸币交易<strong>不能单独在网络里广播生效</strong>，它必须死死嵌在一个<strong>满足当前全网 PoW 难度目标的合法区块</strong>里！
+  2. 矿工为了把这个 <code>TX0</code> 写进区块，必须先消耗海量算力解出区块头的哈希难题（证明付出了真实代价）；
+  3. 区块广播出去后，全网所有其他节点都会运行共识校验函数 <code>CheckBlock()</code>：严格核对 <code>TX0</code> 发的金额<strong>绝不能超过该高度规定的补贴上限 + 手续费</strong>。哪怕矿工多给自己写了 1 聪，整个区块连同算力电费全部直接作废！</li>
+</ul>
+<hr>
+<h2 id="p2-s6">P27 · 公有链的经济激励共性：从无到有的区块奖励</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：别看现在公链名字花里胡哨，什么 <strong>PoW（拼算力）</strong>、<strong>PoS（拼质押币）</strong>、<strong>DPoS（投票选代表）</strong>，扒开外壳看本质，全都在干同一件事——<strong>靠系统“从无到有印新币发工资（Block Reward）”来雇佣全世界陌生人自觉维护账本安全</strong>。</li>
+<li><strong>生活例子</strong>：不管一家外卖平台是按“谁跑得快抢单（PoW）”，还是按“谁交的保证金多派单（PoS）”，还是按“顾客投票选出 21 名金牌骑手轮班（DPoS）”，能让骑手刮风下雨天天准点送餐的核心动力，永远是每送完一单实打实到账的配送奖金。</li>
+</ul>
+<h3>二、计算机科班视角（呼应《第一课》逻辑 05：开放靠激励，许可靠身份）</h3>
+<ul>
+<li><strong>公链共识机制对比速览</strong>：</li>
+<li><strong>PoW（工作量证明，如比特币）</strong>：拼物理硬件算力 + 电力，最去中心化、抗攻击门槛最硬核，但耗电大、出块慢（TPS 约 7）。</li>
+<li><strong>DPoS（委托权益证明，如 EOS）</strong>：持币人投票选出少量超级节点（如 21 个）轮流记账，出块极快（秒级），但节点少、偏中心化。</li>
+<li><strong>为什么公链离不开原生代币（Block Reward）？</strong> 在无许可开放网络里，节点之间没有法律合同和人事考勤，必须用协议内生的经济奖励，把“老老实实按规则记账的收益”设计得远大于“花钱作恶破坏网络（且会砸崩自己手里币价）的收益”，这就是<strong>密码经济学（Cryptoeconomics）</strong> 的精髓。</li>
+</ul>
+<hr>
+<h2 id="p2-s7">P28 · 比特币的两层混合数据结构：块间链表 + 块内 Merkle 树</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：把整个比特币账本拉远看，它是一条<strong>用防伪封条串起来的区块单向链表</strong>；把其中任意一个区块放大看，里面上千笔交易又被整理成了一棵<strong>层层汇总指纹的倒挂二叉树（Merkle 树）</strong>——横纵双保险，改一笔交易，全树全链瞬间报警！</li>
+<li><strong>生活例子</strong>：就像一部按年份装订的《公司财务总账》：每一本年度账册的封面都印着“上一本账册封面的防伪码”（<strong>块间哈希链表</strong>），防止有人抽换整本旧账；而每本账册内部又做了一套金字塔目录，把 1000 张发票两两合并出摘要一路汇到封面总码（<strong>块内 Merkle 树</strong>），防止有人偷偷涂改其中任何一张发票。</li>
+</ul>
+<h3>二、计算机科班视角（408 数据结构：图 4-5 空间与时间效率剖析）</h3>
+<p>观察原图右侧 <strong>图 4-5 比特币区块内的交易数据</strong>，理解为什么中本聪把<strong>链表</strong>和<strong>二叉树</strong>组合在一起：
+1. <strong>横向（区块之间）= 哈希指针单向链表</strong>：
+   - 每个区块头只存“前一个区块头”的 32 字节哈希，<strong>不需要把前面所有区块数据重新哈希一遍</strong>！新块上链校验链接关系只需 $O(1)$ 时间。
+2. <strong>纵向（区块内部）= Merkle 完全二叉树</strong>：
+   - 底部叶子节点是一笔笔交易（含币基交易），两两拼接做双 SHA-256 往上收敛，最终得出唯一的 <strong>Merkle 根</strong>写进区块头（如果某层节点数为奇数，比特币协议会把最后一个节点复制一份凑成偶数再两两哈希）。
+   - <strong>效率优势</strong>：如果区块内有 $N$ 笔交易，验证单笔交易存在性只需要沿树高爬 $\lceil \log_2 N \rceil$ 层（$N=4096$ 时只需 12 次哈希），且一旦最底下的币基交易改了 1 比特，从它到树根的那一条 $O(\log_2 N)$ 路径上的所有哈希节点全部联动改变，树根立刻不同。</p>
+<h3>三、私链关联</h3>
+<p>在“Rust + TS 加密记忆私链”项目中，区块底层存储正是复用了这套经典的“块间哈希链表 + 块内 Merkle 树”混合数据结构，既保证历史记忆顺序不可倒改，又能为前端提供单条加密记忆的轻量化存在性证明。</p>
+<hr>
+<h2 id="p2-s8">P29 · 10 分钟出块节奏、记账奖励构成与四年“减半”表</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币矿工每 10 分钟抢到一次记账权，能领走两份收入：<strong>系统新印的“基本工资（区块奖励）” + 用户自愿打赏的“小费（交易手续费）”</strong>；为了防止通货膨胀，系统代码写死了每过 <strong>21 万个区块（约 4 年）</strong>，基本工资直接腰斩砍一半！</li>
+<li><strong>生活例子</strong>：这就像一家越来越紧俏的限量版球鞋厂——头 4 年每批产 50 双，第 5~8 年每批只产 25 双，第 9~12 年只产 12.5 双，第 13~16 年只产 6.25 双……越往后新鞋越稀缺，这就模拟了现实中“黄金越挖越深、越来越难挖”的抗通胀属性。</li>
+</ul>
+<h3>二、计算机科班视角（代码级减半实现与时间换算）</h3>
+<ol>
+<li><strong>为什么周期是 <code>210,000</code> 个区块 ≈ 4 年？手算核对！</strong>
+   - 1 年约有 $365.25 \times 24 \times 6 = 52,596$ 个 10 分钟；
+   - $210,000 \div 52,596 \approx 3.9927$ 年（所以表格里写“略小于 4 年”，再加上全网算力长期处于上涨通道、实际平均出块略快于 10 分钟，历史上每次减半间隔大约是 3 年 9~11 个月）。</li>
+<li><strong>比特币源码里怎么写减半？（计组位运算 <code>&gt;&gt;</code>）</strong>
+   - 在 Bitcoin Core 的 C++ 源码 <code>GetBlockSubsidy()</code> 里，减半逻辑简洁到令人拍案叫绝：</li>
+</ol>
+<pre><code class="language-cpp">     int halvings = nHeight / 210000;
+     if (halvings &gt;= 64) return 0;
+     CAmount nSubsidy = 50 * COIN; // COIN = 100,000,000 聪
+     nSubsidy &gt;&gt;= halvings;        // 二进制算术右移，每移1位精准除以2！
+     return nSubsidy;
+     </code></pre>
+<ul>
+<li>核对表格历程：<ul>
+<li>2009-01-03 ~ 2012-11-27：<code>50 BTC</code>（第 0 ~ 209,999 块）</li>
+<li>2012-11-28 ~ 2016-07-09：<code>25 BTC</code>（第一次减半）</li>
+<li>2016-07-10 ~ 2020-05-12：<code>12.5 BTC</code>（第二次减半）</li>
+<li>2020-05-13 起：<code>6.25 BTC</code>（第三次减半；<em>注：课件编写于 2020 年，现实中 2024 年 4 月已完成第四次减半，当前每个区块奖励已降至 <code>3.125 BTC</code></em>）。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="p2-s9">P30 · 2140 年发行终局：2100 万封顶与纯手续费时代</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：到了大约 <strong>2140 年</strong>（第 693 万个区块），经过 33 次减半，新块基本工资从最后仅剩的 <code>1 聪</code> 彻底归 <code>0</code>——从此全世界再也不会诞生任何一枚新比特币，矿工将 <strong>100% 靠用户转账给的交易手续费</strong> 养活自己、继续守卫网络安全。</li>
+<li><strong>生活例子</strong>：一家网红高速公路刚通车时，为了吸引维修队驻守，政府既给财政补贴（区块奖励）又允许收过路费（手续费）；等 100 多年后车流量极其庞大、路网完全成熟，政府取消财政补贴，维修队单靠每天源源不断的过路费就能稳稳盈利。</li>
+</ul>
+<h3>二、计算机科班视角（精度截断手算 + 远期安全预算问题）</h3>
+<ol>
+<li><strong>为什么恰好是第 693 万个区块归零？</strong>
+   - 初始奖励 = $50\text{ BTC} = 5 \times 10^9\text{ 聪}$；
+   - 计算 $2^{32} = 4,294,967,296 &lt; 5 \times 10^9 &lt; 2^{33} = 8,589,934,592$；
+   - 也就是说：经过 32 次右移（减半）后，奖励变成 $\lfloor 5 \times 10^9 / 2^{32} \rfloor = 1\text{ 聪}$；再经过第 <strong>33 次减半</strong>，整数右移直接归 <code>0</code>！
+   - 对应区块高度：$33 \times 210,000 = \mathbf{6,930,000}$（刚好就是课件写的 <strong>第 693 万个区块</strong>！），时间大约是 $2009 + 33 \times 4 \approx \mathbf{2140}$ 年。</li>
+<li><strong>交易费的本质与远期挑战（安全预算 Security Budget）</strong>：
+   - 区块奖励是“增发”，交易手续费只是“存量转移”（不增加比特币总量）。
+   - 学术界目前非常关注的一个长期问题：2140 年（甚至未来几轮减半后）当区块补贴微乎其微时，如果链上交易手续费不够高，矿工收益下降可能导致部分矿机关机、全网算力下滑，从而降低 51% 攻击的成本。这也是比特币生态探索扩容、铭文/二层结算费用的核心原因之一。</li>
+</ol>
+<hr>
+<h2 id="p2-s10">P31 · 争夺记账权：免许可网络与分布式共识协议定义</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币网络谁都能免费下载软件加入抢记账权，怎么保证网络里哪怕混进了一堆骗子和坏电脑，全网所有好电脑最后看到的账本还是<strong>一模一样</strong>？靠的就是把“纯计算机同步算法”升级成“<strong>技术 + 真金白银经济博弈</strong>”的新一代分布式共识机制（PoW）。</li>
+<li><strong>生活例子</strong>：几百个互不认识的士兵分散在山头，通信兵里还混进了敌方奸细（恶意节点），大家要统一决定明天上午 9 点还是 10 点发起总攻。一个合格的共识规矩必须做到两点：① 所有忠心士兵最后敲定的时间必须完全一致（一致性）；② 最终选出的方案必须是忠心士兵提出来的，不能被奸细瞎编带偏（有效性）。</li>
+</ul>
+<h3>二、计算机科班视角（分布式系统皇冠明珠：共识协议两属性 + BFT 演进）</h3>
+<ol>
+<li><strong>传统分布式共识（如 Paxos、Raft） vs 区块链共识（中本聪共识）</strong>：
+   - <strong>数据库集群常用 Raft/Paxos（如 etcd、ZooKeeper、Redis 哨兵）</strong>：只防<strong>崩溃故障（Crash Fault，如机器断电、网线被挖断）</strong>，但默认机房里没有“蓄意撒谎的叛徒”，而且节点名单是提前写死在配置文件里的（闭环许可）。
+   - <strong>拜占庭容错共识（PBFT 等）</strong>：能防蓄意撒谎的<strong>恶意节点（拜占庭故障，要求坏人 $&lt; 1/3$）</strong>，但依然要求节点名单固定且两两广播通信复杂度高达 $O(N^2)$（1000 个节点一轮投票就要发 100 万条消息，网线直接堵死）。
+   - <strong>比特币中本聪共识（PoW + 最长链）</strong>：突破性地放开门槛（免许可、上万节点任意进出），用<strong>经济激励 + 算力抽签</strong>解决了大规模开放网络的拜占庭容错问题（只要诚实算力 $&gt; 50\%$ 即可安全收敛）！</li>
+<li><strong>背牢课件里的分布式共识两条经典学术属性</strong>：
+   - <strong>一致性（Agreement）</strong>：输入值的最终决定须经所有诚实节点共同确定（大家最后认同一个结果，不各说各话）；
+   - <strong>有效性（Validity）</strong>：这个最终被采纳的值必须由诚实节点生成（不能大家都一致同意了一个坏人伪造的无效账本）。</li>
+</ol>
+<hr>
+<h2 id="p2-s11">P32 · 争夺记账权前奏：原生的经济激励设计</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：让全世界几万台素不相识的电脑乖乖遵守规则、不搞破坏，光靠“思想品德教育”或者“纯数学公式”是行不通的——必须先摆上一大块香喷喷的蛋糕（区块奖励），让矿工明白：<strong>老实干活稳稳赚大钱，造假不仅拿不到钱还得赔光天价电费</strong>！</li>
+<li><strong>生活例子</strong>：为什么滴滴司机不会故意把乘客拉到荒郊野外？一方面是系统技术监控（GPS 轨迹），更重要的是经济激励和惩罚机制——好好跑单每单都有钱赚，作恶就会封号扣押金，得不偿失。</li>
+</ul>
+<h3>二、计算机科班视角（“数量由内部确定、价格由外部确定”）</h3>
+<p>品味课件括号里这句极度凝练的经济学洞察：<strong><code>原生经济激励（数量由内部确定、价格由外部确定）</code></strong>。
+- <strong>数量由内部确定</strong>：协议代码用确定性算法写死（每块 50 → 25 → 12.5 → 6.25 BTC），没有任何政府或开发者能随意超发改数量；
+- <strong>价格由外部确定</strong>：1 枚 BTC 值 1 美元还是 60,000 美元，完全由外部自由市场的供需和共识决定。
+- <strong>正向安全飞轮（博弈论纳什均衡）</strong>：如果矿工联手破坏比特币网络的可信度（比如双花作恶），外部市场会恐慌抛售导致 BTC 价格暴跌——结果矿工手里囤的币和花几亿买的专用 ASIC 矿机（只能算 SHA-256，干不了别的）瞬间变成废铁！因此，<strong>拥有大算力的矿工反而是最希望比特币安全稳健的既得利益者</strong>。</p>
+<hr>
+<h2 id="p2-s12">P33 · 争夺记账权核心：PoW 挖矿的“双层随机数”计算差距</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：挖矿本质上就是一场 <strong>“纯靠暴力穷举的盲猜彩票”</strong>——矿工不断修改随机数去算 SHA-256 哈希，直到撞出一个小于目标值的中奖哈希。但为了算得飞快，矿工优先拧动<strong>只需算 1 次哈希的“小旋钮（区块头 Nonce）”</strong>，实在把 42.9 亿种可能全拧完还没中奖，才去动<strong>牵一发而动全身的“大旋钮（币基交易 Extra Nonce）”</strong>！</li>
+<li><strong>生活例子</strong>：你想凑出一张尾号带 18 个 <code>0</code> 的彩票号。改区块头的 <strong>Nonce</strong>，就像只改手里这张单子的最后一个数字然后瞬间扫一下条码（极快！）；而改铸币交易里的 <strong>Extra Nonce</strong>，就像改了总账本第 1 页第 1 行，必须把整本账的目录一层层全部重新汇总算出新的总封面码，最后再扫条码（慢得多！）。所以聪明人肯定先把“只改最后一个数”的 42 亿次全试光，没中再回去改第 1 页！</li>
+</ul>
+<h3>二、计算机科班视角（408 算法复杂度实算：$O(1)$ vs $O(\log_2 N)$）</h3>
+<p>结合原图右侧的逻辑图和左侧文字，把底层计算量差距算清楚：</p>
+<ol>
+<li><strong>为什么要暴力穷举？（密码学原语特性）</strong>
+   - 图中左上蓝圆：<code>用户想有意地选择一个输入去获得给定的哈希值是不可能的</code>（哈希的<strong>原像不可逆 / 伪随机性</strong>，没有任何数学捷径可走）；
+   - 图中左下蓝圆：<code>区块的哈希值要小于目标值（Target）</code>（相当于把 256 位哈希当成一个巨大整数，要求它足够小，直观表现就是开头连续有很多个 <code>0</code>）。</li>
+<li><strong>两个随机数的精确算力开销对比</strong>：
+   - <strong>内层循环 —— 区块头 <code>Nonce</code>（32 位无符号整数，取值 $0 \sim 2^{32}-1 \approx 4.29 \times 10^9$）</strong>：<ul>
+<li>区块头总共才 80 字节，改一次 <code>Nonce</code>，不需要碰交易区，直接对 80 字节区块头算 <strong>1 次双 SHA-256</strong>，复杂度 <strong>$O(1)$</strong>！</li>
+<li><strong>外层循环 —— 铸币交易 <code>Extra Nonce</code>（放在 Coinbase 2~100 字节数据区）</strong>：</li>
+<li>为什么不能只靠 32 位 <code>Nonce</code>？如今一台普通家用级 ASIC 矿机每秒就能算 <strong>100 万亿次（100 TH/s）</strong> 哈希，42.9 亿次仅仅 <strong>0.00004 秒</strong> 就试完了！</li>
+<li>试完没中怎么办？矿工只能把 Coinbase 交易里的 <code>Extra Nonce</code> 加 1。这一加，Coinbase 交易的哈希变了 → 它和旁边交易拼出的父节点哈希变了 → 一路向上级联重算 <strong>$\log_2 N$ 层</strong>（比如 2048 笔交易要重算 11 次哈希）才能得到新的 <strong>Merkle 根</strong> → 再更新区块头重跑新一轮 42.9 亿次 <code>Nonce</code> 尝试！</li>
+<li><em>注：严格来说只需重算从 Coinbase 叶子到 Merkle 根的那一条路径（$O(\log_2 N)$ 次哈希），而非整棵树全部重算，但也远比改一次区块头 Nonce 慢得多！</em></li>
+</ul>
+</li>
+</ol>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    Start[&quot;矿工收集交易构建候选区块\n计算初始 Merkle 根&quot;] --&gt; InitE[&quot;初始化币基交易 Extra Nonce = 0&quot;]
+    InitE --&gt; BuildM[&quot;重算受影响的 Merkle 路径与 Merkle 根\n复杂度 O(log2 N)&quot;]
+    BuildM --&gt; InitN[&quot;初始化区块头 Nonce = 0&quot;]
+    InitN --&gt; Hash[&quot;计算 Double-SHA256(80B 区块头)\n复杂度 O(1)&quot;]
+    Hash --&gt; Check{&quot;哈希值 &lt; 目标值 Target ?&quot;}
+    Check --&gt;|&quot;是! 挖矿成功&quot;| Win[&quot;立即全网广播新区块\n领取区块奖励 + 手续费&quot;]
+    Check --&gt;|&quot;否&quot;| CheckN{&quot;Nonce 是否已遍历完\n2^32 (约 42.9 亿) 种值?&quot;}
+    CheckN --&gt;|&quot;否 (极速内层循环)&quot;| IncN[&quot;Nonce = Nonce + 1&quot;] --&gt; Hash
+    CheckN --&gt;|&quot;是 (不得已走外层循环)&quot;| IncE[&quot;Extra Nonce = Extra Nonce + 1\n(或更新时间戳/交易)&quot;] --&gt; BuildM</div></div>
+<hr>
+<h2 id="p2-s13">P34 · 争夺记账权后续：最长链原则与“6 区块确认”</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：如果全世界两个矿工凑巧在同一秒都挖出了合法新区块，网络会短暂劈成两条叉路；比特币定下了一条铁律——<strong>“谁的链最长（背后算力最多），全网就只认谁”</strong>！大额收款人为了防止自己刚收到钱结果那条分支被淘汰，通常会耐心多等 <strong>6 个新区块（约 1 小时）</strong> 焊死后再发货。</li>
+<li><strong>生活例子</strong>：两个村会计在同一分钟各自抄好了第 100 页账本往全村传，村东头先看到甲的版本，村西头先看到乙的版本。大家按规矩各自往后接着干，10 分钟后村西头率先写出了第 101 页。这时村东头的人立刻意识到：“乙那边已经领先到 101 页了，我再死守甲的 100 页白干活没人认！”于是所有人立刻掉头全部改抄乙的 101 页，分叉瞬间和平化解。</li>
+</ul>
+<h3>二、计算机科班视角（概率性终局性 + 博弈论收敛）</h3>
+<ol>
+<li><strong>为什么“最长链”其实准确说是“累计工作量最大链”？</strong>
+   - 每个合法区块都凝结了真金白银的哈希计算量。节点永远追随累计难度最高（通常也是最长）的那条链，是因为<strong>在落后的短链上继续挖矿，挖出来的区块奖励会被主链抛弃变成废纸</strong>——所有理性矿工都会在经济利益驱动下迅速向最长链汇聚。</li>
+<li><strong>为什么是“等待 6 个区块（约 1 小时）”？（泊松分布与赌徒破产模型）</strong>
+   - 比特币属于<strong>概率性终局性（Probabilistic Finality）</strong>，理论上只要攻击者算力不为 0，永远存在极微小的反超概率。
+   - 中本聪在白皮书第 11 节专门用数学公式算过：假设恶意攻击者掌握全网 <strong>10%</strong> 的算力，想偷偷在暗处挖一条更长的假链来推翻你的收款交易：<ul>
+<li>刚入块（1 确认）：反超概率约 <strong>20.4%</strong>（非常危险！）；</li>
+<li>等 3 个块：反超概率降到 <strong>1.3%</strong>；</li>
+<li>等 <strong>6 个块（约 1 小时）</strong>：反超概率骤降到 <strong>$0.024\%$（约万分之二）</strong>，几乎为零！</li>
+<li><strong>现实应用分级</strong>：买杯咖啡（几美元）0~1 确认就行；交易所大额充值一般要求 3~6 确认；极其敏感的铸币奖励则强制 100 确认。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="p2-s14">P35 · 挖矿难度、Bits 十六进制编码与全网算力解析</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：所谓“挖矿难度”，其实就是给中奖哈希划一条<strong>越来越低的及格线（Target 目标值）</strong>——及格线压得越低，哈希前面必须撞出来的 <code>0</code> 就越多；区块头里为了省空间，把长达 256 位的目标值压缩成了一个 <strong>8 位十六进制短码（<code>Bits</code>）</strong>，类似科学计数法！</li>
+<li><strong>生活例子</strong>：掷一颗 100 面的骰子，规定掷出小于 <code>50</code> 算赢（难度低，平均掷 2 次就中）；后来人多了，把目标线压到必须掷出小于 <code>1</code>（只剩 <code>0</code> 才算赢，难度翻了 50 倍）。看原图底部高度 <code>624,946</code> 的真实中奖哈希：<code>00000000000000000012a5c0...</code>，前面足足连续撞出了 <strong>18 个十六进制的 <code>0</code></strong>（相当于 72 个二进制 <code>0</code>），简直是万里挑一再乘万亿分之一！</li>
+</ul>
+<h3>二、计算机科班视角（计组浮点科学计数法思想：<code>Bits</code> 解码手算！）</h3>
+<ol>
+<li><strong>区块头 4 字节（8 位十六进制）<code>Bits</code> 如何还原 256 位目标值 <code>Target</code>？</strong>
+   - <strong>是什么</strong>：为了不白白在 80 字节区块头里浪费 32 字节存完整的 <code>Target</code>，中本聪发明了一种类似计组浮点数的紧缩格式——<strong>前 2 位（1 字节）存指数 <code>exponent</code>，后 6 位（3 字节）存系数 <code>coefficient</code></strong>！
+   - <strong>还原公式</strong>：</li>
+</ol>
+<div class="bc-math-block">$$\text{Target} = \text{coefficient} \times 2^{8 \times (\text{exponent} - 3)}$$</div>
+<ul>
+<li><strong>举个真实创世区块手算例子</strong>：创世块的 <code>Bits = 0x1d00ffff</code>：<ul>
+<li>指数 <code>exponent = 0x1d</code>（十进制 29），系数 <code>coefficient = 0x00ffff</code>；</li>
+<li>代入得 $\text{Target}_0 = \text{0x00ffff} \times 2^{8 \times (29 - 3)} = \text{0x00ffff} \times 2^{208}$，写成 64 位十六进制就是开头带 8 个 <code>0</code> 的巨大数字（此时定义难度 <code>Difficulty = 1</code>）。
+2. <strong>难度（Difficulty）与全网算力（Hashrate）的精确定义</strong>：</li>
+</ul>
+</li>
+<li><strong>难度</strong>：$\text{Difficulty} = \dfrac{\text{Target}_0\text{ (创世块目标值)}}{\text{Target}_{\text{当前}}}$。目标值越小，难度越大。原图高度 <code>624,946</code> 的难度达到 <strong>13.91 万亿（13.91 T）</strong>，意味着比 2009 年创世块难了 <strong>13.91 万亿倍</strong>！</li>
+<li><strong>全网算力（Hashrate）</strong>：全世界所有矿机合起来<strong>每秒钟能做多少次双 SHA-256 计算</strong>。单位换算（计组常用数量级）：<ul>
+<li><code>1 KH/s</code> = $10^3$ 次/秒（早期普通 CPU）；</li>
+<li><code>1 MH/s</code> = $10^6$ 次/秒；<code>1 GH/s</code> = $10^9$ 次/秒；<code>1 TH/s</code> = $10^{12}$ 次/秒；<code>1 PH/s</code> = $10^{15}$ 次/秒；</li>
+<li><code>1 EH/s</code> = $10^{18}$ 次/秒（百亿亿次/秒，现代比特币全网算力单位！）。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="p2-s15">P36 · 10 分钟“心跳”的奥秘：2016 区块动态难度调整公式</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：从 2009 年普通笔记本挖矿到今天全球超级矿场轰鸣，全网算力暴涨了上亿倍，为什么比特币依然稳如老狗地<strong>每 10 分钟出一个块</strong>？因为每隔 <strong>2016 个区块（约两周）</strong>，全网所有节点都会用同一条公式自动给难度“调档”——前两周挖太快了就把难度调高，挖太慢了就把难度调低！</li>
+<li><strong>生活例子</strong>：就像健身房里的智能跑步机配速控制——你的目标是“每 10 分钟跑完 1 圈（2016 圈预计 14 天）”。如果这 2016 圈你体能爆发，只用 <strong>7 天</strong>就跑完了（快了一倍），跑步机自动把坡度难度调成原来的 <strong>2 倍</strong>；如果中途抽筋跑了 <strong>28 天</strong>才跑完（慢了一倍），跑步机就把难度降为原来的 <strong>1/2</strong>，强行稳住 10 分钟一圈的心跳节奏！</li>
+</ul>
+<h3>二、计算机科班视角（自动控制负反馈 + 图 4-7 / 图 4-8 趋势解读）</h3>
+<ol>
+<li><strong>核心调整公式（必考手算题！）</strong>：</li>
+</ol>
+<div class="bc-math-block">$$\text{下一个难度} = \text{上一个难度} \times \frac{2016 \times 10\text{ min}}{\text{上一个产生 2016 个区块所花费的实际时间}}$$</div>
+<ul>
+<li><strong>来道真题手算感受一下</strong>：假设上一轮难度是 <code>10 T</code>，由于大量新矿机开机，全网只花了 <strong>10 天</strong>（而不是预期的 14 天）就挖完了 2016 个区块，那么下一轮难度怎么变？</li>
+</ul>
+<div class="bc-math-block">$$\text{新难度} = 10\text{ T} \times \frac{14\text{ 天}}{10\text{ 天}} = 14\text{ T}\text{（难度自动上调 40\%）}$$</div>
+<ul>
+<li><strong>防剧烈震荡保护钳位（源码工程细节）</strong>：为防止恶意篡改时间戳或极端断电导致难度瞬间飙上天或跌穿地板，比特币协议规定单次难度调整幅度最多不超过 <strong>4 倍</strong>，最少不低于 <strong>1/4 倍</strong>（即上下限钳位在 <code>[0.25, 4.0]</code> 之间）。
+2. <strong>解读原图右侧两张重磅历史曲线（图 4-7 与 图 4-8）</strong>：</li>
+<li><strong>图 4-7</strong>：比特币区块链挖矿难度值（单位 <code>T</code>，截至 2020 年 7 月约 <code>15~17 T</code>）；</li>
+<li><strong>图 4-8</strong>：比特币区块链全网算力（单位 <code>EH/s</code>，截至 2020 年 7 月飙升至约 <code>120 EH/s</code>，即全网每秒算 $1.2 \times 10^{20}$ 次哈希！）；</li>
+<li><strong>核心发现</strong>：把两张图上下叠在一起看，<strong>难度曲线和算力曲线的每一次波峰波谷几乎严丝合缝地重合</strong>！这证明比特币的 2016 块自适应负反馈控制环极其精准地追踪了全网物理算力的每一次潮起潮落（例如每次减半后旧矿机关机、或丰水期电费便宜矿机开机）。</li>
+</ul>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    Target[&quot;目标心跳:\n2016 块 = 20160 分钟 (14 天)&quot;] --&gt; Measure[&quot;统计过去 2016 个区块\n实际耗时 T_actual&quot;]
+    Measure --&gt; Compare{&quot;比较 T_actual 与 14 天&quot;}
+    Compare --&gt;|&quot;T_actual &lt; 14天\n(算力暴涨, 出块太快)&quot;| Up[&quot;按比例调高难度\n(压低 Target 目标值, 上限 4x)&quot;]
+    Compare --&gt;|&quot;T_actual &gt; 14天\n(算力下降, 出块太慢)&quot;| Down[&quot;按比例调低难度\n(放宽 Target 目标值, 下限 0.25x)&quot;]
+    Up --&gt; Next[&quot;下一周期 2016 个区块\n出块速度回归约 10 分钟/块&quot;]
+    Down --&gt; Next
+    Next --&gt; Measure</div></div>
+<hr>
+<h2 id="p2-s16">P37 · 本节全景总结：比特币记账方式的三大支柱</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：把整个 <code>3.2 比特币的记账方式</code> 浓缩成一句话就是——<strong>用 UTXO 管清每一分钱的去向，用“奖励 + PoW + 最长链”管住全球矿工不作恶，再用“2016 块难度调节阀”死死稳住每 10 分钟一次的系统心跳</strong>！</li>
+<li><strong>生活例子</strong>：比特币记账体系就像一台永不停摆的瑞士机械表：<strong>UTXO</strong> 是表盘上精确咬合的齿轮刻度（记录资产状态），<strong>PoW + 奖励 + 最长链</strong> 是驱动发条与防错棘轮（提供动力并保证只往前走、不倒转），<strong>难度动态调整</strong> 就是精密的游丝调速器（不管环境冷热算力增减，永远稳稳保持 10 分钟滴答一次）。</li>
+</ul>
+<h3>二、计算机科班视角（三大支柱如何协同构成闭环？）</h3>
+<p>精准复盘原图三个蓝框汇入中心“比特币记账方式”的系统级耦合：
+1. <strong>数据状态层（左框）</strong>：电子现金记账系统，通过只增交易流水和 <strong>UTXO（未花费交易输出）</strong> 表示资产所有权，天然支持 $O(1)$ 查重防双花与高并发验证；
+2. <strong>网络与共识层（中框）</strong>：无中心 <strong>P2P 对等网络</strong> 中，挖矿节点在 <strong>区块奖励</strong> 的经济激励下，通过 <strong>PoW 工作量证明</strong> 争夺出块权，并依据 <strong>最长链原则</strong> 自动消解意外分叉，达成分布式账本的最终一致性；
+3. <strong>动态稳态层（右框）</strong>：面对全球硬件迭代与矿工进出导致的算力剧烈波动，依靠 <strong>每 2016 区块自动难度调整机制</strong> 维持全网安全性与约 10 分钟一次的恒定出块节奏，既避免了出块过快导致的频繁分叉与孤块风暴，又确保了 2100 万枚货币按预定 4 年减半曲线平稳释放。</p>
+<h3>三、私链关联</h3>
+<p>在“Rust + TS 加密记忆私链”项目中，由于节点属于受控私链环境，不需要像比特币公链那样引入耗电的 PoW 算力竞争和 2016 块难度调速器；但我们可以直接借鉴其<strong>确定性出块打包节奏</strong>和<strong>链式不可篡改校验逻辑</strong>，用极轻量的签章或本地验证机制实现毫秒级确权。</p><div class="bc-section-divider" id="part-3"><h2>Part 3 · 公私钥钱包与转账分叉 (P38–P50)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：前面解决了“谁来记账（PoW）”和“账怎么记（UTXO）”，这一节解决最贴近普通人的两个核心问题：<strong>没有银行开户柜台，怎么生成账号、管好资产（私钥、公钥、地址与钱包）？</strong> 以及 <strong>转一笔比特币在网络里怎么跑，遇到两个矿工同时出块劈叉了怎么办（转账全流程与意外分叉）？</strong> 本节把<strong>椭圆曲线 <code>secp256k1</code>、伪随机数与熵、双重哈希 + <code>Base58Check</code>、HD 确定性钱包、P2P 泛洪广播与最终一致性</strong>一次讲透。
+</p>
+</blockquote>
+<hr>
+<h2 id="p3-s1">P38 · 3.3 比特币钱包与比特币地址：无中介账户体系总览</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：在传统世界里，开银行卡必须带身份证去柜台，让银行在它的数据库里给你建一行记录；在比特币里，<strong>不需要向任何人申请开户，你在断网的手机上算出一对数学钥匙，就已经天然拥有了一个全球通用的账户</strong>。</li>
+<li><strong>生活例子</strong>：你去游乐园存包，不需要找前台登记身份证开会员，而是自己买了一把带独一无二编号的挂锁（公钥/地址）和只有你能拧开的钥匙（私钥）——谁都能往带编号的透明箱子里塞钱，但全世界只有手握钥匙的你能开箱取钱。</li>
+</ul>
+<h3>二、计算机科班视角（无中心身份系统 vs 传统中心化 IAM）</h3>
+<ul>
+<li><strong>公私钥账户体系到底是什么？</strong></li>
+<li>它是一套把“<strong>身份标识</strong>”与“<strong>操作权限</strong>”纯粹绑定到密码学密钥对上的去中心化账户模型：私钥（<code>SK</code>, Secret Key）代表控制权，公钥（<code>PK</code>, Public Key）和由它派生出的比特币地址（<code>Bitcoin Address</code>）代表公开收款账号。</li>
+<li><strong>和传统账号密码系统（如银行/微信后台数据库）有什么区别？</strong></li>
+<li><strong>传统系统（Stateful 中心化注册）</strong>：你在 MySQL 的 <code>users</code> 表里插入一行 <code>(user_id, username, password_hash)</code>，登录靠服务器查表核对；服务器可以冻结账号、帮你找回密码，也能决定不给你注册。</li>
+<li><strong>比特币系统（Stateless 数学生成）</strong>：压根没有全网 <code>users</code> 表！任何人本地离线算出一组密钥即可收钱，全网节点甚至在你“第一次收到转账之前”完全不知道你的地址存在，实现了真正的<strong>免许可（Permissionless）开户</strong>。</li>
+</ul>
+<h3>三、私链关联</h3>
+<ul>
+<li>在“Rust + TS 加密记忆私链”中，用户本地客户端同样可以通过非对称密钥对标识节点/作者身份，无需中心账号注册服务器即可签发和验证自己的加密记忆条目。</li>
+</ul>
+<hr>
+<h2 id="p3-s2">P39 · 私钥所有权与公开可验的数字签名</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：转比特币不是把“钱”加密发给对方，而是<strong>用你保密的私钥给一张“公开转账声明”盖上防伪数学私章（数字签名）</strong>——全网所有人都能用公开信息 1 秒核实“确实是你本人同意转的”，却没人能从签名里反推出你的私钥。</li>
+<li><strong>生活例子</strong>：班长在公告栏贴出一张字条：“我把班费里的 50 元转给学习委员”，并在右下角盖上只有班长持有的特殊防伪印章。全班同学拿着公开的印章比对卡一照，就知道确实是班长本人签字同意的且字条金额没被改成 500 元，但没人能照着印痕刻出一模一样的原章。</li>
+</ul>
+<h3>二、计算机科班视角（数字签名 <code>ECDSA</code> 的底层原理与三大安全属性）</h3>
+<ul>
+<li><strong>数字签名到底是什么？有什么用？</strong></li>
+<li>它是密码学中用于解决<strong>身份认证（防冒充）</strong>、<strong>数据完整性（防篡改）</strong> 和<strong>不可否认性（防抵赖）</strong> 的核心工具。</li>
+<li><strong>底层原理怎么跑？（以比特币 <code>ECDSA</code> 为例）</strong>
+  1. <strong>摘要压缩</strong>：先对交易原文 $m$（包含输入 UTXO、收款地址 B、金额等）计算哈希 $z = \text{SHA-256}(\text{SHA-256}(m))$；
+  2. <strong>私钥签名</strong>：用发送方 A 的私钥 $d_A$ 和一个<strong>单次严格随机的临时数 $k$</strong>，在椭圆曲线上算出签名对 $(r, s)$；
+  3. <strong>公开验证</strong>：矿工与全网节点拿到 <code>(交易原文 m, 签名 (r, s), 公钥 Q_A)</code>，执行一次椭圆曲线验签方程，耗时仅 <strong>毫秒级（$O(1)$）</strong>。如果 $m$ 中哪怕改了 1 比特，哈希 $z$ 雪崩式巨变，验签立刻报错失败！</li>
+<li><strong>和“把交易内容加密”有什么区别？</strong></li>
+<li>很多小白容易混淆“加密”与“签名”：比特币交易本身是<strong>全网明文公开</strong>的（大家都要查账防双花），它用的不是“把金额藏起来”，而是用私钥“签名授权”——证明“我拥有这笔 UTXO，且我授权把它花给 B”。</li>
+</ul>
+<hr>
+<h2 id="p3-s3">P40 · 私钥的绝对责任：遗失不可找回</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：在区块链世界里，<strong>“没有忘记密码按钮，也没有人工客服”</strong>——谁拿到私钥，钱就归谁；私钥一旦丢了，里面的比特币就会永远锁死在链上变成“数字化石”，谁也取不出来。</li>
+<li><strong>生活例子</strong>：你把 10 根金条锁进一个绝对撬不开的钛合金保险箱，再把唯一一把钥匙扔进了马里亚纳海沟。全世界都能透过玻璃看到金条还在里面，但哪怕总统来了也拿不走，它永远退出流通了。</li>
+</ul>
+<h3>二、计算机科班视角（主权安全与单点故障转移）</h3>
+<ul>
+<li><strong>为什么数学上真的“绝无可能找回”？</strong></li>
+<li>传统 App 点“忘记密码”，是因为 App 后台拥有管理员超级权限（<code>root</code>），可以直接执行 <code>UPDATE users SET pwd = ...</code> 覆盖你的凭证；</li>
+<li>比特币全网没有任何节点或开发者拥有“跳过验签强行花掉某地址 UTXO”的后门。要动用地址里的余额，必须构造合法签名；而没有私钥想暴力碰出私钥需要尝试约 $2^{256}$ 次——就算把全人类现有算力连起来算到太阳熄灭也找不到。</li>
+<li><strong>这呼应了《第一课》哪条逻辑？</strong></li>
+<li>完美呼应 <strong>逻辑 03（信任不会消失，只会迁移）</strong> 和 <strong>逻辑 06（没有免费午餐，一切设计都是权衡）</strong>：你摆脱了银行冻结你账户的风险，代价就是把 100% 的密钥保管责任扛在了自己肩上。</li>
+</ul>
+<hr>
+<h2 id="p3-s4">P41 · 非对称密码学基石：椭圆曲线乘法（<code>secp256k1</code>）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币选用的非对称加密工具不是常见的 <code>RSA</code>，而是一种叫 <strong><code>secp256k1</code> 椭圆曲线乘法</strong> 的数学单行道——顺着算一步到位，倒着算神仙也算不回来。</li>
+<li><strong>生活例子</strong>：你在一张贴满 10 万个网格的巨大台球桌上，从固定起点 $G$ 出发，按固定弹射规则打 $k$ 杆，最后球停在位置 $K$。如果我告诉你“打了 $k = 500$ 杆”，你按规则推演很快就能知道球停在哪；但如果我只告诉你终点 $K$ 在哪，让你反推“一共打了几杆”，你根本无从下手！</li>
+</ul>
+<h3>二、计算机科班视角（<code>secp256k1</code> vs <code>RSA</code>：为什么比特币偏爱椭圆曲线？）</h3>
+<ul>
+<li><strong>PPT 右图两条流水线千万别看混</strong>：</li>
+<li>上排（保密通信）：<code>消息 -&gt; 公钥加密 -&gt; 私钥解密 -&gt; 消息</code>（谁都能给你发密信，只有你能看）；</li>
+<li>下排（数字签名，比特币转账核心）：<code>消息 -&gt; 私钥数字签名 -&gt; 公钥验证 -&gt; 消息</code>（只有你能签发，全网都能验真）。</li>
+<li><strong>什么是 <code>secp256k1</code> 椭圆曲线乘法？底层怎么跑？</strong></li>
+<li>比特币用的曲线方程非常简单，定义在超大素数有限域 $\mathbb{F}_p$ 上：</li>
+</ul>
+<div class="bc-math-block">$$y^2 \equiv x^3 + 7 \pmod p$$</div>
+<ul>
+<li>曲线上有一个全网公认的固定起点，叫<strong>生成元 $G$</strong>。你的私钥是一个 256 位随机大整数 $k$，你的公钥就是把 $G$ 在曲线上“自己加自己 $k$ 次”得到的点：</li>
+</ul>
+<div class="bc-math-block">$$K = k \cdot G$$</div>
+<ul>
+<li><strong>正向为什么极快？</strong> 计算机利用数据结构/算法里的 <strong>快速幂思想（倍点加法 Double-and-Add）</strong>，计算 $k \cdot G$ 根本不用真的加 $2^{256}$ 次，只需把 $k$ 转成二进制，最多做 <strong>256 次倍点 + 256 次点加</strong>，复杂度仅 <strong>$O(\log_2 k) \approx 256$ 步</strong>，普通手机不到 1 毫秒就算完了！</li>
+<li><strong>反向为什么绝望？</strong> 已知终点 $K$ 和起点 $G$ 反求 $k$，叫<strong>椭圆曲线离散对数难题（ECDLP）</strong>，目前已知最强经典算法（Pollard's rho）复杂度高达 <strong>$O(\sqrt{2^{256}}) = O(2^{128})$</strong>，在工程上彻底不可解。</li>
+<li><strong>和大家常听说的 <code>RSA</code> 加密有什么区别？</strong></li>
+<li>要达到同等 128 位安全强度：<strong><code>RSA</code> 需要 3072 位（384 字节）的庞大密钥</strong>，而 <strong><code>ECC (secp256k1)</code> 只需要 256 位（32 字节）私钥和 33 字节压缩公钥</strong>！在每个字节都要广播并永久存入全网账本的区块链里，密钥小了近 10 倍，极大省下了带宽和硬盘空间。</li>
+</ul>
+<hr>
+<h2 id="p3-s5">P42 · 单向派生链：私钥 → 公钥 → 比特币地址</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：私钥、公钥、地址三者的关系是一条<strong>绝对不可逆的“双层单行道”</strong>——手握私钥，随时可以免费重算出公钥和地址；但把地址或公钥发给全世界，没人能倒推出上面任何一层。</li>
+<li><strong>生活例子</strong>：你有一份绝密配方（私钥），按配方烤出一块独一无二的蛋糕（公钥），再给蛋糕拍一张低像素缩略图印在名片上（地址）。你有配方随时能重新做出蛋糕和名片；别人拿了你的名片既还原不出真蛋糕，更偷不走配方。</li>
+</ul>
+<h3>二、计算机科班视角（为什么要加“第二道单行道”：地址哈希？）</h3>
+<ul>
+<li>看 PPT 图 4-10：<code>SK --[椭圆曲线乘法(单向)]--&gt; PK --[哈希函数(单向)]--&gt; A</code>，反向全部画着大红叉 <code>X</code>。</li>
+<li><strong>小白必问：既然公钥 <code>PK</code> 已经推不出私钥 <code>SK</code> 了，为什么不直接把公钥当收款账号，非要多算一层哈希变成地址 <code>A</code> 呢？</strong>
+  1. <strong>更短更省空间</strong>：未压缩公钥长达 65 字节（压缩公钥 33 字节），经过哈希变成 <strong>20 字节（160 比特）</strong> 的公钥哈希，地址更紧凑，手抄和扫码更方便；
+  2. <strong>抗量子计算的“第二道保险丝”</strong>：如果未来真的造出能用 Shor 算法从公钥 <code>PK</code> 破解私钥 <code>SK</code> 的量子计算机，只要你某个地址<strong>只收过钱、还没花过钱</strong>，你的原始公钥 <code>PK</code> 压根没在链上暴露过（链上只躺着公钥的哈希 <code>A</code>）！黑客连攻击 <code>PK</code> 的目标都找不到，从而赢得额外一层安全缓冲（这也是比特币提倡“每个地址尽量不重复使用”的原因）。</li>
+</ul>
+<hr>
+<h2 id="p3-s6">P43 · 私钥的本质：256 位真随机数与宇宙原子级的碰撞概率</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：生成一个比特币私钥根本不需要联网，本质上就是<strong>从 1 到 $2^{256}$ 这个大到离谱的数字海里盲抽一个数字</strong>——空间大到哪怕地球上每个人都每秒抽 10 亿次，抽到宇宙毁灭也几乎不可能撞车。</li>
+<li><strong>生活例子</strong>：PPT 给了一个极其硬核又浪漫的例子——找一枚质地均匀的硬币，<strong>连抛 256 次</strong>，正面记 <code>1</code>、反面记 <code>0</code>，把这 256 个 <code>0/1</code> 拼成一串数字，就是一个货真价实、全球有效的比特币私钥！</li>
+</ul>
+<h3>二、计算机科班视角（密码学安全伪随机数 <code>CSPRNG</code> 与熵源）</h3>
+<ul>
+<li><strong>数量级直观感受</strong>：</li>
+<li>私钥总数约为 $2^{256} \approx 1.15 \times 10^{77}$；</li>
+<li>整个可观测宇宙里的所有原子总数约 $10^{80}$ 个——也就是说，<strong>平均每 1000 个宇宙原子就能分到 1 把专属比特币私钥</strong>！</li>
+<li>对比日常：双色球一等奖概率大约是 $1/1.77 \times 10^7$，想随机撞中别人的比特币私钥，相当于<strong>连续买 10 次双色球每次都中一等奖</strong>还要难得多！</li>
+<li><strong>408 / 操作系统关键坑：为什么千万不能用 C/Java/JS 里普通的 <code>rand()</code> 生成私钥？</strong></li>
+<li><strong>普通伪随机数（PRNG，如 <code>Math.random()</code> 或 C 语言 <code>srand(time(0))</code>）</strong>：底层是确定性的线性同余公式，种子范围极小（比如当前秒级时间戳只有几十亿种可能）。黑客把最近 10 年的每一秒遍历算一遍，几分钟就能把你的“伪随机私钥”全部暴力扫空！</li>
+<li><strong>密码学安全伪随机数生成器（CSPRNG，如 Linux <code>/dev/urandom</code>、Windows <code>BCryptGenRandom</code>、Rust <code>OsRng</code>）</strong>：操作系统内核会持续收集<strong>物理随机熵（Entropy）</strong>——比如键盘敲击微秒间隔、鼠标移动轨迹噪声、硬盘寻道抖动、CPU 硬件热噪声指令（<code>RDRAND</code>），混合搅拌后才产出不可预测的 256 位随机数。</li>
+</ul>
+<h3>三、私链关联</h3>
+<ul>
+<li>在“Rust + TS 加密记忆私链”中，生成本地身份私钥与内容加密对称密钥时，也必须严格调用操作系统级熵源（Rust 的 <code>rand::rngs::OsRng</code> 或浏览器 Web Crypto API 的 <code>crypto.getRandomValues</code>），严禁使用普通 <code>Math.random()</code>。</li>
+</ul>
+<hr>
+<h2 id="p3-s7">P44 · 视觉拆解：由公钥生成比特币地址的完整算法（图 4-11）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：把 65 字节（或 33 字节）的原始公钥变成你平时看到的以 <code>1</code> 开头的比特币地址（如 <code>1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</code>），需要经过 <strong>“两次不同风格的榨汁机（双重哈希）+ 贴区号标签（版本前缀）+ 穿防手滑防抄错外衣（<code>Base58Check</code>）”</strong> 三道流水线。</li>
+<li><strong>生活例子</strong>：就像给你家的详细经纬度坐标生成一个标准快递单号：先浓缩成一个短编号（<code>SHA256 + RIPEMD160</code>），开头加上代表“中国大陆主网”的区号 <code>0x00</code>，最后再算出 4 位防错校验码并去掉容易看花眼的字母 <code>0/O/I/l</code>，这样哪怕你手抄错了一个字符，快递系统也能瞬间报警拒收！</li>
+</ul>
+<h3>二、计算机科班视角（逐层拆解图 4-11 里的每一个算法模块）</h3>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    SK[&quot;1. 私钥 SK\n(256 bit / 32 字节随机数)&quot;] --&gt; ECC[&quot;secp256k1 椭圆曲线乘法\nK = k * G (单向)&quot;]
+    ECC --&gt; PK[&quot;2. 公钥 K\n(未压缩 65 字节 / 压缩 33 字节)&quot;]
+    PK --&gt; H1[&quot;SHA-256 哈希\n(输出 256 bit / 32 字节)&quot;]
+    H1 --&gt; H2[&quot;RIPEMD-160 哈希\n(输出 160 bit / 20 字节)&quot;]
+    H2 --&gt; PKH[&quot;3. 公钥哈希 A = RIPEMD160(SHA256(K))\n(160 bit / 20 字节)&quot;]
+    PKH --&gt; Ver[&quot;拼接版本前缀 0x00 (主网 P2PKH)\n变为 21 字节&quot;]
+    Ver --&gt; Check[&quot;对 21 字节做双次 SHA-256\n取前 4 字节作为校验和拼接末尾 -&gt; 25 字节&quot;]
+    Check --&gt; B58[&quot;Base58 编码\n(剔除 0 O I l 易混淆字符)&quot;]
+    B58 --&gt; Addr[&quot;4. 比特币地址\n(经典以 1 开头的 26~35 位字符串)&quot;]</div></div>
+<ul>
+<li><strong>看懂图 4-11 中的 4 个核心技术细节</strong>：
+  1. <strong>为什么先做 <code>SHA-256</code> 再做 <code>RIPEMD-160</code>（合称 <code>Hash160</code>）？</strong><ul>
+<li><code>SHA-256</code> 是美国 NSA 设计的 SHA-2 家族算法，<code>RIPEMD-160</code> 是欧洲学术界独立设计的 160 位哈希算法；</li>
+<li><strong>两大好处</strong>：① 输出从 32 字节进一步压缩到 <strong>20 字节（160 bit）</strong>，缩短地址长度；② 起到<strong>算法异构防单点崩溃</strong>的效果（哪怕未来某一种哈希结构被发现数学弱点，另一套完全不同设计的哈希还能兜底）。
+  2. <strong>版本前缀 <code>0x00</code> 是干嘛的？</strong></li>
+<li>相当于网络协议数据包里的 <code>Header</code> 类型标识：主网普通地址用 <code>0x00</code>（经 Base58 编码后必然以字符 <strong><code>1</code></strong> 开头），脚本多签地址用 <code>0x05</code>（以 <strong><code>3</code></strong> 开头），测试网地址用 <code>0x6f</code>（以 <code>m</code> 或 <code>n</code> 开头），防止用户误把真钱打到测试网！
+  3. <strong>什么是 <code>Base58Check</code> 编码？它和常见的 <code>Base64</code> 有什么区别？</strong></li>
+<li><strong>Base64</strong> 有 64 个字符（<code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>+</code>, <code>/</code>）；</li>
+<li><strong>Base58</strong> 刻意删掉了 6 个<strong>人类肉眼极易看混或双击选不中的字符</strong>：数字 <code>0</code>、大写 <code>O</code>、大写 <code>I</code>、小写 <code>l</code>，以及符号 <code>+</code> 和 <code>/</code>（$64 - 6 = 58$），专门为肉眼核对与鼠标双击全选设计！</li>
+<li><strong>Check（校验和）</strong>：把 <code>0x00 + 20字节公钥哈希</code> 做两次 <code>SHA-256</code>，截取结果的前 <strong>4 字节（32 比特）</strong> 拼在末尾，再整体转 Base58。如果你转账时手滑输错任意 1 个字母，钱包重新验算这 4 字节校验和几乎 100% 不匹配（漏检率仅 $1/2^{32} \approx 43$ 亿分之一），<strong>立刻拦截报错，救你于转错地址的水火之中！</strong></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="p3-s8">P45 · 钱包、地址与助记词：钱包里到底存了什么？</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：零基础小白最容易踩的认知大坑是以为“比特币存在我的钱包 App 里”——大错特错！<strong>比特币永远只记录在全网公开的区块链账本上，你的钱包里一分钱都没有，存的全是“用来花钱的私钥钥匙串”！</strong></li>
+<li><strong>生活例子</strong>：直接看 PPT 底部的神级类比表：</li>
+<li><strong>比特币地址 = 邮政信箱编号</strong>：贴在门口谁都能往里投信/塞钱；</li>
+<li><strong>私钥 = 信箱钥匙</strong>：只有拿这把钥匙才能打开信箱取出里面的东西；</li>
+<li><strong>比特币钱包 = 你的钥匙圈</strong>：专门帮你把几十把不同信箱的钥匙整齐挂在一起、防止弄丢的工具。</li>
+</ul>
+<h3>二、计算机科班视角（客户端状态管理与助记词 <code>BIP-39</code> 原理）</h3>
+<ul>
+<li><strong>为什么明明是 256 位随机数，现代钱包却让我们抄“12 个英文单词（助记词）”？</strong></li>
+<li>直接手抄 64 位十六进制私钥（如 <code>E9873D79C6D87DC0FB6A5778633389F4453213303DA61F20BD67FC233AA33262</code>）太反人类，抄错一位就万劫不复。</li>
+<li>比特币社区设计了 <strong><code>BIP-39</code> 助记词标准</strong>：<ol>
+<li>先生成 128 位随机熵 + 4 位哈希校验和 = <strong>132 比特</strong>；</li>
+<li>按每 <strong>11 比特</strong> 切分成 12 段（因为 $2^{11} = 2048$）；</li>
+<li>把每段 11 位二进制数当作数组下标，去一本固定的 <strong>2048 个常用英文词典</strong>里查表映射成 1 个单词（比如 <code>apple river ...</code>），总共 12 个单词（如果是 256 位高强度熵，对应 24 个单词）。</li>
+</ol>
+</li>
+<li><strong>本质</strong>：助记词就是<strong>人类可读版的超级种子随机数</strong>，任何人拿到你的 12 个词，就能在任何兼容钱包里把你的全部资产瞬间克隆出来！</li>
+</ul>
+<hr>
+<h2 id="p3-s9">P46 · 热钱包 vs 冷钱包：便捷性与物理隔离的博弈</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：<strong>热钱包</strong>就是装在联网手机/电脑里的钱包 App，随时刷卡买奶茶方便，但有中木马病毒被盗的风险；<strong>冷钱包（硬件钱包）</strong> 就是永远不联网的专用离线签字机，黑客隔着网线根本摸不着你的私钥。</li>
+<li><strong>生活例子</strong>：你不会把全部 100 万存款都塞进牛仔裤兜里逛夜市——平时揣 500 块零花钱在手机微信零钱（热钱包）方便买菜，大额积蓄锁在家里离线保险柜（冷钱包）里，需要动大钱时再专门去开柜签字。</li>
+</ul>
+<h3>二、计算机科班视角（操作系统安全边界与“气隙隔离 Air-Gap”离线签名）</h3>
+<ul>
+<li><strong>热钱包为什么不适合存巨额资产？</strong></li>
+<li>联网 PC 和手机运行着庞大的通用操作系统（Windows/iOS/Android）和浏览器，<strong>攻击面（Attack Surface）极大</strong>：一旦电脑中了剪贴板劫持木马、键盘记录器或内存读取恶意软件，存放在磁盘/内存里的私钥瞬间会被静默传走。</li>
+<li><strong>冷钱包（硬件钱包）不联网，怎么把钱转出去？（小白必懂！）</strong></li>
+<li>很多人疑惑：“既然冷钱包断网了，怎么广播交易？”其实它把 <strong>“联网组包”</strong> 和 <strong>“离线签字”</strong> 拆成了两步（利用 <strong>Air-Gap 气隙隔离</strong> 安全架构）：<ol>
+<li>联网的手机/电脑先查出余额，拼好一笔<strong>未签名的交易草稿</strong>；</li>
+<li>把草稿通过二维码 / USB / 蓝牙传进硬件钱包的安全芯片（SE, Secure Element）；</li>
+<li>你亲眼在硬件钱包的小屏幕上核对收款地址和金额，按物理按键确认，<strong>私钥全程死锁在安全芯片内部绝不离开</strong>，芯片只吐出一个<strong>签好名的合法交易字符串</strong>；</li>
+<li>联网手机扫回这个签名结果，广播到比特币 P2P 网络即可！</li>
+</ol>
+</li>
+<li><strong>切记 PPT 最后一行血泪警告</strong>：硬件钱包本身是电子元件，也会泡水、摔坏或丢失，因此<strong>仍然必须用物理纸张/钢板离线备份好助记词</strong>！</li>
+</ul>
+<hr>
+<h2 id="p3-s10">P47 · 非确定性钱包 vs 确定性钱包（种子密钥钱包）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：<strong>非确定性钱包</strong>像每次换锁都要新配一把毫无关系的钥匙，每多一个地址就得重新备份一次，忘备一次就丢钱；<strong>确定性钱包</strong>像有一把“母钥匙（种子）”，按编号可以生出成千上万把子钥匙，你<strong>一辈子只需抄写备份一次那 12 个助记词</strong>，换了手机也能一键找回全部历史和未来的地址！</li>
+<li><strong>生活例子</strong>：</li>
+<li><strong>非确定性钱包</strong>：每去一家奶茶店办一张独立密码的会员卡，换手机前必须把 50 张卡的密码挨个抄一遍，漏抄第 51 张就废了；</li>
+<li><strong>确定性钱包</strong>：你只记一个“母暗号”，每家店的密码都按 <code>母暗号 + 店名序号</code> 算出来——就算手机砸了，只要记住那 1 个母暗号，500 家店的密码全都能原地算回来！</li>
+</ul>
+<h3>二、计算机科班视角（数据结构树形派生：JBOK vs HD Wallet <code>BIP-32/44</code>）</h3>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    subgraph NonDet[&quot;非确定性钱包 (随机钱包 / JBOK)&quot;]
+        R1[&quot;独立随机数 1&quot;] --&gt; K1[&quot;私钥 1 -&gt; 地址 1&quot;]
+        R2[&quot;独立随机数 2&quot;] --&gt; K2[&quot;私钥 2 -&gt; 地址 2&quot;]
+        R3[&quot;独立随机数 3&quot;] --&gt; K3[&quot;私钥 3 -&gt; 地址 3&quot;]
+    end
+
+    subgraph Det[&quot;确定性钱包 (种子/HD分层确定性钱包 BIP-32)&quot;]
+        Seed[&quot;唯一主种子 / 12个助记词\n(只需备份这一次!)&quot;] --&gt; Master[&quot;主私钥 + 链码 (Chain Code)&quot;]
+        Master --&gt;|&quot;HMAC-SHA512(索引 0)&quot;| C0[&quot;子私钥 0 -&gt; 地址 0&quot;]
+        Master --&gt;|&quot;HMAC-SHA512(索引 1)&quot;| C1[&quot;子私钥 1 -&gt; 地址 1&quot;]
+        Master --&gt;|&quot;HMAC-SHA512(索引 2)&quot;| C2[&quot;子私钥 2 -&gt; 地址 2&quot;]
+    end</div></div>
+<ul>
+<li><strong>底层原理对比</strong>：</li>
+<li><strong>非确定性钱包（又称 JBOK, Just a Bunch Of Keys，一堆零散钥匙）</strong>：早期 Bitcoin Core 客户端用的方案。因为比特币为了隐私建议每次收款和找零都换新地址，结果用户每发几笔交易就要重新备份 <code>wallet.dat</code> 文件，极其容易因为用旧备份恢复而丢掉新生成的找零地址里的钱！</li>
+<li><strong>分层确定性钱包（HD Wallet，遵循 <code>BIP-32</code> / <code>BIP-44</code> 标准）</strong>：<ul>
+<li>它在数据结构上是一棵<strong>密码学密钥树</strong>：由 1 个主种子（Seed）通过带密钥的哈希函数 <code>HMAC-SHA512</code> 确定性地派生成千上万个分支和叶子私钥（路径如 <code>m/44'/0'/0'/0/0</code>）；</li>
+<li><strong>神奇特性（扩展公钥 <code>xpub</code>）</strong>：甚至可以把“主公钥”交给公司财务电脑，让财务电脑<strong>在不掌握私钥的情况下，源源不断生成成千上万个收款地址给客户付款</strong>（只收不花，极度安全），而真正的花钱私钥安安静静锁在老板的冷钱包里！</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="p3-s11">P48 · 3.4 比特币的转账交易：一笔交易的完整生命周期（图 4-12）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：A 给 B 转比特币，并不是 A 直接给 B 发了个文件，而是 <strong>A 在本地签好授权单 → 喊一嗓子广播给全网 → 矿工抢到记账权把单子盖章钉进区块 → 等后面再压上 6 个新区块彻底压实 → B 凭私钥解锁新到账的 UTXO</strong>。</li>
+<li><strong>生活例子</strong>：你给远方朋友寄一张支票，但不用跑邮局，而是把签好字的支票拍照发到 10000 人的全城大群里；全城义务会计师（矿工）核实你确实有钱、签名是真的，把这笔账写进今天最新一页装订好的公开总账本并广播全城；等后面又连着装订了 6 页新账本，朋友就彻底放心发货了。</li>
+</ul>
+<h3>二、计算机科班视角（拆解图 4-12 的 0~6 步与计算机网络 P2P 泛洪传播）</h3>
+<div class="bc-mermaid-wrap"><div class="mermaid">sequenceDiagram
+    participant A as 发送方 A (本地钱包)
+    participant Net as 比特币 P2P 节点网络
+    participant Miner as 记账矿工节点
+    participant Chain as 全局区块链账本
+    participant B as 接收方 B (本地钱包)
+
+    Note over A: 步骤 0-1: 选中自己的旧 UTXO；构造 A-&gt;B 新交易并用 A 的私钥签名
+    A-&gt;&gt;Net: 步骤 2: 向相邻节点广播签名后的交易
+    Net-&gt;&gt;Miner: Gossip 泛洪扩散到全网内存池 (Mempool)
+    Note over Miner: 步骤 3: 验签 + 查 UTXO 未被双花；打包进候选区块并疯狂算 PoW 哈希
+    Miner-&gt;&gt;Net: 步骤 4: 挖矿成功! 向全网广播新区块
+    Net-&gt;&gt;Chain: 步骤 5: 全网验真并接在最长链末尾；等待后续累加 6 个确认区块 (约 1 小时)
+    Chain--&gt;&gt;B: 步骤 6: B 的钱包扫描链上账本；发现属于 B 地址的新 UTXO (仅 B 私钥可花)</div></div>
+<ul>
+<li><strong>计算机网络（408 CN）与数据库细节拆解</strong>：
+  1. <strong>步骤 2 的“全网广播”怎么跑？</strong><ul>
+<li>比特币网络没有中心调度服务器，采用非结构化 <strong>P2P 洪泛 / 闲聊协议（Gossip Protocol）</strong>：你的节点只连着周围约 8~125 个邻居节点；收到合法新交易后，先发一个极短的交易哈希清单（<code>inv</code> 消息）问邻居“你有这笔吗？”，邻居说没有再发正文（<code>getdata</code> -&gt; <code>tx</code>），避免重复发大包塞爆带宽；几秒内呈指数级扩散至全球上万节点，进入各节点的<strong>内存池（Mempool，类似待提交事务队列）</strong>。
+  2. <strong>步骤 3~5 的矿工验证与“6 区块确认”</strong>：</li>
+<li>矿工收到交易不会直接打包，必须执行完整脚本校验：① 引用的输入 UTXO 在当前 UTXO 集合中确实存在且未被花掉（防双花）；② 解锁签名 <code>scriptSig</code> 与原锁定脚本 <code>scriptPubKey</code> 匹配（验明正身）；③ <code>输入总额 &gt;= 输出总额</code>（差额归矿工作为手续费）。</li>
+<li>打包出块并被后续 <strong>6 个区块</strong> 压在下面后，交易才被视为事实上的“永久留存”。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="p3-s12">P49 · 交易确认与意外分叉：为什么全网不可能瞬间完全一致？</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：光速在地球上跑一圈也要时间，网络传输必然有延迟——如果北京矿工和纽约矿工<strong>在同一秒</strong>都算出了合法新区块并往外广播，短时间内半个地球认北京的块、半个地球认纽约的块，账本就会临时劈成“Y 字形”两条分支（<strong>意外分叉</strong>）；中本聪的破解法极其霸道简单：<strong>认最长的那条链（累计工作量最大链）！</strong></li>
+<li><strong>生活例子</strong>：两个考场同时考完交卷，考官 A 和考官 B 在同一秒公布了各自的合格答卷版本，大家一时间不知道听谁的。规则规定：“谁身后继续跟进出题做对的人最多、卷子叠得最高，全校就统一认那一摞，矮的那一摞作废重来！”</li>
+</ul>
+<h3>二、计算机科班视角（分布式系统里的“最终一致性”与“累计工作量最大链”）</h3>
+<ul>
+<li><strong>为什么分布式网络无法避免意外分叉？（CN + 分布式原理）</strong></li>
+<li>全球节点通过跨洋海底光缆通信，一个 1MB 区块传遍全网通常需要几秒到十几秒（传播时延 $T_{\text{prop}}$）；</li>
+<li>只要在区块 A 传到矿工 B 之前的这几秒空窗期内，矿工 B 也碰巧撞出了符合难度要求的区块 B，两者在数学上<strong>都是完全合法的</strong>，网络视角就必然出现短暂分裂。</li>
+<li><strong>什么是“最终一致性（Eventual Consistency）”？</strong></li>
+<li>在数据库/分布式系统里，强一致性（如银行单机数据库）要求“任何毫秒所有副本看到的数据必须 100% 相同”；</li>
+<li>比特币在 CAP 权衡中选择了开放可用与去中心化，允许短时间内出现局部不一致（临时分叉），但通过<strong>中本聪共识（最长链原则）</strong> 确保随着时间推移，所有诚实节点终将收敛到同一份唯一历史记录——这就是<strong>最终一致性</strong>。</li>
+<li><strong>精准纠偏（高频考点！）</strong>：</li>
+<li>平时口头常说“最长链（Longest Chain）”，但严谨实现（Bitcoin Core 源码）比较的其实是<strong>累计工作量最大链（Heaviest / Most-Work Chain）</strong>——因为每 2016 个块难度会变，不能让坏人用极低难度伪造一条“块数很多但几乎没费电”的假长链来欺骗节点！在难度相同的一小段时间内，块数最多自然等价于累计工作量最大。</li>
+</ul>
+<hr>
+<h2 id="p3-s13">P50 · 意外分叉的自动收敛与孤块淘汰（图 4-14）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：分叉出现后不需要开会吵架投票，大家接着埋头在自己先收到的那条分支后面挖；<strong>只要其中一条分支率先多挖出哪怕 1 个新块变成更长的链，原本在短链上挖的矿工会立刻“见风使舵”切过来</strong>，短链上的区块自动作废消失！</li>
+<li><strong>生活例子</strong>：看图 4-14，3 号块后面同时劈出上面和下面两个 4 号块；双方竞争着各挖到了 5 号块，突然上面那支率先挖出了 6 号块！下面那支的矿工一看“完了，我落后 1 个身位，再死磕下去挖出来的块全网也不认、白交电费”，立刻果断抛弃下面的 4 号和 5 号块，把上面的 4、5、6 号块同步过来，接着往 7 号块挖！</li>
+</ul>
+<h3>二、计算机科班视角（区块重组 <code>Reorg</code>、孤块处理与为什么交易不会“丢钱”）</h3>
+<ul>
+<li><strong>底层节点怎么执行切换？（区块重组 Chain Reorganization）</strong></li>
+<li>节点本地维护着区块链数据库索引（如 LevelDB）：当发现收到一条合法分支的累计工作量严格大于当前主链时，节点触发 <strong><code>Reorg</code>（链重组）</strong>：<ol>
+<li>从分叉点（图 4-14 的区块 <code>3</code>）开始，回滚本地在短支链（下方 <code>4 -&gt; 5</code>）上更新过的 UTXO 状态；</li>
+<li>按顺序重放并验证长支链（上方 <code>4 -&gt; 5 -&gt; 6</code>）上的每一个区块交易，刷新本地 UTXO 集合；</li>
+<li>把挖矿指针指向最新主链顶端（区块 <code>6</code>）。</li>
+</ol>
+</li>
+<li><strong>小白高频追问：下方被画了大叉作废的 4、5 号块（常称孤块/过时块 Stale Block）里的普通转账，钱会凭空消失吗？</strong></li>
+<li><strong>不会！</strong> 只有这两种结果：<ol>
+<li><strong>普通用户转账</strong>：绝大部分交易早就通过 P2P 广播进了全网内存池，往往本来就也打包进了上方主链的 4、5、6 号块里；即便上方恰好漏打包了某笔交易，该交易在回滚后会重新退回内存池（Mempool），等待下一个区块（7 号块）重新打包上链，<strong>钱绝不会莫名消失</strong>！</li>
+<li><strong>真正惨的是短链矿工</strong>：短链 4、5 号块里的 <strong>Coinbase 铸币奖励彻底作废</strong>！（这也彻底解释了前面 <strong>P21</strong> 为什么硬性规定铸币奖励必须等 <strong>100 个区块成熟期</strong> 后才能花——就是怕别人不小心引用了后来被 <code>Reorg</code> 作废掉的孤块铸币输出，导致一整串后续交易雪崩失效！）</li>
+</ol>
+</li>
+</ul>
+<hr>
+<blockquote></blockquote><div class="bc-section-divider" id="part-4"><h2>Part 4 · 防双花演进与软硬分叉 (P51–P62)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：这一节是全章最精彩的“思想史 + 工程落地”收官篇！前半部分（P51–P57）带你沿着密码学前辈 30 年的踩坑路，亲眼看明白为什么<strong>电子纸条、序列号查重、盲签、秘密分割</strong>都没能彻底干掉中心化，以及中本聪怎么借用 <strong>“上帝协议”</strong> 和 <strong>“三式记账法”</strong> 一锤定音；后半部分（P58–P62）拆解分布式系统最头疼的难题——<strong>没有总开关的网络怎么升级软件？</strong> 彻底讲清<strong>意外分叉、软分叉、硬分叉</strong>的区别，以及比特币历史上轰动一时的 <strong>BTC / BCH / BSV 扩容分裂大战</strong>。
+</p>
+</blockquote>
+<hr>
+<h2 id="p4-s1">P51 · 3.5 比特币成功解决双花问题：最初步的电子纸条方案</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：最早做电子现金的想法很简单——找银行 A 签发一张盖了数字签名的“电子欠条”，谁拿到欠条就能找 A 换 1 块钱；但问题瞬间爆发：<strong>电子文件点一下 <code>Ctrl+C</code> / <code>Ctrl+V</code> 就能一模一样复制 100 份，坏人 B 可以拿同一张真欠条同时去买两份饭（双花）！</strong></li>
+<li><strong>生活例子</strong>：食堂阿姨用打印机印了一批带防伪钢印的“10 元电子餐券 PDF”发给同学。同学 B 收到 PDF 后，复制发给 1 号窗口换了鸡腿饭，同一秒又发给 2 号窗口换了牛肉面——两家窗口验完电子签名发现都是阿姨亲手签发的真文件，结果食堂血亏！</li>
+</ul>
+<h3>二、计算机科班视角（信息可无损复制性 vs 物理稀缺性）</h3>
+<ul>
+<li><strong>为什么数字签名本身防不了双花？</strong></li>
+<li>很多初学者误以为“有数字签名就能当钱花”。其实数字签名只能证明<strong>数据来源真实且未被修改（Authenticity &amp; Integrity）</strong>，但文件一旦被二进制位级克隆（Bit-for-bit Copy），复制品和原件的每一个字节（包括签名本身！）都 100% 相同，<strong>纯本地密码学验签根本分不出哪份是“原件”、哪份是“拷贝”</strong>！</li>
+<li><strong>和物理钞票的本质差异</strong>：</li>
+<li>物理纸币靠原子世界的“排他占有”防双花（你把 100 元递给老板，你兜里物理上就少了一张）；数字世界是比特流，复制的边际成本为 0，必须引入额外的<strong>状态记录与排序机制</strong>。</li>
+</ul>
+<hr>
+<h2 id="p4-s2">P52 · 改进方案之一：序列号与中心化在线验证</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：为了防复制，银行 A 给每张电子纸条贴上独一无二的<strong>序列号</strong>，每次付款时收款人必须连线问 A “这个号花过没？”，花过了就拒收、没花过就作废旧号换一张新号——<strong>双花解决了，但代价是银行 A 偷窥了你花的每一分钱，而且一旦 A 断网停服，全社会立刻瘫痪！</strong></li>
+<li><strong>生活例子</strong>：电影院电子票每张都有唯一核销码。检票员扫码连后台核销一次后，你截图发给朋友再扫就会提示“已核销”。防住了双花，但电影院后台清清楚楚知道你和谁看了哪场电影；而且一旦检票服务器宕机，全大厅观众全卡在门口进不去。</li>
+</ul>
+<h3>二、计算机科班视角（中心化数据库唯一约束与单点故障 <code>SPOF</code>）</h3>
+<ul>
+<li><strong>底层数据库怎么跑？</strong></li>
+<li>银行 A 的中心服务器上维护着一张 <code>spent_serial_numbers</code>（已花序列号）哈希表或 B+ 树唯一索引，查询一次仅需 $O(1)$ 或 $O(\log N)$。</li>
+<li><strong>两大硬伤（系统架构与隐私视角）</strong>：
+  1. <strong>彻底丧失现金匿名性</strong>：纸条签发时 A 知道给了谁，核销时 A 知道谁来兑换，一条条连起来就能画出全社会所有人的资金流向图（完美链路追踪）；
+  2. <strong>单点故障（SPOF, Single Point of Failure）与审查风险</strong>：可用性完全系于 A 一台服务器；A 停机则支付归零，A 耍赖则拒绝兑付。</li>
+</ul>
+<hr>
+<h2 id="p4-s3">P53 · 改进方案之二：盲签（Blind Signature）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：密码学大神大卫·乔姆（David Chaum）发明了神奇的 <strong>“盲签”</strong>——付款人把序列号装进一个带复写纸的密封黑信封里递给银行 C 盖章，银行<strong>看不见信封里的编号</strong>也能盖上合法公章；付款时银行只查编号有没有花过，却完全不知道这笔钱当初是谁领走的，<strong>既防了双花，又保住了匿名性！</strong></li>
+<li><strong>生活例子</strong>：你把写了随机编号的支票和一层复写纸一起封进不透明信封递给行长，行长扣掉你账户里的 100 块后，隔着信封用力盖上钢印；你回家拆开信封，支票上已经有了行长真钢印！以后你拿去买东西，行长核销时只认得钢印和编号没重复，却绝对猜不出这是当初哪位储户封进去的信封！</li>
+</ul>
+<h3>二、计算机科班视角（盲签的数学原理与依然存在的中心化死结）</h3>
+<ul>
+<li><strong>盲签到底怎么在数学上实现的？（以经典 RSA 盲签为例）</strong></li>
+<li>设银行 C 的公钥为 $(e, N)$、私钥为 $d$，用户 A 选了一个超长随机序列号 $m$：<ol>
+<li><strong>加盲（装黑信封）</strong>：A 自己秘密挑一个随机盲化因子 $r$，算出 $m&#x27; = m \cdot r^e \pmod N$ 发给 C（因为混入了随机 $r$，银行 C 看到 $m&#x27;$ 完全是一堆乱码，推不出 $m$）；</li>
+<li><strong>盲签名（隔信封盖章）</strong>：银行 C 用私钥 $d$ 签名：$s&#x27; = (m&#x27;)^d \equiv m^d \cdot r^{ed} \equiv m^d \cdot r \pmod N$；</li>
+<li><strong>去盲（拆信封）</strong>：A 收到 $s&#x27;$ 后，在本地乘以 $r^{-1} \pmod N$ 消掉盲化因子，瞬间得到银行对原编号 $m$ 的真签名：$s = m^d \pmod N$！</li>
+</ol>
+</li>
+<li><strong>为什么盲签还是没能成为比特币？（PPT 下半段核心）</strong></li>
+<li>它只是治好了“隐私泄露”，<strong>完全没治好“中心化”</strong>！收款人 B 每次收钱还是必须联机找 C 查重；C 服务器一挂全网停摆，甚至 C 可以卷款跑路、拒绝给 B 兑现（历史上的 DigiCash 公司最终破产就印证了这一点）。</li>
+</ul>
+<hr>
+<h2 id="p4-s4">P54 · 改进方案之三：加密机制与事后惩罚（秘密分割）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：为了离线也能花钱，密码学家又想出一招“抓小偷陷阱”——每张电子纸条里都用密码锁着付款人 A 的身份证号。<strong>老老实实只花一次，只需交出半把密码，谁也拆不开你的身份（继续匿名）；但如果你敢偷偷双花给两个人，必须交出另一半密码，银行把两半密码一拼，当场扒光你的真实身份，送你去坐牢！</strong></li>
+<li><strong>生活例子</strong>：在平面上画一条直线，只要给你 <strong>1 个点</strong>，经过这个点的直线有无数条，你根本猜不出这条线的方程（相当于隐藏了身份）；但一旦骗子贪心花了两次，泄露出直线上的<strong>第 2 个点</strong>，“两点确定一条直线”，他的真实身份坐标立刻暴露无遗！</li>
+</ul>
+<h3>二、计算机科班视角（密码学秘密分割 <code>Secret Sharing</code> 与“事前防 vs 事后罚”）</h3>
+<ul>
+<li><strong>底层密码学原理（XOR 异或或 Shamir 门限秘密分享）</strong>：</li>
+<li>最简单的理解方式是<strong>按位异或（XOR）</strong>：把 A 的真实身份 $ID_A$ 拆成两份随机串 $K_1$ 和 $K_2 = ID_A \oplus K_1$。</li>
+<li><strong>诚实消费 1 次</strong>：商家 B 随机提问索要 $K_1$ 或 $K_2$ 其中之一。单拿一个纯随机串，根据香农完美保密定理，任何人都算不出 $ID_A$；</li>
+<li><strong>恶意双花第 2 次</strong>：商家 C 独立随机提问，大概率索要到另一半；等 B 和 C 事后把电子纸条交回银行结算，银行一比对重复序列号，把两半做一次 $K_1 \oplus K_2$，立刻还原出 $ID_A$ 发起追责！</li>
+<li><strong>根本局限</strong>：
+  1. 这属于 <strong>“事后侦测与法律追责”</strong>，而非“事前阻断”（坏人完全可以用假身份证套现后跑路）；
+  2. 最终兑付和裁决仍然离不开一个<strong>中心化银行</strong>，去中心化问题依旧原地踏步。</li>
+</ul>
+<hr>
+<h2 id="p4-s5">P55 · 视觉拆解：从“上帝协议”到“三式记账法”的思想跃迁</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：既然“找一个人当裁判”怎么改都有中心化死穴，那干脆<strong>把裁判换成全世界人人都能看、谁也改不了、谁也关不掉的一张公开大账表</strong>！这正是 PPT 图里从 1990s“上帝协议”→ 2005 年“三式记账法”→ 比特币分布式账本的终极三连跳。</li>
+<li><strong>生活例子</strong>：</li>
+<li><strong>单式记账</strong>：你自己拿小本本记“今天花了 10 元”；</li>
+<li><strong>复式记账（传统会计）</strong>：你记“支出 10 元”，小卖部老板记“收入 10 元”，两本账各自锁在抽屉里，哪天起纠纷谁改了账都说不清；</li>
+<li><strong>三式记账（Triple-Entry Accounting）</strong>：除了你和老板各自记一笔，还由<strong>全村广场中央一块刻着密码学防伪纹的共享大石碑</strong>同步公开刻下一笔！石碑大家一起护着，谁也没法半夜偷偷凿改——比特币账本就是这块数字大石碑！</li>
+</ul>
+<h3>二、计算机科班视角（从中心化服务器到全球复制状态机的演进路线）</h3>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    S0[&quot;第 1 代: 匿名电子纸条 (P51)\n痛点: 文件可无限复制 -&gt; 严重双花&quot;] --&gt; S1
+    S1[&quot;第 2 代: 序列号 + 中心查重 (P52)\n痛点: 丧失匿名性 + 中心单点故障&quot;] --&gt; S2
+    S2[&quot;第 3 代: 盲签 Blind Signature (P53)\n进步: 恢复匿名 | 痛点: 仍依赖中心验重/兑付&quot;] --&gt; S3
+    S3[&quot;第 4 代: 秘密分割 + 事后惩罚 (P54)\n进步: 支持离线 | 痛点: 无法事前防逃跑 + 仍需中心银行&quot;] --&gt; S4
+    S4[&quot;思想铺垫: 1990s 上帝协议 (尼克·萨博)\n设想全网共享的虚拟机器公共表格&quot;] --&gt; S5
+    S5[&quot;思想铺垫: 2005 三式记账法 (伊恩·格里格)\n复式账之外增加公开、密码学担保的第三套账本&quot;] --&gt; S6
+    S6[&quot;终极破局: 2009 比特币分布式账本 (P55-P57)\nP2P网络 + PoW + UTXO = 无中心、不可停机、事前防双花&quot;]</div></div>
+<ul>
+<li><strong>看懂 PPT 原图三个蓝色圆角框的递进逻辑</strong>：
+  1. <strong>尼克·萨博（Nick Szabo，智能合约之父）的“上帝协议（God Protocol）”</strong>：理想中所有互不信任的参与者都把数据交给一台绝对中立、全知全能的虚拟机器上的电子表格；
+  2. <strong>伊恩·格里格（Ian Grigg）的“三式记账法”</strong>：在会计学运行了 500 年的“复式记账（借贷双方各记一账）”之外，引入由密码学签名密封的<strong>第三方共享公共交易明细收据</strong>，直接把对账和审计成本降到近乎为零；
+  3. <strong>去中心化工程落地</strong>：把“中心化服务器”替换成<strong>无人能独占控制、一旦启动就无人能关停的分布式 P2P 网络 + 分布式账本</strong>，终于把前辈们的构想变成了现实！</li>
+</ul>
+<h3>三、私链关联</h3>
+<ul>
+<li>在“Rust + TS 加密记忆私链”里，多台设备/好友节点共同维护的加密哈希链，本质上也是用极简版的“共享不可篡改第三套账本”，来保障每一份加密记忆的时间顺序和存在性证明。</li>
+</ul>
+<hr>
+<h2 id="p4-s6">P56 · 视觉拆解：比特币破解防双花与去中心化的三大核心问答</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：把账本公开给全世界固然摆脱了银行，但立刻冒出三个致命难题——<strong>“公开了不怕坏人瞎改吗？怎么防盗刷？谁吃饱了撑的免费帮你开机跑节点？”</strong> 中本聪用一套精妙的“组合拳”一次性把三个问题全锁死了！</li>
+<li><strong>生活例子</strong>：办一个没有裁判的公开村务账本：① 谁想写新的一页得先拼体力解题盖防伪印，写对了奖励村里的纯金纪念币（解决<strong>防篡改 + 节点干活的动力</strong>）；② 每笔钱只能凭本人私章拆封转给下一个人，一举完成验身+过户（解决<strong>资产安全</strong>）；③ 账本上不写身份证真名，只写一串代号，而且你每次花钱都能换个新马甲（解决<strong>半匿名隐私</strong>）。</li>
+</ul>
+<h3>二、计算机科班视角（逐条对齐 PPT 左右两侧的核心机制）</h3>
+<p>看 PPT 原图左栏三问与右栏三答，背后严丝合缝地耦合着三大计算机与经济学机制：</p>
+<ol>
+<li><strong>防篡改 + 节点激励动力（右栏框 1）</strong>：
+   - <strong>机制</strong>：<code>区块奖励（Coinbase + 手续费）</code> + <code>工作量证明（PoW）</code> + <code>哈希链指针</code>。
+   - <strong>原理</strong>：想改写历史区块，必须把该区块及之后所有区块的 PoW 全部重算并追平全网最长链，算力与电费成本高到破产（呼应《第一课》<strong>逻辑 04 验证便宜、造假极贵</strong>与<strong>逻辑 05 开放网络靠激励</strong>）；同时真金白银的出块奖励让矿工有持续动机购买矿机、保持在线并诚实记账。</li>
+<li><strong>交易安全性的双重原子动作（右栏框 2）</strong>：
+   - <strong>机制</strong>：<code>UTXO 模型</code> + <code>非对称加密数字签名</code>。
+   - <strong>原理</strong>：A 对一个 UTXO 签名付给 B，这<strong>一个原子动作</strong>同时完成了两件事：① <strong>证明所有权</strong>（只有对应私钥能解开原 UTXO 锁定脚本）；② <strong>完成状态转移</strong>（原 UTXO 立刻消费作废，生成锁定在 B 地址下的新 UTXO，从机制上杜绝同一 UTXO 被再次引用）。</li>
+<li><strong>透明账本下的“半匿名 / 假名（Pseudonymity）”隐私方案（右栏框 3）</strong>：
+   - <strong>机制</strong>：非对称密钥派生 + 地址与现实身份脱钩 + HD 钱包单次换新地址。
+   - <strong>注意区分“真匿名”与“半匿名”</strong>：比特币所有交易金额和地址流向在链上<strong>100% 公开可查</strong>，并不是绝对隐身；只要你每次收款和找零都换全新地址，且不把地址和实名信息（如实名交易所 KYC、IP 地址）关联起来，外界就极难追踪到现实中的你；反之，一旦某地址实名暴露，整条资金聚类图谱就可能被链上分析工具顺藤摸瓜！</li>
+</ol>
+<hr>
+<h2 id="p4-s7">P57 · 工程上的完美破局：区块链成为数字价值转移的基石</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：比特币最牛的地方，不是某个单独的数学公式是中本聪发明的（哈希、椭圆曲线、Merkle 树、PoW 全是前人早就有的），而是<strong>他把这些零件史无前例地组装成了一台在工程上真的跑通了十几年、从未被攻破的“无中心防双花机器”！</strong></li>
+<li><strong>生活例子</strong>：内燃机、轮胎、方向盘早就各自被发明出来了，但把它们完美拼装成能安全上路跑十万公里的现代汽车，才真正改变了人类的出行方式——比特币就是数字价值互联网上的“第一辆量产汽车”。</li>
+</ul>
+<h3>二、计算机科班视角（工程实践先行 vs 形式化学术证明）</h3>
+<ul>
+<li><strong>为什么 PPT 特意提到“原理上的可行性还有待严谨的学术证明，但工程上被证明可行”？</strong></li>
+<li>传统的分布式共识领域（如 Lamport 的 Paxos、Castro/Liskov 的 PBFT）都是先写几十页严格的数学定理证明（假设节点集合已知、恶意节点 $&lt; 1/3$），再写代码；</li>
+<li>中本聪在 2008 年白皮书里只用了一个简化的泊松分布/赌徒破产概率估算，直接先写出能跑的工程系统上线了；直到 2015 年以后，密码学界（如 Garay 等人的 Bitcoin Backbone Protocol）才陆续补全了中本聪共识在异步网络、博弈激励模型下的严谨形式化证明（同时也发现了一些如“自私挖矿”之类的边界条件）。</li>
+<li><strong>核心结论</strong>：这套“不可双花 + 去中心化”的工程解法，成了后来一切公链、联盟链与 Web3 数字价值转移基础设施的共同母体。</li>
+</ul>
+<hr>
+<h2 id="p4-s8">P58 · 3.6 比特币协议的升级：去中心化网络的治理难题</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：给你的手机微信升级很简单，腾讯后台一推新版本，大家点一下“更新”就行了；但<strong>比特币没有老板、没有总服务器，软件装在全球几万个谁也不服谁的节点电脑上</strong>——如果一半人升了级、一半人死活不升级，两拨人按两套规则记账互相不认账，整个网络就会劈叉（<strong>分叉</strong>）！</li>
+<li><strong>生活例子</strong>：一个由全国 1 万名棋友自发组织的线上象棋俱乐部，有人提议“从明天起，马可以走‘田’字了！”。因为没有总裁判长强制大家换规则，支持新规的人和守旧的人对弈时立刻吵翻天——各走各的棋，最后俱乐部只能分裂成“新规象棋派”和“传统象棋派”。</li>
+</ul>
+<h3>二、计算机科班视角（分布式协议版本演进与前后向兼容性）</h3>
+<ul>
+<li><strong>单机升级 vs 分布式共识协议升级的本质区别</strong>：</li>
+<li>在中心化 C/S 架构里，服务端可以通过强制弹窗拒绝旧版 App 登录，实现<strong>强同步切换</strong>；</li>
+<li>在开放 P2P 区块链网络里，协议规则直接决定<strong>区块与交易的合法性校验函数 <code>validate_block(B)</code></strong>。只要升级改动了共识层面的验证规则（如区块大小上限、交易脚本语法、出块奖励公式），而不同节点的软件版本升级步调不一致，就会在网络里产生状态验证分歧，表现为区块链从某个高度分叉（<strong>Blockchain Fork</strong>）。</li>
+<li>接下来 P59 把区块链里的分叉严格分成三大类：<strong>意外分叉、软分叉、硬分叉</strong>。</li>
+</ul>
+<h3>三、私链关联</h3>
+<ul>
+<li>在“Rust + TS 加密记忆私链”迭代升级区块数据结构（例如新增加密算法字段或墓碑删除指令类型）时，也必须提前设计好协议版本号（<code>protocol_version</code>）与兼容策略，避免旧客户端节点同步到新版区块时直接校验报错崩溃。</li>
+</ul>
+<hr>
+<h2 id="p4-s9">P59 · 三大核心分叉对比：意外分叉 vs 软分叉 vs 硬分叉</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：</li>
+<li><strong>意外分叉</strong>：不是吵架改规则，只是两个矿工<strong>碰巧同时出块</strong>，过一会儿最长链胜出，<strong>自动合回一条链</strong>；</li>
+<li><strong>软分叉（Soft-fork）</strong>：<strong>“收紧规矩”的温和升级</strong>——新规则更严格，老节点看新规则产出的区块觉得“完全合规，我照样认！”，所以<strong>永远只有一条链，不用逼所有人同时升级</strong>；</li>
+<li><strong>硬分叉（Hard-fork）</strong>：<strong>“放宽/推翻旧规矩”的彻底决裂</strong>——新节点出的区块违反了老规矩，老节点死活拒收，于是账本<strong>永久劈成两条互不兼容的独立链</strong>！</li>
+<li><strong>生活例子（一秒记住软/硬分叉！）</strong>：</li>
+<li>假设学校原本校规是“<strong>允许穿任意颜色校服（范围大）</strong>”：</li>
+<li><strong>软分叉（收紧规则）</strong>：新规改成“<strong>只允许穿白色校服（范围变小，是旧规的子集）</strong>”。穿白校服的新同学进校门，没看通知的老保安一查老校规：“白校服也在任意颜色里啊，放行！”——大家还在同一所学校里和平共处！</li>
+<li><strong>硬分叉（放宽/突破旧规）</strong>：如果原本校规是“<strong>书包不得超过 1 公斤</strong>”，新规放宽成“<strong>书包允许背到 8 公斤</strong>”。背着 5 公斤书包的新同学走过来，老保安翻开老校规大喊“超重违规，禁止入内！”——两拨人彻底谈崩，只好一拍两散，另建一所新学校！</li>
+</ul>
+<h3>二、计算机科班视角（集合包含关系与兼容性核心辨析——期中/期末必考！）</h3>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    subgraph Acc[&quot;1. 意外分叉 (规则未变)&quot;]
+        A1[&quot;区块 100&quot;] --&gt; A2[&quot;101a (短链作废)&quot;]
+        A1 --&gt; A3[&quot;101b&quot;] --&gt; A4[&quot;102b (最长链胜出收敛)&quot;]
+    end
+
+    subgraph Soft[&quot;2. 软分叉 Soft-fork (规则收紧: 新集合 ⊂ 旧集合)&quot;]
+        S1[&quot;旧区块 (&lt;=1MB)&quot;] --&gt; S2[&quot;新区块 (&lt;=0.5MB)\n老节点: 没超1MB, 合法放行!&quot;] --&gt; S3[&quot;最终仍保持唯一单链\n(向前兼容, 可逐步升级)&quot;]
+    end
+
+    subgraph Hard[&quot;3. 硬分叉 Hard-fork (规则放宽: 新集合 ⊄ 旧集合)&quot;]
+        H1[&quot;分叉前共同历史\n(&lt;=1MB)&quot;] --&gt; H2[&quot;老链: 老节点只认 &lt;=1MB\n拒收新节点的大区块&quot;]
+        H1 --&gt; H3[&quot;新链: 新节点允许 &lt;=8MB\n与老链永久分道扬镳&quot;]
+    end</div></div>
+<ul>
+<li><strong>用集合论一锤定音区分软分叉与硬分叉</strong>：</li>
+<li>设旧规则允许的合法区块集合为 $V_{\text{old}}$，新规则允许的合法区块集合为 $V_{\text{new}}$：<ul>
+<li><strong>软分叉（Soft-fork）</strong>：满足 <strong>$V_{\text{new}} \subset V_{\text{old}}$</strong>（规则收紧，向前兼容 Forward Compatible）。只要超过半数（通常是绝对多数）的算力升级到了新规则，老节点虽然没升级，但依然把新节点挖出的合法块全部当成合法块接受并沿着它同步——<strong>因此不会分裂出永久双链</strong>（典型真实案例：比特币的 <strong>SegWit 隔离见证</strong> 升级、<strong>Taproot</strong> 升级）。</li>
+<li><strong>硬分叉（Hard-fork）</strong>：存在新合法区块 <strong>$B \in V_{\text{new}}$ 但 $B \notin V_{\text{old}}$</strong>（规则放宽或互斥，不兼容）。只要还有一部分节点坚持运行旧软件，它们就会拒绝新节点挖出的区块，各自沿着自己的最长链往下挖，形成<strong>永久性双链与两个独立币种</strong>！</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="p4-s10">P60 · 硬分叉的“一分为二”效应与 1MB 扩容之争</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：硬分叉发生时，就像把一整本历史账本在分叉那一秒拿复印机复印了两份，两拨人各抱一份从下一秒开始各自记新账——所以<strong>在分叉前就已经有 1 个比特币的人，分叉后两边账本上都记录着你有 1 个币，你会瞬间自动同时拥有 1 个老币 + 1 个新分叉币！</strong></li>
+<li><strong>生活例子</strong>：你们班的积分本记到第 100 页时，大家因为“每页最多记 10 条还是 80 条”吵崩了，分成红班和蓝班，各把前 100 页原封不动复印一份带走。你在第 99 页原本攒了 50 积分，分裂后你在红班有 50 分、在蓝班也有 50 分（当然，两边积分以后各值多少钱由市场决定）；而你在分叉后用红班的 50 分买文具，完全不影响蓝班那 50 分！</li>
+</ul>
+<h3>二、计算机科班视角（吞吐量瓶颈计算与扩容双路线）</h3>
+<ul>
+<li><strong>为什么中本聪早期设了 <code>1MB</code> 区块上限？又为什么后来堵爆了？</strong></li>
+<li><strong>初衷（防 DoS 攻击）</strong>：早期比特币不值钱，中本聪怕黑客花极低成本构造几百 MB 的垃圾交易塞爆全网节点硬盘和带宽，于是在代码里硬编码了 <code>MAX_BLOCK_SIZE = 1MB</code>。</li>
+<li><strong>算一笔吞吐量（TPS）账</strong>：一笔普通比特币交易大约 <strong>250 字节</strong>；一个 <code>1MB</code>（$\approx 1,000,000$ 字节）的区块最多只能塞进约 <strong>4,000 笔交易</strong>；平均每 <strong>10 分钟（600 秒）</strong> 才出 1 个块，算下来全网理论峰值吞吐量只有：</li>
+</ul>
+<div class="bc-math-block">$$\text{TPS} \approx \frac{4000}{600\text{ s}} \approx 6.7\text{ 笔/秒}$$</div>
+<ul>
+<li>对比 Visa/支付宝每秒几万到几十万笔的吞吐量，一旦交易高峰来临，大量交易堵在内存池里排不上队，手续费飙升！</li>
+<li><strong>社区两大扩容阵营的分歧（呼应《第一课》逻辑 06：不可能三角权衡）</strong>：
+  1. <strong>链上大区块派（硬分叉扩容）</strong>：简单粗暴把 <code>1MB</code> 改成 <code>8MB</code>、<code>128MB</code>，直接拉高链上 TPS；代价是节点存储与带宽飙升，普通电脑跑不动全节点，<strong>牺牲部分去中心化</strong>；
+  2. <strong>链下分层派（如隔离见证 SegWit 软分叉 + 闪电网络 Lightning Network）</strong>：主链（Layer 1）死守小区块保去中心化和安全，把日常买咖啡的小额高频支付挪到链下支付通道（Layer 2）结算，最后只把净结果写回主链。</li>
+</ul>
+<hr>
+<h2 id="p4-s11">P61 · 硬分叉实战历史：BTC → BCH（8MB）→ BSV（128MB / 2GB）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：扩容路线吵了好几年实在谈不拢，大区块派终于在 2017 年 8 月直接动手硬分叉出 <strong>8MB 的比特币现金（BCH）</strong>；没想到一年多后，BCH 内部激进派嫌 8MB 还不够大，又硬分叉出 <strong>128MB 甚至冲击 2GB 的 BSV</strong>——简直是一场活生生的去中心化“派系分裂史”。</li>
+<li><strong>生活例子</strong>：一家老字号拉面馆（BTC）坚持小锅手工现拉（1MB），排队太长；大徒弟嫌翻台太慢，自立门户开了大锅快餐店（BCH，8MB）；结果大徒弟手下的二厨又嫌大锅还不够快，自己跑出去建了超级中央工厂流水线（BSV，128MB/2GB）。</li>
+</ul>
+<h3>二、计算机科班视角（比特币硬分叉家族谱与重放攻击防护）</h3>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    Gen[&quot;2009.01 创世区块\nBTC 主链 (1MB)&quot;] --&gt; F1[&quot;2017.08.01 硬分叉点\n(区块高度 478,558)&quot;]
+    F1 --&gt; BTC[&quot;BTC 比特币主链\n路线: 保持小区块 + 隔离见证(软分叉) + 闪电网络\n侧重: 极致去中心化与价值存储&quot;]
+    F1 --&gt; BCH1[&quot;BCH 比特币现金\n(BitcoinABC 扩容至 8MB)&quot;]
+    BCH1 --&gt; F2[&quot;2018.11.15 二次硬分叉点&quot;]
+    F2 --&gt; BCH2[&quot;BCH (继续维持适度大区块路线)&quot;]
+    F2 --&gt; BSV[&quot;BSV (Bitcoin SV)\n路线: 扩容至 128MB, 2019.07 尝试 2GB\n代价: 全节点运行门槛极高&quot;]</div></div>
+<ul>
+<li><strong>硬分叉里的真实工程安全细节：重放攻击（Replay Attack）防护</strong></li>
+<li>因为 BTC 和 BCH 在分叉前共用完全一样的私钥、地址和交易签名格式，如果硬分叉不做额外隔离，你在 BTC 链上广播一笔转给小明的交易，黑客可以把你签过名的那段十六进制数据原封不动复制到 BCH 链上再广播一遍（<strong>重放攻击</strong>），导致你在 BCH 链上的币也被白白转走！</li>
+<li>因此，BCH 在 2017 年硬分叉时专门加入了<strong>强双向重放保护（修改签名哈希标志位 <code>SIGHASH_FORKID</code>）</strong>，确保一条链上的签名交易在另一条链上绝对无效，这才是严谨的硬分叉工程规范。</li>
+</ul>
+<hr>
+<h2 id="p4-s12">P62 · 本章结语（谢谢）</h2>
+<blockquote>
+<p><strong>本页导读</strong>：至此，第 4 章《比特币》全部 62 页知识点已完整通关！从创世区块、Merkle 树、UTXO、PoW 挖矿、公私钥钱包，到防双花演进与软硬分叉升级，你已经亲手拆解完了人类历史上第一套真正跑通的去中心化电子现金系统；下面用 4 道高频自测题趁热打铁巩固核心考点！</p>
+</blockquote>
+<hr>
+<h2 id="p4-s13">📝 本章高频自测与复习（先自测，再展开看答案）</h2>
+<h3>第 1 题（手算与机制综合：减半发行量 &amp; 难度动态调整）</h3>
+<p>已知比特币初始区块奖励为 <code>50 BTC</code>，每 <code>210,000</code> 个区块奖励减半一次；目标出块间隔为 <code>10 分钟</code>，每 <code>2016</code> 个区块自动调整一次挖矿难度。
+1. 请利用等比数列求和估算比特币的总发行上限（单位：万枚）；
+2. 假设最近一个周期（2016 个区块）全网算力突然暴涨，实际只花了 <strong>7 天（原计划 14 天）</strong> 就挖完了 2016 个区块，问下一个周期的新难度是上一个难度的几倍？</p>
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+1. **比特币总发行量计算**：
+   - 第 1 个减半周期产出：$210,000 \times 50 = 1,050$ 万枚；
+   - 后续周期依次为 $525$ 万、$262.5$ 万、……，构成公比 $q = \frac{1}{2}$ 的等比数列：
+
+
+$$\text{总量} = 21\text{万} \times \left(50 + 25 + 12.5 + \cdots\right) = 21\text{万} \times \frac{50}{1 - 1/2} = 21\text{万} \times 100 = 2100\text{ 万枚}$$
+
+
+   - （因最小单位 1 聪不可再分且整数截断，约 2140 年第 693 万块后归零，实际略小于 2100 万枚。）
+2. **难度动态调整计算**：
+   - 代入 P36 公式：
+
+
+$$\text{下一个难度} = \text{上一个难度} \times \frac{2016 \times 10\text{ min}}{\text{实际花费时间}} = \text{上一个难度} \times \frac{14\text{ 天}}{7\text{ 天}} = 2 \times \text{上一个难度}$$
+
+
+   - 即新难度直接翻倍为原来的 **2 倍**，把出块节奏重新拉回平均 10 分钟 1 块！
+- **呼应《第一课》基本逻辑**：**逻辑 05（开放网络靠激励）**——通过数学写死的稀缺发行机制与区块奖励维持全网算力与安全预算。
+
+</details>
+
+<hr>
+<h3>第 2 题（概念辨析：UTXO 找零 &amp; 私钥/公钥/地址派生）</h3>
+<p>判断以下说法是否正确，并说明理由：
+- <strong>说法 A</strong>：“小明钱包里有一张面额 <code>10 BTC</code> 的单个 UTXO，他给小红转 <code>3 BTC</code> 时，比特币网络会直接把小明账户余额字段从 <code>10</code> 减 <code>3</code> 变成 <code>7</code>，原 UTXO 保留 <code>7 BTC</code> 继续用。”
+- <strong>说法 B</strong>：“小华把比特币收款地址公开贴在了个人博客上，黑客拿到这个地址后，可以通过逆向 <code>Base58Check</code>、<code>RIPEMD-160</code> 和椭圆曲线运算反推出小华的私钥。”</p>
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+- **说法 A：错误！**
+  - 比特币采用 **UTXO（未花费交易输出）模型**而非银行“账户余额加减”模型。一个 UTXO **不可分割、要么全花要么不花**！小明必须把整张 `10 BTC` 的 UTXO 作为输入全部花掉，生成两个新输出（比如 `3 BTC` 给小红，`6.999 BTC` 找零发回小明自己的地址，差额 `0.001 BTC` 作为矿工手续费）。
+- **说法 B：错误！**
+  - `私钥 SK -> 公钥 PK -> 比特币地址 A` 是**两道密码学单行道**（见 P42、P44）：`Base58Check` 虽然可逆解码回 20 字节公钥哈希，但 `RIPEMD-160(SHA-256(PK))` 是单向哈希函数、无法反推公钥 `PK`；`K = k * G` 基于 `secp256k1` 椭圆曲线离散对数难题，同样无法从公钥反推私钥 `SK`。公开收款地址绝对安全！
+- **呼应《第一课》基本逻辑**：**逻辑 01（资产即记录，“拥有比特币 = 控制对应私钥”）** 与 **逻辑 04（验证比生成便宜，正向单向派生极快、逆向破解不可行）**。
+
+</details>
+
+<hr>
+<h3>第 3 题（方案演进辨析：盲签 vs 秘密分割 vs 比特币）</h3>
+<p>在比特币诞生之前的电子现金演进史中，<strong>盲签（Blind Signature）</strong> 和 <strong>秘密分割事后惩罚机制</strong> 分别解决了什么痛点？为什么它们最终都未能彻底解决无中介电子现金的终极难题，而比特币是如何解决的？</p>
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+1. **盲签（P53）**：解决了“序列号在线查重导致银行偷窥用户消费记录”的问题，实现了**防双花 + 匿名性**；但收款时仍必须联机找中心银行查重与兑付，**未解决中心化单点故障和机构作恶风险**。
+2. **秘密分割与事后惩罚（P54）**：允许离线支付，诚实花一次只交一半密钥保匿名，双花两次凑齐两半密钥暴露身份受严惩；但它属于**事后威慑而非事前阻断**，且最终清算追责依然依赖**中心化银行**。
+3. **比特币的终极破局（P55–P57）**：直接抛弃中心化验证服务器，以“上帝协议”和“三式记账法”为思想原型，用 **公开分布式账本 + P2P 网络 + PoW 最长链排序 + UTXO 非对称签名**，在无人能控制、无人能关停的开放网络中，首次在工程上同时实现了**事前防双花 + 去中心化**。
+- **呼应《第一课》基本逻辑**：**逻辑 02（双花是原问题，本质是全局排序）** 与 **逻辑 03（信任不会消失，只会从中心化银行迁移到密码学、算力共识与私钥保管上）**。
+
+</details>
+
+<hr>
+<h3>第 4 题（场景判断：意外分叉 vs 软分叉 vs 硬分叉）</h3>
+<p>请判断下面 3 个场景分别属于哪一种分叉，并说明旧版未升级节点会如何表现：
+1. <strong>场景 1</strong>：冰岛矿池和四川矿池在同一秒各自挖出了高度为 <code>#800,000</code> 的合法区块并广播，10 分钟后冰岛分支率先挖出了 <code>#800,001</code> 区块。
+2. <strong>场景 2</strong>：比特币社区提出升级方案，把单个区块大小上限从 <code>1MB</code> <strong>扩大到 <code>8MB</code></strong>，但有 40% 的节点拒绝升级。
+3. <strong>场景 3</strong>：比特币社区提出升级方案，把单个区块大小上限从 <code>1MB</code> <strong>缩小到 <code>0.5MB</code></strong>，全网 70% 的算力升级了新软件，30% 的老节点未升级。</p>
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+1. **场景 1 -> 意外分叉（Accidental Fork）**：
+   - 协议规则完全没变，纯属网络传播延迟导致的同时出块。按照**最长链（最大累计工作量）原则**，随着 `#800,001` 在冰岛分支上出现，四川分支的矿工立刻抛弃短链、触发区块重组（Reorg）切换回冰岛分支，全网自动收敛为唯一一条链。
+2. **场景 2 -> 硬分叉（Hard-fork）**：
+   - 区块上限从 `1MB -> 8MB` 属于**规则放宽（不向前兼容）**。新节点挖出大于 `1MB` 的区块后，未升级的 40% 老节点判定其违规并直接拒收，于是账本**永久分裂成两条互不兼容的独立链**（历史上 2017 年 BTC 与 BCH 的分裂正是如此）。
+3. **场景 3 -> 软分叉（Soft-fork）**：
+   - 区块上限从 `1MB -> 0.5MB` 属于**规则收紧（向前兼容，$V_{\text{new}} \subset V_{\text{old}}$）**。70% 多数新算力挖出的 `<=0.5MB` 区块，在 30% 未升级的老节点看来“完全满足 `<=1MB` 的旧规矩”，老节点照常验真接受并同步；哪怕老节点偶尔挖出 `0.8MB` 的块也会被 70% 新算力拒收并被更长的新链淘汰，因此**全网依然只有唯一一条主链，无需所有节点同时升级**。
+- **呼应《第一课》基本逻辑**：**逻辑 06（没有免费午餐，一切设计都是权衡）**——扩容大区块提升了 TPS 却抬高了节点硬件门槛、削弱去中心化，路线分歧最终演变为社区治理硬分叉。
+
+</details>
+        
+<section class="bc-quiz-box" aria-label="本章学习打卡">
+  <div class="bc-quiz-head">
+    <h3>✅ 本章复习进度打卡（自动保存至浏览器）</h3>
+    <div class="bc-lab-row">
+      <span id="bc-quiz-score" style="font-size:.86rem;font-weight:700;color:var(--primary);">0 / 4 已掌握</span>
+      <button type="button" class="bc-btn bc-btn-ghost" id="bc-mark-all-btn">全部标为已掌握</button>
+    </div>
+  </div>
+  <div class="bc-quiz-list">
+    <label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q1"><span>已完成第 1 题自测并理解解析</span></label><label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q2"><span>已完成第 2 题自测并理解解析</span></label><label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q3"><span>已完成第 3 题自测并理解解析</span></label><label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q4"><span>已完成第 4 题自测并理解解析</span></label>
+  </div>
+</section>
+
+      </article>
+
+      <nav class="bc-pager" aria-label="章节翻页">
+        <a href="../ch3/">← 上一章：第 3 章 · 分层模型</a>
+        <a href="../ch5/">下一章：第 5 章 · 智能合约 →</a>
+      </nav>
+      <p class="bc-footer-note">本页精炼自本科《区块链导论》学习笔记，不含原版课件截图；公式与流程图全部由博客本地资源离线渲染。</p>
+    </main>
+  </div>
+
+  <script defer src="../../katex/katex.min.js"></script>
+  <script defer src="../../katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../mermaid/mermaid.min.js"></script>
+  <script defer src="../bc-study.js"></script>
+</body>
+</html>

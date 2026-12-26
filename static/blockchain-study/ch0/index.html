@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第一课：在不信任中建立共识 · 区块链导论 · PIEMM</title>
+  <link rel="stylesheet" href="../../study-common/course-base.css">
+  <link rel="stylesheet" href="../bc-study.css">
+  <link rel="stylesheet" href="../../katex/katex.min.css">
+</head>
+<body class="bc-page" data-bc-summary-key="bc-ch1">
+  <header class="bc-topbar">
+    <div class="bc-topbar-inner">
+      <a class="bc-brand" href="../">PIEMM · 区块链导论</a>
+      <nav class="bc-top-nav" aria-label="课程导航">
+        <a href="../">课程总览</a>
+        <a href="../../study/">课程中心</a>
+        <a href="/">返回博客 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="bc-shell">
+    <aside class="bc-sidebar" aria-label="本章目录">
+      <div class="bc-side-progress">
+        <div id="bc-side-progress-text">本章复习进度：0 / 3 项 (0%)</div>
+        <div class="bc-side-bar"><i id="bc-side-progress-fill"></i></div>
+      </div>
+      <div class="bc-side-title">本章目录</div>
+      <ul class="bc-toc">
+        <li><a href="#part-1" class="is-part">Part 1 · 起源与双花原问题 (P01–P11)</a></li>
+<li><a href="#p1-s1" class="">P01 · 封面：区块链导论（第一课）</a></li>
+<li><a href="#p1-s2" class="">P02 · 本课只回答一个问题</a></li>
+<li><a href="#p1-s3" class="">P03 · 互动开场：你的钱在哪里？</a></li>
+<li><a href="#p1-s4" class="">P04 · 雅浦岛：沉入海底的石币</a></li>
+<li><a href="#p1-s5" class="">P05 · 记账技术四次演进</a></li>
+<li><a href="#p1-s6" class="">P06 · “数字货币”不等于区块链</a></li>
+<li><a href="#p1-s7" class="">P07 · 数字世界的原问题：双花</a></li>
+<li><a href="#p1-s8" class="">P08 · 两种解法：记账员 vs 共识</a></li>
+<li><a href="#p1-s9" class="">P09 · 2008：时代语境，而非因果</a></li>
+<li><a href="#p1-s10" class="">P10 · 比特币是组合式创新</a></li>
+<li><a href="#p1-s11" class="">P11 · 演进与分化：几条路线并行</a></li>
+<li><a href="#part-2" class="is-part">Part 2 · 贯穿全课的六条基本逻辑 (P12–P20)</a></li>
+<li><a href="#p2-s1" class="">P12 · 贯穿整门课的六条基本逻辑（总览）</a></li>
+<li><a href="#p2-s2" class="">P13 · 逻辑 01：资产即记录，但记录不等于现实</a></li>
+<li><a href="#p2-s3" class="">P14 · 逻辑 02：双花是原问题，本质是排序</a></li>
+<li><a href="#p2-s4" class="">P15 · 逻辑 03：信任不会消失，只会迁移</a></li>
+<li><a href="#p2-s5" class="">P16 · 逻辑 04：验证比生成便宜（Don&#x27;t trust, verify）</a></li>
+<li><a href="#p2-s6" class="">P17 · 逻辑 05：开放网络靠激励，许可网络靠身份</a></li>
+<li><a href="#p2-s7" class="">P18 · 逻辑 06：没有免费午餐，一切设计都是权衡</a></li>
+<li><a href="#p2-s8" class="">P19 · 课程地图：六条逻辑 × 五个阶段</a></li>
+<li><a href="#p2-s9" class="">P20 · 经济学总结：降低验证成本</a></li>
+<li><a href="#part-3" class="is-part">Part 3 · 决策工具、反面教训与监管边界 (P21–P28)</a></li>
+<li><a href="#p3-s1" class="">P21 · 判断工具：你真的需要区块链吗？</a></li>
+<li><a href="#p3-s2" class="">P22 · 案例一：沃尔玛芒果溯源</a></li>
+<li><a href="#p3-s3" class="">P23 · 案例二：跨境支付与贸易金融</a></li>
+<li><a href="#p3-s4" class="">P24 · 反面教训：三类失败</a></li>
+<li><a href="#p3-s5" class="">P25 · 中国境内的监管边界</a></li>
+<li><a href="#p3-s6" class="">P26 · 四个认知误区</a></li>
+<li><a href="#p3-s7" class="">P27 · 五阶段学习路线</a></li>
+<li><a href="#p3-s8" class="">P28 · 全课总结与思考练习：跨国贸易信用证系统重构</a></li>
+      </ul>
+    </aside>
+
+    <main class="bc-main">
+      <section class="bc-hero">
+        <span class="lang-pill">第 0 课 · 总纲</span>
+        <h1>第一课：在不信任中建立共识</h1>
+        <p>六条基本逻辑、区块链决策树、The DAO 重入攻击原理、2026.2 最新监管红线与信用证重构模板。</p>
+        <div class="bc-hero-meta">
+          <span class="bc-chip">通俗例子 + 408 / DB / 算法精讲</span>
+          <span class="bc-chip">本地 KaTeX + Mermaid 离线渲染</span>
+          <span class='bc-chip'>含前端交互小实验</span>
+        </div>
+      </section>
+
+      
+<section class="bc-lab" id="lab-decision-tree">
+  <div class="bc-lab-head">
+    <strong>交互小实验 ①：“你真的需要区块链吗？”决策树</strong>
+    <span class="bc-lab-badge">Wüst &amp; Gervais 2018 · 点选排查</span>
+  </div>
+  <div class="bc-lab-body">
+    <div id="dt-history" class="bc-lab-out"></div>
+    <div id="dt-question" style="font-weight:700;font-size:.98rem;"></div>
+    <div class="bc-lab-row">
+      <button type="button" class="bc-btn" id="dt-yes">是（Yes）</button>
+      <button type="button" class="bc-btn bc-btn-ghost" id="dt-no">否（No）</button>
+      <button type="button" class="bc-btn bc-btn-ghost" id="dt-reset">重置重测</button>
+    </div>
+    <div id="dt-result" class="bc-lab-out" style="display:none;border-color:#11654c;background:#dcfce7;"></div>
+  </div>
+</section>
+
+
+      <article class="bc-article bc-content">
+        <div class="bc-section-divider" id="part-1"><h2>Part 1 · 起源与双花原问题 (P01–P11)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：本篇把所有计算机科班名词（数据库、WAL、并发冲突、行锁、网络拓扑、时间复杂度等）全部掰开揉碎，遇到一个讲透一个：<strong>它到底是什么？有什么用？原理怎么跑？和常见东西有什么区别？</strong>
+</p>
+</blockquote>
+<hr>
+<h2 id="p1-s1">P01 · 封面：区块链导论（第一课）</h2>
+<ul>
+<li><strong>导读</strong>：封面放了一本 19 世纪手写复式账本（Dr. 借方 / Cr. 贷方），直接点明整门课的核心视角——<strong>区块链不是“炒币发财工具”，而是人类记账系统的下一次升级</strong>。</li>
+</ul>
+<hr>
+<h2 id="p1-s2">P02 · 本课只回答一个问题</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：一群互相不放心、头顶上又没有“共同老板”的人，怎么花不太贵的代价，把“谁有多少钱、刚发生了什么”记成一本大家都认的账？</li>
+<li><strong>生活例子</strong>：402 寝室 4 个人轮流买水和日用品，谁也不想吃亏，又没有辅导员天天帮你们算账。靠嘴记月底肯定扯皮，你们需要的是一套<strong>不用请专职会计、但谁也赖不了账的公共记账规矩</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（408 + 数据库小白精讲）</h3>
+<h4>1. 什么是“分布式系统”和“主从数据库”？它们和区块链有什么区别？</h4>
+<ul>
+<li><strong>是什么</strong>：</li>
+<li><strong>单机数据库（如普通 MySQL）</strong>：所有数据只存在 1 台电脑里，由这 1 个数据库软件说了算。</li>
+<li><strong>主从分布式数据库（如企业常用的 MySQL 主从集群）</strong>：1 台“老大（Master）”负责写数据，把写好的内容同步抄给几台“小弟（Slave）”备份。</li>
+<li><strong>有什么用</strong>：防止 1 台电脑硬盘坏了数据全丢，或者分担大家的查询压力。</li>
+<li><strong>和区块链的本质区别（故障类型不同！）</strong>：</li>
+<li>传统分布式系统（比如淘宝、微信的后台）只防 <strong>“宕机故障（Crash Fault）”</strong>——也就是说，所有服务器都是自己人，它们最多会<strong>停电、断网、死机</strong>，但绝不会<strong>故意篡改数据撒谎</strong>。</li>
+<li>区块链面对的是 <strong>“拜占庭故障（Byzantine Fault）”</strong>——参与记账的电脑属于不同的人或公司，里面可能混进了<strong>黑客或内鬼</strong>，不仅会断网，还会<strong>故意发假账、两边撒谎</strong>。</li>
+</ul>
+<h4>2. 计算机网络（CN）的现实难题：为什么达成一致这么难？</h4>
+<ul>
+<li><strong>原理</strong>：多台电脑隔着互联网沟通，数据包经过路由器转发，<strong>可能延迟、乱序甚至中途丢失</strong>；而且每台电脑自己的时钟快慢也不完全一样。</li>
+<li><strong>结果</strong>：北京的电脑先收到“A 转给 B”，上海的电脑因为网络抖动，可能先收到“A 转给 C”。没有共同老大拍板时，大家怎么统一口径，这就是区块链要啃的硬骨头。</li>
+</ul>
+<h3>三、算法视角：为什么强调“以可接受的成本”？</h3>
+<ul>
+<li>如果让全网 1 万台电脑每记一笔账都互相两两打电话核对，那每记一笔账要发 $10000 \times 10000 = 1\text{亿}$ 条消息，电脑直接卡死。</li>
+<li><strong>算法要解决的核心</strong>：设计一套聪明规则，在<strong>防住内鬼撒谎（安全性）</strong> 的前提下，把<strong>通信量、计算量和等待时间</strong>压到大家用得起的范围内。</li>
+</ul>
+<hr>
+<h2 id="p1-s3">P03 · 互动开场：你的钱在哪里？</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：你手机屏幕上显示的“微信零钱 ¥1,268.50”，并不是手机芯片里真存着 1268 张电子钞票，而是<strong>腾讯机房数据库表格里，你名字后面写着的一个数字</strong>。</li>
+<li><strong>生活例子</strong>：你在食堂饭卡里充了 200 块，现金其实在学校财务处手里，你刷卡只是去财务处电脑里查余额、改数字。</li>
+</ul>
+<h3>二、计算机科班视角（数据库 + 操作系统小白精讲）</h3>
+<h4>1. 关系型数据库（RDBMS）到底是个什么东西？</h4>
+<ul>
+<li><strong>是什么</strong>：你可以把它理解成一个<strong>功能极其强大的超级 Excel 表格软件</strong>（比如 MySQL、Oracle），专门帮网站和银行安全地存数据、查数据。</li>
+<li><strong>原理怎么跑</strong>：你给朋友转 100 块时，银行后台数据库其实只执行了两条 SQL 语句：</li>
+</ul>
+<pre><code class="language-sql">  -- 第一步：把你那一行余额减 100
+  UPDATE 账户表 SET 余额 = 余额 - 100 WHERE 用户名 = &#x27;你&#x27;;
+  -- 第二步：把朋友那一行余额加 100
+  UPDATE 账户表 SET 余额 = 余额 + 100 WHERE 用户名 = &#x27;朋友&#x27;;
+  </code></pre>
+<ul>
+<li><strong>什么是数据库事务（ACID）？有什么用？</strong></li>
+<li>万一刚扣完你的 100 块，银行机房突然停电了，朋友没收到钱怎么办？</li>
+<li>数据库用 <strong>“事务（Transaction）”</strong> 解决：把这两步捆绑成一个整体（<strong>原子性 Atomicity</strong>），要么两步全成功，要么断电重启后全撤销，绝不会凭空少 100 块。</li>
+<li><strong>底层原理（WAL 预写日志）</strong>：数据库在真正改表格之前，会先把“我要把张三减 100、李四加 100”写进硬盘里的一个<strong>流水草稿本（WAL, Write-Ahead Log）</strong>。哪怕突然断电，重启时翻一下草稿本就能接着做完或撤销。</li>
+</ul>
+<h4>2. 操作系统与权限（OS）的痛点：谁说了算？</h4>
+<ul>
+<li><strong>区别在哪</strong>：在中心化系统里，只有腾讯/银行的管理员拥有最高写权限（类似 Windows 的管理员 / Linux 的 <code>root</code>），普通用户只能发请求“求服务器帮我查一下余额”。<strong>如果你怀疑银行记错了，你没法把银行整个流水草稿本抱回家自己核对一遍</strong>——因为全在别人机房里。</li>
+</ul>
+<hr>
+<h2 id="p1-s4">P04 · 雅浦岛：沉入海底的石币</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：雅浦岛上一块巨石币沉到海底再也没人见过，但全岛人都记得“海底那块石头现在归张三”，张三照样能拿它换牛——<strong>值钱的不是搬来搬去的石头，而是大家共同承认的归属记录</strong>。</li>
+<li><strong>生活例子</strong>：你花 500 块买了一款游戏里的绝版皮肤，转手卖给别人时，游戏公司根本没把图片文件从你手机剪贴到对方手机，只是在后台把“归属人字段”从你的账号改成了对方的账号。</li>
+</ul>
+<h3>二、计算机科班视角（数据结构小白精讲）</h3>
+<h4>1. 这对应数据结构里的什么东西？——“键值映射（Key-Value Map）”与“指针分离”</h4>
+<ul>
+<li><strong>是什么</strong>：在数据结构（408 核心）里，有一种最常用的结构叫<strong>哈希表 / 映射表（Map / Dictionary）</strong>，专门存“编号 -&gt; 归属人”的对应关系，比如：<code>{ "海底1号巨石": "张三" }</code>。</li>
+<li><strong>有什么用 &amp; 原理</strong>：搬动几吨重的巨石（或搬动几十 MB 的高清视频）成本极高；但<strong>只改映射表里短短几个字节的“指针/归属人”</strong>，时间复杂度只要 <strong>$O(1)$（一瞬间完成）</strong>！</li>
+<li><strong>和你的私链项目的关系</strong>：在你的加密记忆私链里，4K 原视频那么大，绝对不塞进区块里到处复制；链上只存“视频编号（哈希指纹）-&gt; 归属人与时间戳”，原视频本体安全地放在链下加密存储里——这就是现代计算机最经典的 <strong>“元数据（Metadata）与实体数据（Payload）分离”</strong> 思想。</li>
+</ul>
+<hr>
+<h2 id="p1-s5">P05 · 记账技术四次演进</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：记账进化了四代——古代随便写流水账（单式记账） -&gt; 15 世纪发明“有借必有贷”自查错（复式记账） -&gt; 银行用电脑集中记（电子账本） -&gt; 大家各自拿一本同步核对（分布式账本）。</li>
+<li><strong>生活例子</strong>：</li>
+<li><strong>单式记账</strong>：本子上只写“周二买奶茶 -20”，月底发现少了 50 块，根本查不出是记漏了还是掉了钱；</li>
+<li><strong>复式记账</strong>：每笔账写两行——<code>微信余额 -20</code>，<code>奶茶消费 +20</code>，总和永远等于 0；只要两边对不上，立刻知道记错了；</li>
+<li><strong>分布式账本</strong>：寝室 4 个人每人手里都有一本完全同步的复式账本，谁半夜偷偷改自己那本，第二天四本一对比当场抓包。</li>
+</ul>
+<h3>二、计算机科班视角（数据库约束 + 多副本同步）</h3>
+<ul>
+<li><strong>复式记账在数据库里是什么？</strong></li>
+<li>它等价于数据库的 <strong>“一致性约束 / 校验不变式（Invariant）”</strong>——代码里写死规则：<code>所有账户余额变动之和必须 == 0</code>。如果某条代码有 Bug 凭空变出 100 块，校验直接报错拒绝写入。</li>
+<li><strong>区块链和普通数据库“主从备份”的区别</strong>：</li>
+<li>普通数据库也有多份备份，但全归<strong>同一家公司</strong>管，老板一句话可以把主库和从库一起改掉；</li>
+<li>区块链的每一份副本分别握在<strong>利益不同的多方</strong>手里，且每条新记录必须附带密码学签名和前一页的“防伪指纹（哈希）”，任何单一方改完自己的账本，别的节点一眼就能算出来“你这本是假的”。</li>
+</ul>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    A[&quot;古代泥板/纸账\n(单机手写, 无自检)&quot;] --&gt; B[&quot;15世纪复式记账\n(加入借贷守恒自检规则)&quot;]
+    B --&gt; C[&quot;银行中心化电子账本\n(高速数据库, 但信任单一老板)&quot;]
+    C --&gt; D[&quot;分布式账本 / 区块链\n(多方独立存副本 + 密码学防篡改)&quot;]</div></div>
+<hr>
+<h2 id="p1-s6">P06 · “数字货币”不等于区块链</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：把纸钱变成电脑里的数字，叫<strong>数字化</strong>；去掉银行让大家一起记账，才叫<strong>去中心化</strong>。数字人民币是国家发行的数字化现金，它不需要区块链公链挖矿也能跑得飞快。</li>
+<li><strong>生活例子</strong>：把纸质校园一卡通做成手机里的“微信电子校园卡”，这叫<strong>数字化</strong>（数据还是学校信息中心一台服务器管的）；这跟“去中心化”没有半毛钱关系。</li>
+</ul>
+<h3>二、计算机科班视角（系统架构对比）</h3>
+<p>小白最容易混淆的 4 种“电子钱”，用计算机系统底层一眼分清区别：</p>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">底层系统架构</th>
+<th style="text-align: left;">核心追求指标</th>
+<th style="text-align: left;">优缺点大白话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>数字人民币（CBDC）</strong></td>
+<td style="text-align: left;">央行主导的<strong>中心化/受控分布式系统</strong></td>
+<td style="text-align: left;">高并发（数万 TPS）、极低延迟、国家法偿</td>
+<td style="text-align: left;">付款毫秒到账、受法律保护，但依赖国家金融基础设施</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>商业银行存款</strong></td>
+<td style="text-align: left;">各大银行各自的<strong>中心化数据库</strong></td>
+<td style="text-align: left;">事务强一致（ACID）、合规审计</td>
+<td style="text-align: left;">体验成熟，但跨行跨国对账麻烦</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>法币稳定币（USDC）</strong></td>
+<td style="text-align: left;">私人公司发币 + <strong>跑在公链账本上</strong></td>
+<td style="text-align: left;">全球 7×24 小时流转 + 锚定美元</td>
+<td style="text-align: left;">链上转账自由，但得信发币公司银行里真存了等量美元</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>比特币（BTC）</strong></td>
+<td style="text-align: left;"><strong>无许可公链</strong>（P2P + PoW）</td>
+<td style="text-align: left;">抗审查、无任何发行人</td>
+<td style="text-align: left;">没人能关停它，但慢（约 7 笔/秒）、费电、价格暴涨暴跌</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>小名词解释：什么是 TPS？</strong>
+TPS = Transactions Per Second（每秒能处理多少笔交易）。双十一支付宝峰值能到几十万 TPS，而比特币全网只有约 7 TPS，这就是“去中心化共识”付出的性能代价。</p>
+</blockquote>
+<hr>
+<h2 id="p1-s7">P07 · 数字世界的原问题：双花</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：现实中一张 100 块钞票给了小乙，你兜里就没了；但电脑里的一段数据文件可以零成本复制，甲把同一枚“电子金币”同时发给乙和丙，两人都以为自己收到钱了——这就叫<strong>双花（Double Spending）</strong>。</li>
+<li><strong>生活例子</strong>：你有一张校园奶茶店的电子优惠券截图，同时发给室友乙和室友丙。如果两家分店没联网查核销记录，两个室友就能拿同一张券白嫖两杯奶茶。</li>
+</ul>
+<h3>二、计算机科班视角（操作系统 + 数据库核心考点！）</h3>
+<h4>1. “双花”在 408 里其实就是最经典的“并发竞态条件（Race Condition）”！</h4>
+<ul>
+<li><strong>到底发生了什么原理？</strong></li>
+<li>假设系统里有 2 个请求几乎<strong>同时到达</strong>（并发执行）：<ul>
+<li>请求 1：检查甲余额（读到 100 元，够！）-&gt; 准备给乙转 100 元；</li>
+<li>请求 2：在请求 1 还没来得及把甲余额改成 0 之前，也检查了甲余额（<strong>又读到了 100 元，也觉得够！</strong>）-&gt; 准备给丙转 100 元！</li>
+</ul>
+</li>
+<li>结果：只有 100 块钱，却花出去了 200 块！在计算机安全里这叫 <strong>TOCTOU 漏洞（检查时刻和使用时刻不一致）</strong>，在数据库里叫 <strong>“丢失更新 / 并发写冲突”</strong>。</li>
+</ul>
+<h4>2. 单机数据库是怎么防双花的？区块链和它的区别在哪？</h4>
+<ul>
+<li><strong>单机数据库/操作系统做法（加锁排队）</strong>：</li>
+<li>原理：给甲这一行数据加一把 <strong>“互斥锁 / 行锁（Mutex / Row Lock）”</strong>，就像厕所门上的插销——请求 1 进去锁上门，查余额 100 -&gt; 扣成 0 -&gt; 开门出来；请求 2 在门外干等，等进去一看余额已经变成 0，直接失败！</li>
+<li>进阶一点的数据库还会用 <strong>MVCC（多版本并发控制）</strong>，给每个事务发一个“快照版本号”检测冲突。</li>
+<li><strong>区块链为什么不能直接加一把“行锁”？</strong></li>
+<li>因为区块链没有唯一的一台中心服务器来当“管厕所钥匙的大爷”！全球 1 万台电脑同时收到甲的转账，有的先收到发给乙的，有的先收到发给丙的。</li>
+</ul>
+<h3>三、算法视角：把“防双花”转化成“全局排序”</h3>
+<ul>
+<li>计算机科学家发现：防双花不需要物理销毁电子文件，只要全网通过一套算法，<strong>强行给所有交易排一个全世界公认的唯一顺序（全序广播 Total Order Broadcast）</strong> 就行：</li>
+<li>只要大家公认 <code>Tx1（甲-&gt;乙）</code> 排在第 1 位、<code>Tx2（甲-&gt;丙）</code> 排在第 2 位；</li>
+<li>所有电脑按顺序从头算账：算完第 1 笔，甲余额 = 0；再看第 2 笔，余额不足 -&gt; <strong>全网自动统一拒绝第 2 笔！</strong></li>
+</ul>
+<div class="bc-mermaid-wrap"><div class="mermaid">sequenceDiagram
+    participant A as 攻击者甲 (余额仅1元)
+    participant B as 商家乙
+    participant C as 商家丙
+    participant Order as 全局排序层 (锁 / 共识)
+    A-&gt;&gt;B: 同时发 Tx1 (1元 -&gt; 乙)
+    A-&gt;&gt;C: 同时发 Tx2 (同一笔1元 -&gt; 丙)
+    B-&gt;&gt;Order: 提交 Tx1
+    C-&gt;&gt;Order: 提交 Tx2
+    Note over Order: 强行定出全局先后顺序: Tx1 在先, Tx2 在后
+    Order--&gt;&gt;B: 第1位执行 Tx1: 成功 (甲余额归 0)
+    Order--&gt;&gt;C: 第2位检查 Tx2: 甲余额为 0, 拒绝双花!</div></div>
+<hr>
+<h2 id="p1-s8">P08 · 两种解法：记账员 vs 共识</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：给交易排顺序只有两种办法——要么找一个大家都信的<strong>中心裁判（银行）</strong> 来排队，要么<strong>大家围成一圈互相通气投票（分布式共识）</strong>。</li>
+<li><strong>生活例子</strong>：4 个人打麻将记分——</li>
+<li><strong>中心记账员</strong>：请一个旁观者拿本子记，又快又省事，算错了擦掉就行；但万一他突然拉肚子走了（宕机），或者偷偷偏心给朋友多加分（寻租作恶），全场完蛋。</li>
+<li><strong>分布式共识</strong>：4 个人各自拿手机记，每胡一把报数核对，谁也偏不了心；代价是每把都要多花时间互相确认，手机里都存了一模一样的 4 份记录。</li>
+</ul>
+<h3>二、计算机科班视角（计算机网络拓扑 + 复杂度对比）</h3>
+<h4>1. 什么是网络拓扑？“星型”和“P2P 网状”有什么区别？</h4>
+<ul>
+<li><strong>星型拓扑（左边：中心化记账者）</strong>：</li>
+<li><strong>长什么样</strong>：中间 1 台中心服务器，周围所有用户只跟中间那台连线。</li>
+<li><strong>原理与优缺点</strong>：任何用户发交易只要跳 1 步到中心服务器就搞定，极快；但存在致命弱点——<strong>单点故障（SPOF, Single Point of Failure）</strong>，一旦中间那台机器挂了或被黑客攻破，所有人的服务瞬间瘫痪。</li>
+<li><strong>P2P 对等网状拓扑（右边：分布式共识）</strong>：</li>
+<li><strong>是什么</strong>：P2P（Peer-to-Peer）意思是“人人地位平等，没有主机和从机之分”，就像微信群转发消息或 BT 种子下载，每个节点连着周围几个邻居，收到新消息就往外扩散（叫 <strong>Gossip 闲聊协议</strong>，像校园八卦一传十、十传百）。</li>
+<li><strong>优缺点</strong>：拔掉其中一半电脑的网线，剩下的照样能运转，不怕单点故障；但代价极大！</li>
+</ul>
+<h4>2. 算法复杂度小白换算（为什么共识很贵？）</h4>
+<p>假设有 $N = 1000$ 个记账节点，发生了 $M = 100$ 万笔交易：
+- <strong>存储冗余</strong>：中心化银行只存 1 份主账本（再加 2 份机房备份）；区块链里 1000 个全节点<strong>每台电脑都得存完整的 100 万笔交易</strong>，全网总存储量放大了 1000 倍！
+- <strong>计算冗余</strong>：中心化银行验证 1 次交易就算完；区块链里 1000 个节点<strong>每台电脑都要把同一笔交易重复验签、重复执行一遍</strong>，算力消耗放大 1000 倍！
+- <strong>通信开销</strong>：像联盟链常用的 PBFT 共识，节点间要两两互相确认投票，通信消息数是 $O(N^2)$——10 个节点发 $100$ 条消息很快，1000 个节点一轮就要发 $100$ 万条消息，网络直接堵死！</p>
+<hr>
+<h2 id="p1-s9">P09 · 2008：时代语境，而非因果</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：2008 年全球金融危机让人们极度不信任大银行，这给了中本聪发布比特币的时代背景，但要清醒：<strong>比特币解决不了金融危机</strong>（次贷危机是因为乱借高利贷和乱打包金融衍生品，不是因为银行电脑记账技术不行）。</li>
+<li><strong>生活例子</strong>：一家餐馆因为厨师用过期食材导致顾客拉肚子，你给它换一套最先进的区块链点菜收银系统，能防止老板事后偷偷删点菜单，但<strong>防不住厨师继续用过期菜</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（跨机构信息孤岛 + 外部时间戳原理）</h3>
+<ul>
+<li><strong>为什么跨国汇款这么慢（数据库信息孤岛）？</strong></li>
+<li>A 国银行和 B 国银行是两家完全独立的商业公司，<strong>不可能把自己的数据库密码交给对方直接连表查询</strong>。</li>
+<li>所以传统跨国汇款只能靠“发跨国加密电报（SWIFT 报文）”一家一家中转，每家银行下班前做一次“批处理对账（Batch Reconciliation）”，就像两家公司每天晚上靠发 Excel 邮件对账，一笔钱走三四天很正常。</li>
+<li><strong>创世块塞入《泰晤士报》头条的技术妙用（密码学时间锚点）</strong>：</li>
+<li>有人可能会质疑中本聪：“你是不是早在 2007 年就偷偷自己挖了一堆块？”</li>
+<li>中本聪把 2009 年 1 月 3 日当天报纸头版标题写进第 0 个区块里再算哈希——<strong>因为没人能在报纸印出来之前未卜先知当天的头条文字</strong>，这就用极巧的办法证明了创世块<strong>绝对不可能早于 2009 年 1 月 3 日生成</strong>！</li>
+</ul>
+<hr>
+<h2 id="p1-s10">P10 · 比特币是组合式创新</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：中本聪不是凭空造出了一门新数学，而是像顶级乐高大师一样，把 <strong>1982 年到 1998 年前辈科学家发明的 5 块积木严丝合缝地拼成了一台永动机</strong>。</li>
+<li><strong>生活例子</strong>：智能手机诞生前，触摸屏、锂电池、GPS、无线网卡全都早就存在了，但以前各自为战都不好用；iPhone 把它们拼到一起才引爆了移动互联网。</li>
+</ul>
+<h3>二、计算机科班视角（逐块拆解这 5 块核心积木到底是什么！）</h3>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">年份与先驱</th>
+<th style="text-align: left;">它到底是个什么东西（小白解释）？</th>
+<th style="text-align: left;">有什么用？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1982 Chaum 盲签名</strong></td>
+<td style="text-align: left;">就像把信装进“复写纸信封”里让公证员在信封外面盖章——章印透到里面信纸上了，但公证员<strong>根本没看见信里写啥</strong>。</td>
+<td style="text-align: left;">保护隐私，让验证者能签字背书又不偷看交易内容。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1991 Haber &amp; Stornetta 时间戳链</strong></td>
+<td style="text-align: left;"><strong>数据结构里的“哈希链表”</strong>：把今天所有文件算一个“数字指纹（哈希）”，再和昨天的指纹拼在一起算新指纹，一环扣一环。</td>
+<td style="text-align: left;">只要你敢改 3 年前文档里的一个标点，后面 3 年所有指纹全对不上，<strong>防篡改 + 证明时间先后</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1994 Szabo 智能合约</strong></td>
+<td style="text-align: left;"><strong>写进代码的自动售货机</strong>：满足条件（投够 5 块钱）就由程序自动发货，不靠人讲信用。</td>
+<td style="text-align: left;">把人工履约变成代码自动执行。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1997 Back · Hashcash</strong></td>
+<td style="text-align: left;"><strong>让电脑做一道“猜随机数”的苦力题</strong>：原本用来防垃圾邮件——普通人发 1 封邮件电脑算 0.1 秒无所谓，垃圾邮件群发器发 100 万封电脑直接冒烟。</td>
+<td style="text-align: left;">这就是比特币 <strong>PoW（工作量证明）挖矿</strong> 的亲爹，用来提高作恶成本。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1998 Wei Dai · b-money</strong></td>
+<td style="text-align: left;">设想了一个没有银行、靠大家广播记账并靠做计算题发币的系统，但当时没想通怎么彻底防分叉作弊。</td>
+<td style="text-align: left;">给了中本聪完整的去中心化电子现金蓝图。</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="p1-s11">P11 · 演进与分化：几条路线并行</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：别信网上“以太坊淘汰比特币、联盟链淘汰公链”的爽文，真实世界是 <strong>4 条赛道各自干各自的活</strong>，就像有了微信，银行卡和保险箱也没消失。</li>
+<li><strong>生活例子</strong>：</li>
+<li><strong>比特币</strong> = 极简、极稳、只管存钱转账的 <strong>“数字保险库”</strong>；</li>
+<li><strong>以太坊</strong> = 允许开发者往上装各种自动程序的 <strong>“全球公共电脑”</strong>；</li>
+<li><strong>Hyperledger 等联盟链</strong> = 几家大企业拉群建的 <strong>“实名制共享数据库”</strong>；</li>
+<li><strong>CBDC / 合规稳定币</strong> = 银行和监管机构主导的 <strong>“新型电子支付高铁”</strong>（注意底部前沿动态：美国《GENIUS 法案》稳定币监管框架将于 2027.1.18 生效）。</li>
+</ul>
+<h3>二、计算机科班视角（为什么没有“全能技术”？）</h3>
+<ul>
+<li><strong>软件工程铁律——没有银弹（No Silver Bullet）</strong>：</li>
+<li>就像在计算机里，我们同时需要 <strong>MySQL（存严谨表格）</strong>、<strong>Redis（内存极速缓存）</strong> 和 <strong>硬盘文件（存大视频）</strong>，没有哪一个能干掉另外两个；</li>
+<li>比特币故意限制脚本功能（<strong>非图灵完备</strong>——简单说就是故意不让写 <code>while</code> 死循环和复杂程序），换取极小的黑客攻击面；以太坊放开了完整编程能力（<strong>图灵完备</strong>），能做各种复杂应用，但代码漏洞风险也随之暴增。不同需求自然分化出不同架构。</li>
+</ul><div class="bc-section-divider" id="part-2"><h2>Part 2 · 贯穿全课的六条基本逻辑 (P12–P20)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：这 9 页是整门课的“总公式”。下面把最容易让小白发懵的几个硬核概念——<strong>私钥/公钥、WAL 日志、Merkle 树、时间复杂度 $O(\log N)$、零知识证明、女巫攻击、CAP 权衡</strong>——全部用最直白的话讲清“是什么、有什么用、原理是什么、和别的东西区别在哪”。
+</p>
+</blockquote>
+<hr>
+<h2 id="p2-s1">P12 · 贯穿整门课的六条基本逻辑（总览）</h2>
+<h3>一、大白话总结</h3>
+<p>把高大上的区块链扒开外壳，里面就 6 句大实话：
+1. <strong>资产即记录</strong>：数字资产就是账本上的一行字；
+2. <strong>双花即排序</strong>：防一笔钱花两次，靠的就是给所有交易排一个死顺序；
+3. <strong>信任会迁移</strong>：不是“不需要信任”，只是把信任从银行搬家到了代码、数学和私钥上；
+4. <strong>验证要便宜</strong>：造假必须极其费劲，但查真假必须一眨眼就搞定；
+5. <strong>开放靠激励，许可靠身份</strong>：陌生人局靠发钱防捣乱，熟人/机构局靠查身份证防捣乱；
+6. <strong>设计皆权衡</strong>：速度、安全、隐私、去中心化、可纠错，不可能全都要。</p>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    Core[&quot;区块链核心目标:\n无共同上级的多方达成一致&quot;]
+    Core --&gt; L1[&quot;01 资产即记录\n(账本归属 vs 现实法律)&quot;]
+    Core --&gt; L2[&quot;02 双花即排序\n(全局日志顺序与终局性)&quot;]
+    Core --&gt; L3[&quot;03 信任会迁移\n(识别最薄弱的短板环节)&quot;]
+    Core --&gt; L4[&quot;04 验证要便宜\n(造假极难, 查验瞬间完成)&quot;]
+    Core --&gt; L5[&quot;05 开放靠激励, 许可靠身份\n(公链代币 vs 联盟链准入)&quot;]
+    Core --&gt; L6[&quot;06 设计皆权衡\n(没有免费午餐, 必有取舍)&quot;]</div></div>
+<hr>
+<h2 id="p2-s2">P13 · 逻辑 01：资产即记录，但记录不等于现实</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：在纯数字世界里，“你拥有 1 个比特币”在技术上就是 <strong>“只有你能用对应的私钥签字花掉它”</strong>；但如果你想把现实里的房子、车子映射到链上，<strong>链上写得再牢，现实里法院和房管局不认也白搭</strong>。</li>
+<li><strong>生活例子</strong>：你在链上写了一行永久不可改的字“教学楼 1% 归我所有”，但去收房租时保安照样请你出去——因为<strong>数字账本管得住纯数字资产，管不住物理世界里的砖头</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（小白精讲：公钥、私钥和数字签名到底是什么？）</h3>
+<p>右边框里写着：<code>"我拥有 1 个比特币" = 控制一把私钥</code>。这背后是计算机信息安全里最核心的工具——<strong>非对称加密与数字签名</strong>。</p>
+<ul>
+<li><strong>它到底是什么？</strong></li>
+<li>传统密码（对称加密）就像普通门锁：<strong>锁门和开门用同一把钥匙</strong>（比如压缩包密码，你要告诉对方密码，对方才能打开）。</li>
+<li><strong>非对称加密</strong>给你一对数学上绑定好的钥匙：<ul>
+<li><strong>私钥（Private Key）</strong>：像你独一无二的<strong>私章 + 手写签名能力</strong>，打死不能告诉任何人；</li>
+<li><strong>公钥（Public Key）</strong>：像公开贴在公告栏里的<strong>印章样本（地址）</strong>，谁都可以看。</li>
+</ul>
+</li>
+<li><strong>原理怎么跑？有什么用？</strong></li>
+<li>当你要转 1 个比特币时，电脑用你的<strong>私钥</strong>对“我把 1 BTC 转给小明”这段话做一次数学运算，生成一个<strong>数字签名</strong>；</li>
+<li>别人拿到你的<strong>公钥</strong> + 原文 + 数字签名，算一下就能 100% 确认两件事：① 这句话确实是拥有私钥的你签的（防冒充）；② 原文里的“1 BTC”没被人中途改成“100 BTC”（防篡改）；</li>
+<li><strong>关键安全性</strong>：从私钥可以瞬间算出公钥，但<strong>拿着公钥和签名，用全世界最快的超级计算机算到宇宙毁灭也反推不出你的私钥</strong>！</li>
+<li><strong>和普通“账号密码登录”的区别</strong>：</li>
+<li>微信/淘宝登录是把密码发给服务器，让服务器核对“你是不是本人”；</li>
+<li>区块链里没有登录服务器，你的私钥压根<strong>不离开你自己的手机/电脑</strong>，你只把“签名结果”发出去，全网任何人拿公钥自己验证就行。</li>
+</ul>
+<hr>
+<h2 id="p2-s3">P14 · 逻辑 02：双花是原问题，本质是排序</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：现金不怕双花，因为一张 100 块物理上不可能同时交到两个人手里；数字文件可以无限复制，所以只能靠<strong>全网排一个死顺序</strong>，排第 1 的算数，排第 2 的作废。</li>
+<li><strong>生活例子</strong>：热门演唱会最后 1 张票，100 个人同一秒点抢票。系统按毫秒排成一个队列，第 1 号买走，第 2~100 号全部提示“已售罄”。</li>
+</ul>
+<h3>二、计算机科班视角（把图里 4 个硬名词全讲透！）</h3>
+<p>图底部一口气扔了 4 个术语：<code>时间戳</code>、<code>最长链</code>、<code>分叉与终局性</code>、<code>MEV</code>，小白一个个搞懂：</p>
+<ol>
+<li><strong>区块链本质 = 分布式、防篡改的数据库 WAL 日志</strong>
+   - 前面讲过，MySQL 有个按顺序记流水的草稿本（WAL），每条记录有个递增序号（叫 LSN）。区块链把一捆交易打包成一个“区块”，按编号 <code>#1 -&gt; #2 -&gt; #3</code> 串成一条链，本质就是<strong>全网共享的全局排队流水号</strong>。</li>
+<li><strong>什么是“分叉（Fork）”？</strong>
+   - 原理：因为网速有延迟，北京的矿工和纽约的矿工可能在同一秒都算出了合法的 <code>#100</code> 号区块，各自往外广播。短时间内，亚洲电脑认北京的 <code>#100</code>，美洲电脑认纽约的 <code>#100</code>——一条链临时劈成了 Y 字形的两条分支，这就叫<strong>意外分叉</strong>。
+   - 怎么解决？<strong>最长链原则</strong>：大家继续往后挖，哪条分支先长出 <code>#101</code>、<code>#102</code> 变成更长的链，全网就统一认长的那条，短的那条作废扔掉。</li>
+<li><strong>什么是“终局性（Finality）”？</strong>
+   - <strong>是什么</strong>：一笔交易写进去之后，<strong>“彻底焊死、再也不会被推翻反悔”的确定程度</strong>。
+   - <strong>两种区别</strong>：<ul>
+<li><strong>概率性终局性（如比特币）</strong>：因为可能意外分叉，刚入块时还有极小概率被另一条更长的分叉链覆盖；等后面又连着长出 6 个新块（约 1 小时），被推翻的概率小到几乎为 0，才算稳妥。</li>
+<li><strong>确定性终局性（如联盟链 PBFT）</strong>：大家投票过三分之二才出块，一旦出块瞬间焊死，<strong>永远不会分叉回滚</strong>，体验就像银行转账立刻到账。</li>
+</ul>
+</li>
+<li><strong>什么是“MEV（最大可提取价值）”？</strong>
+   - <strong>是什么</strong>：既然出块节点有权决定“这个区块里哪笔交易排第 1、哪笔排第 2”，那它就能利用“排序特权”偷偷插队赚钱！
+   - <strong>生活例子</strong>：证券营业部柜员看到土豪刚递进一张“花 1 亿狂买某股票”的大单，柜员趁着还没把土豪的单子输进电脑，先自己买 100 万排在土豪前面，等土豪大单把股价买涨了，柜员立刻排在土豪后面高价卖掉套现——这就是 <strong>“三明治插队攻击”</strong>，属于排序权带来的副产品。</li>
+</ol>
+<hr>
+<h2 id="p2-s4">P15 · 逻辑 03：信任不会消失，只会迁移</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：别被“区块链不需要信任”骗了！<strong>信任像能量一样守恒，不会凭空消失，只是换了寄托对象</strong>——你不再信银行行长，改成信数学公式、写代码的人、大多数节点不串通、以及你自己不丢密码。</li>
+<li><strong>生活例子</strong>：你不信任宿管阿姨帮保管贵重物品，自己买了个指纹保险箱锁在床底。你不用信阿姨了，但你必须信任：<strong>指纹锁芯片没漏洞（代码）、室友不会撬箱子（共识/环境）、你自己别把备用钥匙弄丢（密钥保管）</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（信息安全里的“木桶短板 / 可信计算基 TCB”）</h3>
+<ul>
+<li><strong>什么是攻击面（Attack Surface）与木桶效应？</strong></li>
+<li>在计算机安全里，黑客永远不会傻傻去撞你最坚固的那堵墙（比如硬暴力破解 256 位哈希），而是专挑整个系统里<strong>最弱的那个环节下手</strong>。</li>
+<li><strong>逐一拆解图里 6 个薄弱环节的原理</strong>：
+  1. <strong>密码学原语 -&gt; 量子计算威胁</strong>：现在椭圆曲线签名靠的是“普通电脑算离散对数要几亿年”，但未来成熟的量子计算机用 <strong>Shor 算法</strong> 能把它从指数时间降成多项式时间直接破解（所以密码学界正在研究抗量子算法）。
+  2. <strong>共识参与者 -&gt; 51% 攻击</strong>：如果坏人联合掌握超过一半的算力或投票权，就能伪造一条更长的假链把之前的交易推翻重来（双花）。
+  3. <strong>代码 -&gt; The DAO 漏洞</strong>：数学算法无懈可击，但程序员写智能合约时少写了一行安全检查，钱一样被黑客合法提空。
+  4. <strong>数据来源 -&gt; 预言机（Oracle）操纵</strong>：区块链是个封闭的盒子，它自己不知道“今天北京下没下雨”或“苹果股价多少钱”，必须靠一个叫<strong>预言机</strong>的外部接口把现实数据喂进链里。如果喂假数据，合约就会按假数据自动执行错误赔偿。
+  5. <strong>治理 -&gt; 硬分叉</strong>：代码怎么升级、出大事要不要回滚，背后还是人在开会吵架，谈不拢就一拍两散分成两条链。
+  6. <strong>密钥保管 -&gt; FTX 崩盘</strong>：很多人嫌自己管私钥麻烦，把币全存进交易所。结果交易所自己就是个中心化数据库，老板拿用户的钱去赌博赔光了——<strong>绕了一大圈，又回到了信任黑箱中介的老路</strong>。</li>
+</ul>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    T[&quot;不再信任传统银行&quot;] --&gt; M1[&quot;1. 密码学算法\n风险: 未来量子计算破解&quot;]
+    T --&gt; M2[&quot;2. 记账节点多数\n风险: 超过51%合谋篡改&quot;]
+    T --&gt; M3[&quot;3. 智能合约代码\n风险: 程序员写错Bug被黑客钻空子&quot;]
+    T --&gt; M4[&quot;4. 外部数据源(预言机)\n风险: 现实世界喂假数据&quot;]
+    T --&gt; M5[&quot;5. 社区治理\n风险: 意见不合分裂硬分叉&quot;]
+    T --&gt; M6[&quot;6. 私钥保管\n风险: 自己弄丢或托管给黑心交易所&quot;]</div></div>
+<hr>
+<h2 id="p2-s5">P16 · 逻辑 04：验证比生成便宜（Don't trust, verify）</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：为什么普通笔记本甚至手机也能独立查账、不用盲听大服务器瞎说？因为区块链选的密码学工具都有一个共同特点——<strong>“做题/造假难如登天，批改作业只需 1 秒”</strong>。</li>
+<li><strong>生活例子</strong>：让你拼一幅 5000 片的纯色拼图（生成）可能要拼一周；但你拼完拿给我验收（验证），我扫一眼只要 3 秒就知道拼得对不对。</li>
+</ul>
+<h3>二、计算机科班视角（小白彻底搞懂：时间复杂度 + 哈希 + Merkle 树 + 零知识证明！）</h3>
+<h4>1. 先用人话懂什么是“时间复杂度 $O(\cdot)$”？</h4>
+<ul>
+<li><strong>是什么</strong>：算法里用来衡量 <strong>“数据量 $N$ 变大时，电脑干活步数涨得有多快”</strong> 的尺子。</li>
+<li><strong>直观感受（假设有 $N = 1,000,000$ 笔交易）</strong>：</li>
+<li><strong>$O(1)$（常数级）</strong>：不管有 10 笔还是 100 万笔交易，永远只需算 <strong>1 步</strong>（最快！）；</li>
+<li><strong>$O(\log_2 N)$（对数级）</strong>：每次把范围砍一半（像查字典翻中间页），100 万笔只需算 <strong>约 20 步</strong>（极快！）；</li>
+<li><strong>$O(N)$（线性级）</strong>：老老实实从第 1 笔扫到最后 1 笔，要算 <strong>100 万步</strong>；</li>
+<li><strong>$O(2^k)$（指数级）</strong>：每多 1 位难度计算量翻一倍，$2^{256}$ 比全宇宙原子总数还多，<strong>人类算到灭绝也算不完</strong>！</li>
+</ul>
+<h4>2. 逐个拆解图里 5 个核心工具到底是什么、怎么工作：</h4>
+<ol>
+<li><strong>哈希函数（如 SHA-256、BLAKE3）</strong>
+   - <strong>是什么</strong>：一台<strong>数字榨汁机</strong>。不管你扔进去 1 个字还是一部 10GB 电影，它瞬间榨出一串固定长度（256 位 = 32 字节）的乱码指纹。
+   - <strong>原理与特性</strong>：① <strong>单向性</strong>：把苹果榨成汁只要 1 秒（正向极快），但给你一杯果汁，你绝对还原不出原来的苹果（反推复杂度 $O(2^{256})$）；② <strong>雪崩效应</strong>：原文哪怕只多打了一个空格，榨出来的 256 位指纹会面目全非。</li>
+<li><strong>数字签名（私钥签、公钥验）</strong>
+   - 没私钥想伪造签名堪比登天；但任何人拿公钥验真假只要 $O(1)$（毫秒级单次数学检验）。</li>
+<li><strong>工作量证明（PoW）</strong>
+   - <strong>原理</strong>：规定出块矿工必须不断换一个随机数 <code>nonce</code>，拼在区块后面算哈希，直到算出的结果<strong>开头恰好有比如 20 个连续的 0</strong>。因为哈希结果完全随机，只能靠矿机疯狂盲猜（期望试 $2^k$ 次，极其费电）；但猜出来之后，别人把你给的 <code>nonce</code> 代进去算 <strong>1 次哈希（$O(1)$）</strong> 就能当场验证你是不是真干了活！</li>
+<li><strong>Merkle 树（默克尔树，图右侧二叉树）——408 数据结构神级应用！</strong>
+   - <strong>是什么</strong>：一棵 <strong>“自底向上层层算哈希”的完全二叉树</strong>。
+   - <strong>它有什么用？为什么不把所有交易直接拼在一起算一个大哈希？</strong><ul>
+<li>对比区别：假设一个区块里有 100 万笔交易，你用手机轻钱包（存不下全部 100 万笔交易）只想确认 <strong>“我那笔转给小红的 <code>Tx3</code> 在不在这个区块里”</strong>：</li>
+<li>如果只是<strong>普通拼接哈希</strong>：你必须把另外 999,999 笔交易全下载到手机里（几百 MB 流量）才能重算验证，复杂度 $O(N)$；</li>
+<li>用 <strong>Merkle 树</strong>（看 PPT 右图）：要证明 <code>Tx3</code> 在树里且没被改，全节点只需要把 <code>Tx3</code> 的 <strong>“沿途兄弟节点哈希”</strong>（右图里只要发 <code>H4</code> 和 <code>H12</code> 这 2 个小哈希！）发给你。你自己算 <code>Hash(Tx3)=H3</code> -&gt; 拼上 <code>H4</code> 算出 <code>H34</code> -&gt; 再拼上 <code>H12</code> 算出树根 <code>Root</code>，只要和你手机里存的区块头树根一模一样，就 100% 证实 <code>Tx3</code> 在里面！</li>
+<li><strong>惊人效果</strong>：100 万笔交易，二叉树只有 20 层（$\log_2 10^6 \approx 20$），手机只需下载 <strong>20 个哈希（总共不到 1KB！）</strong> 就能数学级验真，从 $O(N)$ 降维成 <strong>$O(\log N)$</strong>！</li>
+</ul>
+</li>
+<li><strong>零知识证明（ZKP, Zero-Knowledge Proof）</strong>
+   - <strong>是什么</strong>：<strong>“不告诉你秘密本身，却能让你 100% 相信我真的知道这个秘密”</strong> 的密码学魔术。
+   - <strong>生活例子</strong>：你有个色盲朋友不相信你手里红绿两颗球颜色不同。你让他把两球背到身后，随机决定换不换手再拿出来让你猜他换没换。如果你真能分辨红绿，连猜 20 次全对（蒙对概率只有 $1/2^{20}$，不到百万分之一），他就信了——而且全程你甚至没告诉他哪颗是红哪颗是绿！
+   - <strong>特点</strong>：生成数学证明的过程算力很贵（几秒钟），但别人验证证明只要几毫秒（$O(1)$），而且<strong>零隐私泄露</strong>。</li>
+</ol>
+<hr>
+<h2 id="p2-s6">P17 · 逻辑 05：开放网络靠激励，许可网络靠身份</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：</li>
+<li><strong>公链（匿名随便进）</strong>：不敢按“1 个账号 1 票”投票，因为黑客 1 秒能开 100 万个假账号把投票刷爆（女巫攻击）；所以必须按“谁烧的电多/押的钱多”算票数，同时发原生币当工资；</li>
+<li><strong>联盟链/私有许可链（实名邀请才能进）</strong>：进门先验明正身签合同，谁敢捣乱直接踢出去甚至起诉，所以<strong>根本不需要发币（链币分离）</strong>！</li>
+<li><strong>生活例子</strong>：</li>
+<li>网上匿名投票选“最佳歌手”，不设手机实名限制肯定全是刷票水军；</li>
+<li>你们班 30 个同学实名举手表决秋游去哪，根本不需要班长先发行 3000 枚“班级币”才能举手。</li>
+</ul>
+<h3>二、计算机科班视角（网络女巫攻击 + 博弈论）</h3>
+<h4>1. 什么是“女巫攻击（Sybil Attack）”？</h4>
+<ul>
+<li><strong>名字来源</strong>：出自电影《Sybil》，主角有 16 种多重人格。</li>
+<li><strong>计算机网络原理</strong>：在开放的互联网上，生成一个新的公私钥账号只需要几微秒，<strong>边际成本几乎为 0</strong>。如果系统规定“1 个节点 = 1 票”，黑客用 1 台电脑开 1 万个虚拟线程/账号，就能瞬间霸占全网 99% 的选票，想怎么改账就怎么改账。</li>
+<li><strong>两种破解思路的区别</strong>：</li>
+<li><strong>公链解法（提高物理/经济成本）</strong>：把投票权和稀缺的外部资源绑定——要么拼硬件算力电费（PoW），要么拼真金白银质押（PoS），让你开 1 万个空壳小号也没用（没算力/没押金 = 0 票）。而为了让好人愿意花电费买矿机维护安全，就必须用<strong>原生代币奖励</strong>作为“安全预算”。</li>
+<li><strong>联盟链/许可链解法（CA 身份准入）</strong>：借用互联网早就成熟的 <strong>PKI / 数字证书（CA）机制</strong>（就像你访问银行网页浏览器认 HTTPS 证书一样），没拿到联盟签发的身份证书，连网络门都进不来，直接从根上消灭水军。</li>
+</ul>
+<h4>2. 右下角“自私挖矿”是什么？</h4>
+<ul>
+<li>博弈论学者发现：公链的发币激励并非绝对完美。如果某个大矿池算力超过约 $1/3$，它挖到新块后<strong>故意藏起来不广播</strong>，偷偷在后面再挖一个，等老实矿工刚费劲挖出一个块时，它立刻甩出藏好的 2 个长链块把老实人的块作废掉——这种耍心眼的策略叫<strong>自私挖矿</strong>，证明了算力过于集中会破坏公链的激励相容。</li>
+</ul>
+<hr>
+<h2 id="p2-s7">P18 · 逻辑 06：没有免费午餐，一切设计都是权衡</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：世界上没有“又快、又绝对安全、又完全去中心化、又完全保密、出错了还能随时帮你撤回”的完美区块链。<strong>选了一头，就必须接受另一头的代价</strong>。</li>
+<li><strong>回答右侧 Check 题</strong>：</li>
+<li>“转错地址，比特币能撤回吗？”——<strong>不能</strong>！哪怕转错 1 个亿也没客服帮你退，这是极致“不可篡改”付出的代价。</li>
+<li>“银行联盟链呢？”——<strong>可以</strong>！银行间身份已知、有法律协议，查明误操作后可以经共识发一笔冲正交易退回，用一点去中心化换来了现实金融最需要的<strong>可纠错性</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（分布式系统里的权衡思维）</h3>
+<p>在 408 / 分布式数据库里，最著名的铁律叫 <strong>CAP 定理</strong>（网络一旦断开分区 P，你只能在“数据强一致 C”和“随时能读写可用 A”之间二选一）；区块链把这种工程权衡展开成了 4 对经典跷跷板：</p>
+<ol>
+<li><strong>不可能三角（去中心化 / 安全 / 可扩展性）</strong>：
+   - 想提高速度（可扩展性），把每个区块容量从 1MB 放大到 1GB、1 秒出 1 块？那每秒要吞吐 1GB 流量，普通人家里宽带和电脑根本跑不动全节点，最后只有几家大机房跑得动 -&gt; <strong>去中心化死了</strong>！</li>
+<li><strong>透明 $\leftrightarrow$ 隐私</strong>：
+   - 账本越公开透明，越容易让全网人人查账防双花；但企业商业报价、个人隐私照片绝不能公开裸奔 -&gt; 要隐私就得引入加密隔离或零知识证明，计算复杂度和开发难度随之上升。</li>
+<li><strong>不可篡改 $\leftrightarrow$ 可纠错</strong>：
+   - 写死永不修改最防抵赖，但一旦写错账或法律要求删除个人隐私（《个保法》删除权）就进退两难 -&gt; 你的记忆私链采用 <strong>&gt;50% 共识墓碑 + 物理擦除密文</strong>，正是站在这根跷跷板最舒服的中间点。</li>
+<li><strong>开放 $\leftrightarrow$ 合规</strong>：
+   - 任何人匿名自由进出，天然和金融反洗钱（KYC 实名制）冲突。</li>
+</ol>
+<hr>
+<h2 id="p2-s8">P19 · 课程地图：六条逻辑 × 五个阶段</h2>
+<h3>小白阅读指南</h3>
+<ul>
+<li>这张表就是整本教材的“目录坐标系”：竖着看是这学期要学的 <strong>5 个模块</strong>，横着看是每个模块背后分别用了上面 <strong>哪几条基本逻辑</strong>。</li>
+<li>后面读到第 1~10 章时，如果被细节绕晕了，随时翻回这张表问自己一句：“我现在看的这个算法，是在帮哪一条逻辑干活？”一下就能抓回主线。</li>
+</ul>
+<hr>
+<h2 id="p2-s9">P20 · 经济学总结：降低验证成本</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：从经济学看，区块链最值钱的作用不是“让坏人变好人”，而是<strong>把“查证一件事是不是真的”的成本，从请律师/公证处花几千块等几天，降到电脑跑 1 毫秒几乎免费</strong>。</li>
+<li><strong>生活例子</strong>：以前公司招人核查应聘者的毕业证，HR 要打电话给学校档案馆核实；如果毕业证签发时带上了学校的密码学数字签名和链上哈希指纹，HR 扫一眼码，电脑本地算一下，<strong>0.01 秒就能 100% 确认这是真证且没 P 过图</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（离线验证的计算优势）</h3>
+<ul>
+<li><strong>为什么说边际验证成本趋近于 0？</strong></li>
+<li>传统核验是 <strong>联机人工/跨系统查询</strong>：每查一次都要走网络请求对方服务器（甚至人工翻档案），耗时且依赖对方服务器在线；</li>
+<li>区块链密码学核验是 <strong>本地纯 CPU 计算</strong>：只要你本地有一份可信的“信任锚”（比如区块头里的 Merkle 根、学校的公钥），后面不管查 1 次还是查 100 万次，每次只需做常数级 $O(1)$ 或对数级 $O(\log N)$ 的本地哈希/验签，<strong>断网也能验、几乎零花销</strong>。</li>
+<li><strong>唯一前提（看图里第 02 条）</strong>：源头数据必须已按规则上链并经共识确认——如果发证的人在源头就故意发假证，查验再快查出来的也是假证。</li>
+</ul><div class="bc-section-divider" id="part-3"><h2>Part 3 · 决策工具、反面教训与监管边界 (P21–P28)</h2></div>
+<blockquote>
+<p><strong>本节导读</strong>：本篇重点讲清三件极具实战价值的事——① 用工程决策树判断什么时候<strong>千万别用区块链</strong>（老实用数据库更快更好）；② 用<strong>函数调用栈</strong>等计算机基础原理看懂历史上最著名的黑客翻车案（The DAO）和商业死局；③ 看清中国 <strong>2026 年最新监管红线</strong> 并给出 P28 课后思考题的完整分析示范。
+</p>
+</blockquote>
+<hr>
+<h2 id="p3-s1">P21 · 判断工具：你真的需要区块链吗？</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：拿到一个软件需求，先别一拍脑门说“咱们上链吧！”——先拿这棵经典决策树（Wüst &amp; Gervais, 2018）过 6 道安检门。<strong>现实中 90% 的场景过完之后结论都是“不需要区块链，用普通数据库更好”</strong>，这不仅不丢人，反而是资深工程师的标志。</li>
+<li><strong>原图小勘误</strong>：原图第 3 个菱形“能用始终在线的可信第三方？”向下的箭头印刷误打成了“能”，按原论文正确逻辑应为 <strong>“不能 / 否”</strong>（能用就直接走右边“不需要区块链”，不能用才继续往下判断）。</li>
+</ul>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
+    Q1{&quot;1. 需要存储共享状态吗?&quot;}
+    Q1 -- 否 --&gt; NO[&quot;不需要区块链\n(普通无状态接口即可)&quot;]
+    Q1 -- 是 --&gt; Q2{&quot;2. 有多个独立写入方吗?&quot;}
+    Q2 -- 否 --&gt; NO2[&quot;不需要区块链\n(单机或云数据库最合适)&quot;]
+    Q2 -- 是 --&gt; Q3{&quot;3. 能使用始终在线的\n可信第三方(TTP)吗?&quot;}
+    Q3 -- 能 --&gt; NO3[&quot;不需要区块链\n(中心化MySQL/平台最高效)&quot;]
+    Q3 -- 不能 --&gt; Q4{&quot;4. 所有写入方身份都已知吗?&quot;}
+    Q4 -- 否 --&gt; PUB[&quot;无许可公链\n(如比特币/以太坊)&quot;]
+    Q4 -- 是 --&gt; Q5{&quot;5. 写入方彼此完全信任吗?&quot;}
+    Q5 -- 是 --&gt; NO4[&quot;不需要区块链\n(普通共享数据库/Git就行)&quot;]
+    Q5 -- 否 --&gt; Q6{&quot;6. 需要向社会公众公开验证吗?&quot;}
+    Q6 -- 是 --&gt; PUBP[&quot;公开许可链\n(公众可读 + 许可方写)&quot;]
+    Q6 -- 否 --&gt; PRIV[&quot;私有许可链 / 联盟链\n(如银行联盟链 / 熟人私链)&quot;]</div></div>
+<h3>二、计算机科班视角（小白必懂：为什么普通数据库 MySQL 往往完胜区块链？）</h3>
+<p>很多小白会问：“既然区块链能防篡改，那为什么不把微信、淘宝、学校选课系统全做成区块链？”把两者底层一对比就秒懂：</p>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">对比维度</th>
+<th style="text-align: left;">普通关系型数据库（MySQL / PostgreSQL）</th>
+<th style="text-align: left;">区块链（分布式账本）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>底层查询结构</strong></td>
+<td style="text-align: left;"><strong>B+ 树索引</strong>（像字典的拼音检字表），1000 万条数据 3 次磁盘 I/O 查到，<strong>支持复杂条件搜索和联表查询</strong></td>
+<td style="text-align: left;">主要是按区块号/哈希串联的<strong>追加日志</strong>，不擅长复杂条件查询（往往还得在外面再套一层普通数据库建索引）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>读写速度</strong></td>
+<td style="text-align: left;">单机轻松上万 QPS（每秒查询/写入次数），毫秒响应</td>
+<td style="text-align: left;">要全网广播、验签、共识排队，吞吐低得多</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>能否改错/删数据</strong></td>
+<td style="text-align: left;"><code>UPDATE</code> / <code>DELETE</code> 随手改，运维方便</td>
+<td style="text-align: left;">只能追加不能随意抹除，改错极麻烦</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>核心优势</strong></td>
+<td style="text-align: left;"><strong>效率之王</strong>（前提是大家信得过管数据库的那家公司）</td>
+<td style="text-align: left;"><strong>防多方扯皮之王</strong>（没有共同信任的中心时才值得付这个性能代价）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>顺便用这棵树检验你的“加密记忆私链”</strong>：
+  1. 存状态？是 -&gt; 2. 多人写入？是（情侣/挚友/家人） -&gt; 3. 能依赖商业第三方 App 吗？<strong>不能</strong>（商业公司会停服跑路、删数据、窥私） -&gt; 4. 写入方身份都已知？是（现实熟人） -&gt; 5. 永远 100% 互信绝不反悔吗？<strong>否</strong>（需要防画饼、防单方面删回忆） -&gt; 6. 给陌生网友公开看吗？<strong>否</strong> -&gt; 精准命中：<strong>私有许可链</strong>！</li>
+</ul>
+<hr>
+<h2 id="p3-s2">P22 · 案例一：沃尔玛芒果溯源</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：沃尔玛用联盟链把追查一盒问题芒果源头的时间从 <strong>6 天 18 小时 26 分压到了 2.2 秒</strong>——但老师在最下面放了一句极清醒的提醒：<strong>这 2.2 秒的功劳，到底有多少是“区块链”的，多少其实只是“把纸质单子换成了统一格式的电子表”？</strong></li>
+<li><strong>生活例子</strong>：以前你们年级统计 500 人的体测成绩，各班交手写纸条，老师翻柜子找一个人的成绩要翻 2 天；后来大家统一按学号填在线表格，按 <code>Ctrl+F</code> 搜一下 1 秒出来——你不能把 <code>Ctrl+F</code> 的功劳全吹成“区块链的魔法”。</li>
+</ul>
+<h3>二、计算机科班视角（数据标准化 + 索引联表 vs 防抵赖存证）</h3>
+<p>把这 2.2 秒背后的技术功劳客观拆成两块：
+1. <strong>“快”（从 6 天变 2.2 秒）靠的是传统计算机技术</strong>：
+   - <strong>数据数字化</strong>：消灭了纸质送货单、传真和人工打电话；
+   - <strong>Schema 统一（数据格式标准化）</strong>：农场、货车、海关、超市以前各用各的编号，现在统一按同一套编码字段录入，数据库直接通过 <code>批次号</code> 索引做关联查询（类似 SQL 的 <code>JOIN</code>），几毫秒就能串出整条链路。
+2. <strong>“防赖账”靠的才是联盟链</strong>：
+   - 农场、物流公司和超市是互相独立的商业主体，出食品安全事故时容易互相甩锅（“我发货时是好的，肯定是你运输车空调坏了！”）。
+   - 联盟链让每个环节交接时用自己的私钥签字盖章上链，<strong>事后谁也别想偷偷把后台数据库里自己的发货温度记录改掉</strong>。
+3. <strong>解决不了的死穴（源头造假）</strong>：计算机界有句名言叫 <strong>GIGO（Garbage In, Garbage Out，垃圾进、垃圾出）</strong>——如果黑心农场第一步就把坏芒果贴上好芒果的条码扫进系统，区块链只会无比忠实地把这份假数据永久保存下来。</p>
+<hr>
+<h2 id="p3-s3">P23 · 案例二：跨境支付与贸易金融</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：传统跨国汇款像“寄跨国接力信”，经过一家家代理行层层转手对账，又慢又贵；<strong>多边央行数字货币桥（mBridge）</strong> 让多国央行/银行共用一个账本直接点对点秒结。但别忘了——<strong>传统中心化巨头（SWIFT gpi）也在拼命升级加速！</strong></li>
+<li><strong>生活例子</strong>：新能源车刚出来时拿自己跟 20 年前的老式汽油车比很占优势，但真正上市抢市场时，面对的是同样在不断进化、油耗很低的新一代混动车。做技术评估永远要对比 <strong>“改良后的现有方案”</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（分布式原子结算 + 访问控制 ACL）</h3>
+<ol>
+<li><strong>什么是“原子结算（PvP / DvP）”？</strong>
+   - 跨国换汇最怕“我把人民币转给你了，你突然赖账不给我美元”（这叫对手方违约风险）。
+   - 在传统跨行系统里，两家银行数据库各自独立，很难实现跨库同步提交；而在 mBridge 共享联盟链里，智能合约可以把“扣人民币 + 加美元”打包成一笔<strong>原子事务</strong>——要么两手同时交割成功，要么同时作废，彻底消除违约空窗期。</li>
+<li><strong>底部 Lesson 讲的“访问权限”在计算机里是什么？</strong>
+   - 就是操作系统和数据库里的 <strong>ACL（访问控制列表）</strong> 和 <strong>RBAC（基于角色的访问控制）</strong>：明确写死谁有资格当出块节点、谁能写入交易、哪家监管机构拥有“只读审计权限”，绝不能所有人权限一锅烩。</li>
+</ol>
+<hr>
+<h2 id="p3-s4">P24 · 反面教训：三类失败</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：区块链行业死掉的大项目主要分三类——<strong>代码写出了致命 Bug、经济机制自己算崩了、或者商业上没人愿意配合一起玩</strong>。老师最后点睛：<strong>“多数失败不在技术，而在谁参与、谁付费、谁担责。”</strong></li>
+<li><strong>三类失败 + 1 个对照组的大白话故事</strong>：
+  1. <strong>代码失败（The DAO, 2016）</strong>：以太坊上第一个超级众筹项目，因为程序员把取钱代码顺序写反了，被黑客钻空子连着提走约 360 万 ETH，逼得以太坊硬分叉拆成两条链。
+  2. <strong>机制失败（Terra/Luna, 2022.5）</strong>：号称靠算法稳住 1 美元的稳定币 UST，背后没有真美元做底，全靠发另一种币 Luna 互相托底。一旦大家恐慌挤兑，就像左脚踩右脚上天突然踏空，几天内 400 亿美元归零。
+  3. <strong>商业生态失败（TradeLens 等）</strong>：IBM 和航运巨头马士基建了技术很棒的航运联盟链，但竞争对手船运公司根本不想把自己的核心商业数据放进马士基主导的链里，还要交会员费——没人陪玩，最终关停。
+  4. <strong>对照组（FTX, 2022.11）</strong>：全球第二大加密货币交易所倒闭，但这压根不是区块链技术坏了，而是<strong>交易所把大家托管的私钥和钱握在自己手里，老板偷偷挪用拿去赌博输光了</strong>。</li>
+</ul>
+<h3>二、计算机科班视角（小白彻底看懂：The DAO 重入攻击到底是怎么发生的！）</h3>
+<p><strong>重入攻击（Reentrancy）</strong> 是学习智能合约安全绕不开的第一课，用 408 里的 <strong>“函数调用栈（Call Stack）”</strong> 5 秒就能看透原理：</p>
+<ul>
+<li><strong>程序员原本写的有漏洞的取款代码</strong>：</li>
+</ul>
+<pre><code class="language-text">  函数 取款(用户):
+      第 1 步：查余额 -&gt; 如果 余额[用户] &gt;= 100，继续；
+      第 2 步：给用户转账 100 元；   &lt;-- 问题出在这里！转账会触发对方合约的“收款回调函数”！
+      第 3 步：把 余额[用户] 减掉 100。
+  </code></pre>
+<ul>
+<li><strong>黑客怎么利用函数调用栈掏空金库？</strong></li>
+<li>黑客写了一个恶意收款合约，只要一收到钱（执行到第 2 步），立刻在收款函数里<strong>再调一次 <code>取款()</code></strong>！</li>
+<li>因为程序卡在第 2 步转钱，<strong>第 3 步“扣余额”还没来得及执行</strong>！于是新进来的第 2 次 <code>取款()</code> 去查第 1 步，发现黑客余额居然还是 100！于是又转 100……像俄罗斯套娃一样在函数调用栈里递归循环，直到把金库里的钱全抽干，最后才一层层退出来执行第 3 步！</li>
+<li><strong>怎么修？极其简单！</strong></li>
+<li>把第 2 步和第 3 步<strong>换个顺序</strong>（先在自己账本把余额扣掉，最后再对外转账），这叫 <strong>CEI 模式（Checks-Effects-Interactions：先检查、再改状态、最后交互）</strong>；或者像操作系统保护临界区一样，给函数加一把<strong>互斥锁（防重入锁）</strong>，一次没执行完绝不许二次重入！</li>
+</ul>
+<div class="bc-mermaid-wrap"><div class="mermaid">sequenceDiagram
+    participant Hacker as 黑客恶意合约
+    participant DAO as The DAO 金库合约 (余额=100)
+    Hacker-&gt;&gt;DAO: 第1次调用 取款(100)
+    Note over DAO: 检查余额 &gt;= 100 (通过!)
+    DAO-&gt;&gt;Hacker: 执行第2步: 转出 100 (第3步扣余额还没跑!)
+    Hacker-&gt;&gt;DAO: 收款回调里立刻第2次调用 取款(100)!
+    Note over DAO: 再次检查余额 -&gt; 还没扣, 依然 &gt;= 100 (又通过!)
+    DAO-&gt;&gt;Hacker: 再次转出 100 (金库被递归抽干!)</div></div>
+<hr>
+<h2 id="p3-s5">P25 · 中国境内的监管边界</h2>
+<h3>一、大白话与生活例子</h3>
+<ul>
+<li><strong>一句话</strong>：在中国境内做区块链，记住最核心的分界线——<strong>“技术研发和无币联盟链/工具受鼓励，任何沾染虚拟货币、发币炒作、境内 RWA 代币化的行为一律严打禁止”</strong>。</li>
+<li><strong>最新政策时间点（考试/答辩加分项）</strong>：注意这页 PPT 已经更新到了 <strong>2026 年 2 月 6 日八部门联合发布的《关于进一步防范和处置虚拟货币等相关风险的通知》（银发〔2026〕28 号）</strong>，明确了三条红线：
+  1. 境内对虚拟货币相关业务始终保持禁止立场；
+  2. 境内 RWA（现实世界资产，如房产、股权、收益权）代币化原则上禁止（经主管部门依法同意、依托特定金融基础设施开展的除外）；
+  3. 未经同意，不得在境外发行挂钩人民币的稳定币。</li>
+<li><strong>学习定位</strong>：学比特币和以太坊是为了吃透分布式账本原理与金融风险防控，不是去投机发币；你在国内做本科课程项目或开源私链作品，坚持<strong>无币化、纯工具/存证/协作定位</strong>就完全安全合规。</li>
+</ul>
+<hr>
+<h2 id="p3-s6">P26 · 四个认知误区</h2>
+<h3>小白防踩坑 &amp; 期末论述/辨析题直接背这 4 条！</h3>
+<div class="bc-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">误区（错在哪？）</th>
+<th style="text-align: left;">一句话纠偏（考试得分点）</th>
+<th style="text-align: left;">对应逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>01 去中心化 = 不需要信任</strong></td>
+<td style="text-align: left;">错。信任不会消失，只是从银行转移到了数学算法、合约代码、多数节点、预言机和私钥保管上。</td>
+<td style="text-align: left;">逻辑三</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>02 上链 = 真实</strong></td>
+<td style="text-align: left;">错。区块链只保证“上链之后没被偷改（链上一致）”，既管不住源头造假（GIGO），也不自动拥有法律强制力。</td>
+<td style="text-align: left;">逻辑一</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>03 代码即法律（Code is Law）</strong></td>
+<td style="text-align: left;">错。代码是人写的必然可能有 Bug（如 The DAO）；遇到重大灾难时，社区治理和现实法律才是最终防线。</td>
+<td style="text-align: left;">逻辑三、六</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>04 公链比联盟链高级（或反之）</strong></td>
+<td style="text-align: left;">错。两者没有高下之分，公链偏重开放抗审查，联盟链偏重身份可控、高性能与合规，只是工程权衡不同。</td>
+<td style="text-align: left;">逻辑五、六</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="p3-s7">P27 · 五阶段学习路线</h2>
+<h3>怎么和你的“边学边写 Rust + TS 私链”对齐？</h3>
+<p>这张五级台阶图，正好对应你从零到一写出自己私链的顺序：
+1. <strong>密码学与账本</strong> -&gt; 对应你先写 Rust 区块结构、<code>BLAKE3</code> 哈希和 <code>Ed25519</code> 签名；
+2. <strong>共识与博弈</strong> -&gt; 对应你理解多方顺序一致与防偷拉小号（防女巫稀释票权）；
+3. <strong>智能合约</strong> -&gt; 对应你写 Rust 确定性状态机（时间锁、里程碑、&gt;50% 共识销毁）；
+4. <strong>联盟链与隐私</strong> -&gt; 对应你的熟人许可准入、密钥分层隔离（好友见证人只能看单条约定）；
+5. <strong>金融应用与合规</strong> -&gt; 对应你的纯记账复式心愿账本（不碰真钱、不发币）。</p>
+<hr>
+<h2 id="p3-s8">P28 · 全课总结与思考练习：跨国贸易信用证系统重构</h2>
+<h3>小白也能照着套用的“4 步架构分析模板”</h3>
+<p>如果老师让你写这页的 <strong>《跨国贸易信用证（L/C）系统重构》一页纸作业</strong>（参与方：开证行、议付行、海关、货代），直接按下面 4 步组织就能拿到极高评价：</p>
+<div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
+    Buyer[&quot;进口商(买方)&quot;] --&gt; IB[&quot;开证行\n(开证与最终付款)&quot;]
+    Seller[&quot;出口商(卖方)&quot;] --&gt; NB[&quot;议付行\n(审单垫付)&quot;]
+    Seller --&gt; FF[&quot;货代/船公司\n(签发电子提单)&quot;]
+    FF --&gt; CU[&quot;海关\n(报关放行核验)&quot;]
+    IB &lt;--&gt; Chain[(&quot;多方联盟链共享账本\n(实名准入 + 敏感价格加密隔离)&quot;)]
+    NB &lt;--&gt; Chain
+    FF &lt;--&gt; Chain
+    CU &lt;--&gt; Chain</div></div>
+<ol>
+<li><strong>用决策流程论证是否需要区块链</strong>：
+   - 需要共享信用证与物流状态（是） -&gt; 银行、海关、货代分属不同国家独立写入（是） -&gt; 跨国间没有大家都绝对服从的唯一中心平台（不能依赖单一第三方） -&gt; 四类机构身份全部实名已知（是） -&gt; 各方存在商业利益博弈与司法差异，彼此不完全信任（否） -&gt; 商业单据不能向陌生网友公开（否） -&gt; <strong>结论：适合采用联盟链（私有许可链）</strong>。</li>
+<li><strong>选公链还是联盟链？如何兼顾验证成本与定价隐私</strong>：
+   - <strong>选联盟链</strong>：参与方身份实名可控、采用确定性共识（如 PBFT/Raft）实现秒级终局且无需代币，符合跨境金融监管；
+   - <strong>兼顾验证成本与隐私</strong>：单价、商业折扣等核心机密<strong>不放明文上链</strong>，走点对点加密通道（只给买卖双方和相关银行看），链上只存单据哈希指纹和“已装船/已放行”状态位（进阶可用零知识证明核对金额一致但不露具体价格）。这样任何一方只需毫秒级 $O(1)$ 验签/算哈希即可核验单证真伪，验证成本极低且不泄密。</li>
+<li><strong>信任假设清单与最脆弱一环</strong>：
+   - 信任假设：① 密码学与签名安全；② 多数联盟节点诚实不串通；③ 智能合约审单规则无 Bug；④ CA 机构准入靠谱；⑤ <strong>线下真实集装箱货物与线上录入的电子提单一致</strong>。
+   - <strong>最脆弱一环</strong>：<strong>链下物理世界与链上记录的映射断层（源头造假）+ 商业生态冷启动（参考 TradeLens 教训：各国海关和竞争船企愿不愿意接入并分摊成本）</strong>。哪怕链上防篡改 100% 牢靠，如果货代和卖方串通往集装箱里装砖头却在系统里填“高档芯片”，区块链自身无法发现。</li>
+<li><strong>主动放弃的一个目标</strong>：
+   - <strong>主动放弃“无许可开放性与完全去中心化”</strong>（不允许普通匿名节点自由加入，且遇到欺诈或不可抗力时仍服从现实法律与仲裁机构介入），以此换取<strong>商业机密保护、毫秒级结算效率以及各国监管合规落地</strong>。</li>
+</ol>
+<hr>
+<blockquote>
+<p>🎉 <strong>《第一课：在不信任中建立共识》全部 28 页（小白保姆级 408/DB/算法版）图解完毕！</strong></p>
+</blockquote><div class="bc-section-divider" id="ch0-quiz"><h2>📝 核心逻辑自测与复习（先自测，再展开看答案）</h2></div>
+<p><strong>第 1 题：</strong>判断题：只要使用了区块链，源头录入的假数据也会变成真的吗？</p><details><summary>点击展开参考答案与解析</summary><p>不会。区块链只能保证“上链之后没被偷改（链上一致）”，无法解决源头造假（GIGO，垃圾进垃圾出）。</p></details>
+<p><strong>第 2 题：</strong>架构题：写入方身份都已知、且互相完全信任时，决策树推荐用什么？</p><details><summary>点击展开参考答案与解析</summary><p>不需要区块链，直接用普通共享数据库或 Git 即可，性能更高、运维成本更低。</p></details>
+<p><strong>第 3 题：</strong>逻辑题：为什么公链需要发原生代币，而熟人许可链/联盟链不需要？</p><details><summary>点击展开参考答案与解析</summary><p>开放网络创建身份成本几乎为 0（防女巫攻击），必须靠算力/质押代币抬高作恶成本；许可链靠已知身份与准入机制即可防女巫，“链币分离”自然成立。</p></details>
+        
+<section class="bc-quiz-box" aria-label="本章学习打卡">
+  <div class="bc-quiz-head">
+    <h3>✅ 本章复习进度打卡（自动保存至浏览器）</h3>
+    <div class="bc-lab-row">
+      <span id="bc-quiz-score" style="font-size:.86rem;font-weight:700;color:var(--primary);">0 / 3 已掌握</span>
+      <button type="button" class="bc-btn bc-btn-ghost" id="bc-mark-all-btn">全部标为已掌握</button>
+    </div>
+  </div>
+  <div class="bc-quiz-list">
+    <label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q1"><span>完成第 1 题自测并理解解析</span></label><label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q2"><span>完成第 2 题自测并理解解析</span></label><label class="bc-quiz-item"><input type="checkbox" class="bc-quiz-check" data-qid="q3"><span>完成第 3 题自测并理解解析</span></label>
+  </div>
+</section>
+
+      </article>
+
+      <nav class="bc-pager" aria-label="章节翻页">
+        <a href="../">← 返回区块链课程总览</a>
+        <a href="../ch1/">下一章：第 1 章 · 绪论 →</a>
+      </nav>
+      <p class="bc-footer-note">本页精炼自本科《区块链导论》学习笔记，不含原版课件截图；公式与流程图全部由博客本地资源离线渲染。</p>
+    </main>
+  </div>
+
+  <script defer src="../../katex/katex.min.js"></script>
+  <script defer src="../../katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../mermaid/mermaid.min.js"></script>
+  <script defer src="../bc-study.js"></script>
+</body>
+</html>
