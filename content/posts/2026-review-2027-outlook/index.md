@@ -3,7 +3,7 @@ title: "2026 回顾与 2027 展望"
 date: 2026-12-27T19:59:39+08:00
 weight: 0
 pinned: true
-draft: false
+draft: true
 slug: "2026-review-2027-outlook"
 description: "回望来路，落子无悔。"
 ---
