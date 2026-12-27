@@ -1,8 +1,6 @@
 ---
 title: "最近的一些想法"
 date: 2026-11-23T13:30:00+08:00
-weight: 0
-pinned: true
 draft: false
 slug: "roadmap"
 description: "比赛、结课考试、一堆模板，还有关于天赋、规划和 AI 的一些想法"
