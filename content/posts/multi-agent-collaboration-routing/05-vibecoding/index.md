@@ -1,7 +1,7 @@
 ---
 title: "Multi-Agent Collaboration Routing（五）：聊聊 Vibe Coding"
 date: 2026-12-25T20:42:00+08:00
-draft: false
+draft: true
 series: ["multi-agent-collaboration-routing"]
 description: "从不会写到会指挥 AI，聊聊 Vibe Coding 的实际流程、好用之处和容易踩的坑。"
 ---
