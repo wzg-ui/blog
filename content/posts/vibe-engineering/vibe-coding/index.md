@@ -1,7 +1,7 @@
 ---
 title: "Vibe Coding：从自然语言到软件工程"
 date: 2026-12-25T20:42:00+08:00
-draft: false
+draft: true
 series: ["vibe-engineering"]
 description: "从 Agent、上下文工程到自动化验收，聊聊如何把 AI 真正接入软件开发流程。"
 ---
