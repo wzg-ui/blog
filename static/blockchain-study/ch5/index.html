@@ -88,21 +88,25 @@
 </blockquote>
 <hr>
 <h2 id="p1-s1">P01 · 章节封面：智能合约——区块链的重要工具</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：本章正式开启区块链 2.0 的核心引擎——<strong>智能合约（Smart Contract）</strong>，看区块链如何从“只能转账的数字账本”进化为“能自动跑程序的去中心化计算平台”。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s2">P02 · 本章知识目录</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：全章共 4 大板块，本篇覆盖前两块（<strong>5.1 智能合约的发展</strong>、<strong>5.2 智能合约工作原理</strong>），下一篇接力后两块（<strong>5.3 虚拟机</strong>、<strong>5.4 智能合约的应用</strong>）。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s3">P03 · 5.1 智能合约的发展（节标题）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：进入第一小节，先搞清楚“智能合约”并不是有了以太坊才冒出来的热词，而是早在 1994 年就被密码学家构想出的规则自动化蓝图。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s4">P04 · 智能合约的定义与尼克·萨博四大设计目标</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -146,6 +150,7 @@
 </div>
 <hr>
 <h2 id="p1-s5">P05 · 智能合约的发展历程（1994 → 2014）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -170,11 +175,13 @@
 </div>
 <hr>
 <h2 id="p1-s6">P06 · 5.2 智能合约工作原理（节标题）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：本节是全章最硬核的计算机系统部分——从账户结构、MPT 树、世界状态机一路拆到交易字段与 Gas 结算，彻底揭开“区块链到底怎么跑代码”的底层黑盒。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s7">P07 · 账户结构与四个核心字段</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -230,6 +237,7 @@
 <p>在“Rust + TS 加密记忆私链”中，如果从单纯存证扩展到账户体系，每个用户地址同样需要维护单调递增的 <code>nonce</code> 防重放，以及类似 <code>Account</code> 结构体来做状态持久化。</p>
 <hr>
 <h2 id="p1-s8">P08 · 账户模型细节与两类账户（EOA vs CA）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -271,6 +279,7 @@
 </div>
 <hr>
 <h2 id="p1-s9">P09 · 智能合约状态机与世界状态（MPT 树）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -322,6 +331,7 @@
 <p>在“Rust + TS 加密记忆私链”中，虽然轻量级私链早期可以直接用标准 Merkle 树校验区块内交易列表，但只要需要维护全局状态并支持轻节点状态证明，MPT 或稀疏默克尔树（SMT）就是标准的进阶状态存储方案。</p>
 <hr>
 <h2 id="p1-s10">P10 · 合约触发机制与函数签名匹配</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -356,6 +366,7 @@
 </div>
 <hr>
 <h2 id="p1-s11">P11 · 交易级状态转换函数 $Y$ 与排序一致性难题</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_11.webp" alt="P11 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P11）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -381,6 +392,7 @@
 </div>
 <hr>
 <h2 id="p1-s12">P12 · 区块级状态转换函数 $\Pi$ 与共识机制</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_12.webp" alt="P12 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P12）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -400,6 +412,7 @@
 </div>
 <hr>
 <h2 id="p1-s13">P13 · 函数 $\Pi$ 的内部定义、出块奖励 $\Omega$ 与全网校验闭环</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_13.webp" alt="P13 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P13）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -440,6 +453,7 @@
 <p>在“Rust + TS 加密记忆私链”中，节点在接收并同步新区块时，同样必须独立重新验证区块内所有交易并重算 Merkle 根 / 状态哈希，与区块头严格比对通过后才允许落盘——绝不能只听广播节点的一面之词。</p>
 <hr>
 <h2 id="p1-s14">P14 · 以太坊交易结构（7 大核心字段）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_14.webp" alt="P14 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P14）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -472,6 +486,7 @@
 </div>
 <hr>
 <h2 id="p1-s15">P15 · 智能合约全生命周期：编写、发送与交易池打包</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_15.webp" alt="P15 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P15）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -494,6 +509,7 @@
 </div>
 <hr>
 <h2 id="p1-s16">P16 · 交易执行函数：上链执行前的六道安检门与 $g_0$ 计算</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_16.webp" alt="P16 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P16）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -532,6 +548,7 @@
 </div>
 <hr>
 <h2 id="p1-s17">P17 · 交易类型之一：合约创建类交易</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_17.webp" alt="P17 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P17）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -558,6 +575,7 @@
 </div>
 <hr>
 <h2 id="p2-s1">P18 · 交易类型之二：消息调用类交易</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_18.webp" alt="P18 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P18）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -587,11 +605,13 @@
 <p>在“Rust + TS 加密记忆私链”中，所有写链交易同样遵循“单笔事务原子提交”原则：校验失败的交易绝不能产生半成品状态写入本地存储。</p>
 <hr>
 <h2 id="p2-s2">P19 · 5.3 虚拟机（节标题）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_19.webp" alt="P19 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P19）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：前面反复提到“EVM 执行合约字节码”，这一小节正式打开虚拟机的引擎盖，从操作系统虚拟化讲到区块链专用沙盒 EVM，再展望下一代引擎 eWASM。</p>
 </blockquote>
 <hr>
 <h2 id="p2-s3">P20 · 虚拟机的定义与两大分类（系统级 vs 语言级）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_20.webp" alt="P20 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P20）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -638,6 +658,7 @@
 </div>
 <hr>
 <h2 id="p2-s4">P21 · 以太坊虚拟机（EVM）核心架构与沙盒隔离</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_21.webp" alt="P21 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P21）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -661,6 +682,7 @@
 </div>
 <hr>
 <h2 id="p2-s5">P22 · 以太坊智能合约运行流程图（全网同步与重放）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_22.webp" alt="P22 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P22）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -699,6 +721,7 @@
 <p>在“Rust + TS 加密记忆私链”中，前端 TypeScript 应用与后端 Rust 节点之间的交互，同样是通过 HTTP/JSON-RPC 接口提交交易和查询链上状态，再由节点执行校验后落盘。</p>
 <hr>
 <h2 id="p2-s6">P23 · 图灵完备、停机问题与 Gas 的终极意义</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_23.webp" alt="P23 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P23）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -729,6 +752,7 @@
 </div>
 <hr>
 <h2 id="p2-s7">P24 · 虚拟机演进：从 EVM 到 eWASM（WebAssembly）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_24.webp" alt="P24 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P24）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -785,11 +809,13 @@
 <p>看到表格里的 <strong>Rust</strong> 了吗？在“Rust + TS 加密记忆私链”中，Rust 天然拥有顶级 WebAssembly 工具链（<code>wasm32-unknown-unknown</code> + <code>wasmtime</code>/<code>wasmer</code> 运行时），如果未来想给私链加上可编程智能合约引擎，直接嵌入 WASM 虚拟机就是最贴合 Rust 生态的工业级方案！</p>
 <hr>
 <h2 id="p2-s8">P25 · 5.4 智能合约的应用（节标题）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_25.webp" alt="P25 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P25）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：技术底层全部通关！最后一小节看看智能合约如何走出实验室，从经典的自动售货机隐喻，一路落地到电子合同、DApp 以及金融、物联网、供应链和医药行业。</p>
 </blockquote>
 <hr>
 <h2 id="p2-s9">P26 · 智能合约的经典原型：自动售货机</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_26.webp" alt="P26 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P26）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -807,6 +833,7 @@
 </div>
 <hr>
 <h2 id="p2-s10">P27 · 传统电子合同的演进与信任瓶颈</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_27.webp" alt="P27 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P27）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -825,6 +852,7 @@
 </div>
 <hr>
 <h2 id="p2-s11">P28 · 5.4.1 智能合约在电子合同领域的应用（联盟链 + 公证处）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_28.webp" alt="P28 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P28）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -843,6 +871,7 @@
 </div>
 <hr>
 <h2 id="p2-s12">P29 · DApp（去中心化应用）的概念、四大特征与案例</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_29.webp" alt="P29 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P29）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -868,6 +897,7 @@
 </div>
 <hr>
 <h2 id="p2-s13">P30 · DApp 的工作流程（调用合约 + 订阅事件）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_30.webp" alt="P30 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P30）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -902,6 +932,7 @@
 <p>在“Rust + TS 加密记忆私链”中，TypeScript 前端同样可以通过 WebSocket 订阅 Rust 节点的新区块/交易确认事件，实现界面实时刷新而无需暴力轮询 HTTP 接口。</p>
 <hr>
 <h2 id="p2-s14">P31 · 智能合约的四大延展应用场景</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_31.webp" alt="P31 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P31）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -952,6 +983,7 @@
 </div>
 <hr>
 <h2 id="p2-s15">P32 · 本章结束页</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_32.webp" alt="P32 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P32）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第五章全部 32 页内容圆满完结！赶紧合上笔记做完下面这 4 道高频自测题，把账户状态机、Gas 算账、图灵完备和 DApp 落地彻底焊死在脑子里。</p>
 </blockquote>
@@ -1061,7 +1093,7 @@
         <a href="../ch4/">← 上一章：第 4 章 · 比特币</a>
         <a href="../ch6/">下一章：第 6 章 · 联盟链 →</a>
       </nav>
-      <p class="bc-footer-note">本页精炼自本科《区块链导论》学习笔记，不含原版课件截图；公式与流程图全部由博客本地资源离线渲染。</p>
+      <p class="bc-footer-note">本页精炼自本科《区块链导论》学习笔记，已内嵌本页对应课件原图（WebP 懒加载，受课程密码门保护，点击可放大）；公式与流程图由博客本地资源离线渲染。</p>
     </main>
   </div>
 

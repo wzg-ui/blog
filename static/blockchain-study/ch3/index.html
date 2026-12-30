@@ -127,15 +127,19 @@
 </blockquote>
 <hr>
 <h2 id="p1-s1">P01 · 第三章封面：区块链的分层模型</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
 <p>本章正式从“为什么需要区块链”迈入“区块链内部到底怎么搭出来”的工程架构篇，按自底向上的分层思路逐层拆解。</p>
 <hr>
 <h2 id="p1-s2">P02 · 本章目录：六大模块全景图</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
 <p>全章共 6 个小节：<strong>3.1 系统分层总览</strong> + <strong>3.2 数据层 → 3.3 网络层 → 3.4 共识层 → 3.5 合约层 → 3.6 应用层</strong>，从最底层的硬盘字节一路讲到最顶层的现实落地。</p>
 <hr>
 <h2 id="p1-s3">P03 · 章节过渡：1 区块链的系统分层</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
 <p>本节先借计算机网络里最经典的“分层思想”打个样，解释为什么不能把区块链写成一坨“大泥球代码”。</p>
 <hr>
 <h2 id="p1-s4">P04 · 3.1.1 互联网分层模型（引子：一笔转账背后的问题拆解）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -168,6 +172,7 @@
 </div>
 <hr>
 <h2 id="p1-s5">P05 · 3.1.1 互联网分层模型（OSI 七层与 TCP/IP 四层）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -190,6 +195,7 @@
 </div>
 <hr>
 <h2 id="p1-s6">P06 · 3.1.2 区块链的五层模型（核心总架构）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -219,6 +225,7 @@
 <p>你的私链项目正是这五层模型的精简落地：<strong>数据层</strong>（Rust 定义的区块/记忆条目结构与本地落盘）、<strong>网络/同步层</strong>（节点状态校验）、<strong>应用层</strong>（TS 前端录入与加密检索界面）；由于是个人/小范围私链，可以极大简化共识层和合约层，把精力集中在防篡改存证与隐私加密上。</p>
 <hr>
 <h2 id="p1-s7">P07 · 3.1.2 区块链的五层模型（实战：发送一笔 Token 如何穿越五层）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -243,9 +250,11 @@
 </div>
 <hr>
 <h2 id="p1-s8">P08 · 章节过渡：2 数据层</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
 <p>下面正式进入五层架构的地基——<strong>数据层</strong>，拆解“块怎么装、树怎么算、链怎么连、账怎么记、盘怎么存”。</p>
 <hr>
 <h2 id="p1-s9">P09 · 3.2.1 数据结构（数据层三大组成部分）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -266,6 +275,7 @@
 </div>
 <hr>
 <h2 id="p1-s10">P10 · 3.2.1 数据结构：区块结构与表 3-1 比特币区块解剖</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -292,6 +302,7 @@
 <p>你在 Rust 中定义 <code>struct Block</code> 时，完全可以效仿这种 <strong>“轻量定长 Header + 变长 Body（加密记忆列表）”</strong> 的结构拆分：校验链完整性时只需扫轻量的 Header，真正解密阅读某条记忆时再按需读取 Body。</p>
 <hr>
 <h2 id="p1-s11">P11 · 3.2.1 数据结构：区块结构（课件同页延续/重点复盘）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_11.webp" alt="P11 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P11）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>助教说明</strong>：原 PPT 第 11 页与第 10 页画面与文字完全一致（属于课件制作时的重复过渡页）。我们严格按页码保留原图，并借这一页把 P10 最容易混淆的一点补透。</p>
 </blockquote>
@@ -312,6 +323,7 @@
 </div>
 <hr>
 <h2 id="p1-s12">P12 · 3.2.1 数据结构：区块头解剖（表 3-2 精确 80 字节）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_12.webp" alt="P12 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P12）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -333,6 +345,7 @@
 </div>
 <hr>
 <h2 id="p1-s13">P13 · 3.2.1 数据结构：交易与 Merkle 树（图 3-7 深度拆解）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_13.webp" alt="P13 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P13）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -365,6 +378,7 @@
 </div>
 <hr>
 <h2 id="p1-s14">P14 · 3.2.1 数据结构：区块链的形成、防篡改与分叉（图 3-8）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_14.webp" alt="P14 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P14）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -389,6 +403,7 @@
 </div>
 <hr>
 <h2 id="p1-s15">P15 · 3.2.2 数据模型：UTXO 模型（图 3-9 交易输入输出流）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_15.webp" alt="P15 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P15）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -411,6 +426,7 @@
 </ul>
 <hr>
 <h2 id="p1-s16">P16 · 3.2.2 数据模型：账户模型（以太坊）与 UTXO 终极对比</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_16.webp" alt="P16 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P16）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -475,6 +491,7 @@
 </div>
 <hr>
 <h2 id="p1-s17">P17 · 3.2.3 数据存储（从中心化到全节点磁盘落盘：LevelDB vs MySQL）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_17.webp" alt="P17 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P17）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -500,9 +517,11 @@
 <p>如果你的加密记忆私链包含图片、语音或长文笔记，切忌把几十 MB 的大文件直接塞进区块 JSON 里，否则区块文件会迅速膨胀；标准做法正是本页提到的 <strong>“链下存加密大文件 + 链上区块存 SHA-256/BLAKE3 哈希与加密元数据”</strong>，本地索引则可用轻量的 SQLite 或嵌入式 KV 库（如 <code>sled</code> / <code>rocksdb</code>）实现毫秒级检索。</p>
 <hr>
 <h2 id="p1-s18">P18 · 章节过渡：3 网络层</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_18.webp" alt="P18 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P18）· 点击可放大查看</figcaption></figure>
 <p>数据层的账本结构搭好了，但此刻它只是单机硬盘里的一个文件。怎么让成千上万台互不认识的电脑连成一张网、互相传数据？欢迎来到<strong>网络层</strong>！</p>
 <hr>
 <h2 id="p1-s19">P19 · 3.3 网络层总览与传统中心化模式（C/S 与 B/S）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_19.webp" alt="P19 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P19）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -521,6 +540,7 @@
 </div>
 <hr>
 <h2 id="p1-s20">P20 · 3.3.1 点对点网络（P2P 网络）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_20.webp" alt="P20 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P20）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -543,6 +563,7 @@
 </div>
 <hr>
 <h2 id="p1-s21">P21 · 3.3.1 点对点网络核心技术：分布式哈希表（DHT）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_21.webp" alt="P21 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P21）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -574,6 +595,7 @@
 </div>
 <hr>
 <h2 id="p2-s1">P22 · 3.3.1 点对点网络：哈希表散列与地址冲突实战（图 3-12）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_22.webp" alt="P22 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P22）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -599,6 +621,7 @@
 </div>
 <hr>
 <h2 id="p2-s2">P23 · 3.3.1 点对点网络：Kademlia 协议（以太坊/BT 都在用的 DHT）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_23.webp" alt="P23 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P23）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -624,6 +647,7 @@
 </div>
 <hr>
 <h2 id="p2-s3">P24 · 3.3.2 数据传播和校验：区块传播机制（Gossip 传染与按需拉取）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_24.webp" alt="P24 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P24）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -659,6 +683,7 @@
 </div>
 <hr>
 <h2 id="p2-s4">P25 · 3.3.2 数据传播和校验：全节点 vs 轻节点与比特币 5 项安检清单</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_25.webp" alt="P25 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P25）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -684,9 +709,11 @@
 <p>在你的私链同步或启动自检模块中，也应当编写一份轻量级的 <code>validate_block()</code> 安检清单：检查 <code>prev_hash</code> 连续性、重算区块内加密记忆条目的 Merkle 根、校验写入者签名以及时间戳单调性，避免本地文件意外损坏或被外部脚本篡改。</p>
 <hr>
 <h2 id="p2-s5">P26 · 章节过渡：4 共识层</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_26.webp" alt="P26 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P26）· 点击可放大查看</figcaption></figure>
 <p>如果说数据层是骨架、网络层是血管，那么接下来这一节的<strong>共识层</strong>就是区块链真正的大脑与灵魂——解决“没有皇帝，全网怎么达成一致”的世纪难题！</p>
 <hr>
 <h2 id="p2-s6">P27 · 3.4.1 共识和一致性（核心概念辨析 + 确定性 vs 概率性终局）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_27.webp" alt="P27 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P27）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -711,6 +738,7 @@
 </div>
 <hr>
 <h2 id="p2-s7">P28 · 3.4.2 拜占庭容错 BFT：拜占庭将军问题与表 3-3 叛徒瓦解实算</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_28.webp" alt="P28 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P28）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -736,6 +764,7 @@
 </ul>
 <hr>
 <h2 id="p2-s8">P29 · 3.4.2 拜占庭容错 BFT：映射关系与 PBFT 的诞生</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_29.webp" alt="P29 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P29）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -758,6 +787,7 @@
 </div>
 <hr>
 <h2 id="p2-s9">P30 · 3.4.2 拜占庭容错 BFT：PBFT 三阶段共识、$n \ge 3f+1$ 与 $O(n^2)$ 瓶颈</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_30.webp" alt="P30 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P30）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -821,6 +851,7 @@
 </div>
 <hr>
 <h2 id="p2-s10">P31 · 3.4.3 工作量证明 PoW（概念、原理与三宗优缺点）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_31.webp" alt="P31 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P31）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -844,6 +875,7 @@
 </div>
 <hr>
 <h2 id="p2-s11">P32 · 3.4.3 工作量证明 PoW：比特币挖矿三步曲手把手拆解</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_32.webp" alt="P32 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P32）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -876,6 +908,7 @@ while True:
 </div>
 <hr>
 <h2 id="p2-s12">P33 · 3.4.4 权益证明 PoS 与委托权益证明 DPoS（省电革命与马太效应）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_33.webp" alt="P33 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P33）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -903,6 +936,7 @@ while True:
 </div>
 <hr>
 <h2 id="p2-s13">P34 · 3.4.4 PoS 与 DPoS 架构拓扑对比（图 3-14 深度解读）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_34.webp" alt="P34 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P34）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -929,6 +963,7 @@ while True:
 </div>
 <hr>
 <h2 id="p2-s14">P35 · 3.4.5 其他共识机制（PoA、PoI、PoWeight）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_35.webp" alt="P35 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P35）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -954,9 +989,11 @@ while True:
 <p>对于你个人的“加密记忆私链”，完全不需要跑费电的 PoW 或复杂的 PBFT，最契合的正是本页的 <strong>PoA（单权威/家庭多权威签名出块）</strong> 模式：只有持有你本人私钥的授权节点才能签发新区块，零能耗、毫秒级上链。</p>
 <hr>
 <h2 id="p2-s15">P36 · 章节过渡：5 合约层</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_36.webp" alt="P36 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P36）· 点击可放大查看</figcaption></figure>
 <p>底层的账本存好了（数据层）、网连好了（网络层）、全网意见统一了（共识层）——接下来该让区块链“活”起来，变成一台能自动跑业务代码的机器了！进入<strong>合约层</strong>。</p>
 <hr>
 <h2 id="p2-s16">P37 · 3.5.1 合约层引入（蛋糕模型：为什么合约层是“奶油和樱桃”？）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_37.webp" alt="P37 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P37）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -980,6 +1017,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s1">P38 · 3.5.2 智能合约（区块链 2.0 标志与无中介托管实战）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_38.webp" alt="P38 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P38）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1017,6 +1055,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s2">P39 · 3.5.2 智能合约（经典定义拆解）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_39.webp" alt="P39 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P39）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1034,6 +1073,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s3">P40 · 3.5.3 多重签名（Multi-Sig：$M$-of-$N$ 门限托管）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_40.webp" alt="P40 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P40）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1055,6 +1095,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s4">P41 · 3.5.4 确定性（智能合约为什么绝对禁止 <code>random()</code> 和直接发 HTTP 请求？）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_41.webp" alt="P41 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P41）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1079,6 +1120,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s5">P42 · 3.5.5 脚本语言（比特币的基于堆栈非图灵完备脚本）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_42.webp" alt="P42 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P42）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1104,6 +1146,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s6">P43 · 3.5.6 可终止性（防死循环卡死全网的四大限制策略）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_43.webp" alt="P43 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P43）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1138,9 +1181,11 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s7">P44 · 章节过渡：6 应用层</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_44.webp" alt="P44 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P44）· 点击可放大查看</figcaption></figure>
 <p>前四层（数据、网络、共识、合约）都是程序员眼里的“技术引擎”；现在终于来到最顶层的<strong>应用层</strong>——看看区块链到底在现实世界里能干出哪四类活、又撞上了哪些现实大坑！</p>
 <hr>
 <h2 id="p3-s8">P45 · 3.6.1 应用层总览（四级演进金字塔）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_45.webp" alt="P45 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P45）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1158,6 +1203,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s9">P46 · 3.6.2 分布式账本（无币区块链的存证与可信共享）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_46.webp" alt="P46 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P46）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1178,6 +1224,7 @@ while True:
 <p>你的“加密记忆私链”最精准的课程分类就是本页的 <strong>3.6.2 分布式账本（无币数据存证与可信查询类应用）</strong>——完全不涉及通证炒作，核心价值正是利用链式哈希与本地持久化，给个人重要记忆打上防篡改的时间戳封印。</p>
 <hr>
 <h2 id="p3-s10">P47 · 3.6.2 分布式账本情景案例：莫斯科“积极市民”投票平台</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_47.webp" alt="P47 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P47）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1193,6 +1240,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s11">P48 · 3.6.2 分布式账本应用的四大现实挑战与解法</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_48.webp" alt="P48 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P48）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1219,6 +1267,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s12">P49 · 3.6.3 价值传输网络（支付清算、KYC/AML 与安全攻防）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_49.webp" alt="P49 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P49）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1249,6 +1298,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s13">P50 · 3.6.4 通证激励体系（升级版会员积分与“行为挖矿”）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_50.webp" alt="P50 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P50）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1265,6 +1315,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s14">P51 · 3.6.4 通证激励体系的三大设计挑战（Tokenomics 防崩盘指南）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_51.webp" alt="P51 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P51）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1287,6 +1338,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s15">P52 · 3.6.5 资产数字化（现实资产上链 RWA 的六大特征与风险管控）</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_52.webp" alt="P52 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P52）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1311,6 +1363,7 @@ while True:
 </div>
 <hr>
 <h2 id="p3-s16">P53 · 第三章结束页：谢谢</h2>
+<figure class="bc-slide-fig"><img src="slides/slide_53.webp" alt="P53 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P53）· 点击可放大查看</figcaption></figure>
 <p>恭喜通关《第 3 章 区块链的分层模型》全套 53 页！从最底层的 80 字节区块头一路爬到最顶层的资产数字化，你现在已经拥有了一张完整的区块链全栈系统架构地图。下面来做 4 道高频自测题检验一下掌握程度吧！</p>
 <hr>
 <h2 id="p3-s17">📝 本章高频自测与复习（先自测，再展开看答案）</h2>
@@ -1414,7 +1467,7 @@ while True:
         <a href="../ch2/">← 上一章：第 2 章 · 基础概念</a>
         <a href="../ch4/">下一章：第 4 章 · 比特币 →</a>
       </nav>
-      <p class="bc-footer-note">本页精炼自本科《区块链导论》学习笔记，不含原版课件截图；公式与流程图全部由博客本地资源离线渲染。</p>
+      <p class="bc-footer-note">本页精炼自本科《区块链导论》学习笔记，已内嵌本页对应课件原图（WebP 懒加载，受课程密码门保护，点击可放大）；公式与流程图由博客本地资源离线渲染。</p>
     </main>
   </div>
 

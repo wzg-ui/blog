@@ -722,3 +722,83 @@
     padding: 22px 18px;
   }
 }
+
+/* 课件原图卡片与点击放大灯箱 */
+.bc-slide-fig {
+  margin: 12px 0 18px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.bc-slide-fig img {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  background: #fff;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.bc-slide-fig img:hover {
+  box-shadow: var(--shadow);
+}
+
+.bc-slide-fig figcaption {
+  margin-top: 8px;
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+
+.bc-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 47, 39, .86);
+  backdrop-filter: blur(4px);
+  cursor: zoom-out;
+}
+
+.bc-lightbox.is-open {
+  display: flex;
+}
+
+.bc-lightbox img {
+  max-width: 96vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+  background: #fff;
+  cursor: default;
+}
+
+.bc-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(0, 0, 0, .45);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bc-lightbox-close:hover {
+  background: rgba(0, 0, 0, .75);
+}

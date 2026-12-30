@@ -378,6 +378,41 @@
     });
   }
 
+  // 9. 课件原图点击放大灯箱（支持 Esc / 点空白 / 右上角 × 关闭）
+  function initLightbox() {
+    const imgs = document.querySelectorAll('img[data-bc-lightbox="1"]');
+    if (!imgs.length) return;
+    const overlay = document.createElement("div");
+    overlay.className = "bc-lightbox";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.innerHTML = '<button type="button" class="bc-lightbox-close" aria-label="关闭大图">×</button><img alt="PPT 原图放大预览">';
+    document.body.appendChild(overlay);
+    const bigImg = overlay.querySelector("img");
+    const closeBtn = overlay.querySelector(".bc-lightbox-close");
+
+    function close() {
+      overlay.classList.remove("is-open");
+      bigImg.removeAttribute("src");
+    }
+
+    imgs.forEach((img) => {
+      img.addEventListener("click", () => {
+        bigImg.src = img.currentSrc || img.src;
+        bigImg.alt = img.alt || "PPT 原图";
+        overlay.classList.add("is-open");
+      });
+    });
+
+    closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("is-open")) close();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initKaTeX();
     initMermaid();
@@ -387,5 +422,6 @@
     initMerkleLab();
     initPbftLab();
     initLensSwitch();
+    initLightbox();
   });
 })();
