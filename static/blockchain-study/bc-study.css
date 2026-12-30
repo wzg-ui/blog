@@ -374,6 +374,24 @@
   padding-inline: 16px;
 }
 
+.bc-content details > .bc-details-body {
+  padding: 12px 18px;
+}
+
+.bc-content details > .bc-details-body > *:first-child {
+  margin-top: 0;
+}
+
+.bc-content details > .bc-details-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.bc-content details > .bc-details-body ul,
+.bc-content details > .bc-details-body ol {
+  margin: 6px 0 10px;
+  padding-left: 1.45em;
+}
+
 .bc-content details > p:last-child,
 .bc-content details > ul:last-child {
   padding-bottom: 12px;
