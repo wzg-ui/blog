@@ -322,6 +322,62 @@
     render();
   }
 
+  // 8. 四重视角筛选条（全部 / 大白话 / 计算机技术 / 金融科技 / 模型算法）
+  function initLensSwitch() {
+    const blocks = document.querySelectorAll("[data-bc-lens]");
+    if (blocks.length === 0) return;
+
+    const storageKey = "bc-lens-mode";
+    const modes = [
+      { id: "all", label: "全部视角" },
+      { id: "plain", label: "大白话" },
+      { id: "cs", label: "计算机技术" },
+      { id: "fintech", label: "金融科技" },
+      { id: "algo", label: "模型算法" },
+    ];
+
+    const bar = document.createElement("div");
+    bar.className = "bc-lens-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "学习视角筛选");
+    bar.innerHTML = `<span class="bc-lens-label">视角筛选：</span>` + modes.map((m) =>
+      `<button type="button" class="bc-lens-btn" data-lens="${m.id}">${m.label}</button>`
+    ).join("");
+
+    const hero = document.querySelector(".bc-hero");
+    if (hero && hero.parentNode) {
+      hero.insertAdjacentElement("afterend", bar);
+    } else {
+      const main = document.querySelector(".bc-main");
+      if (main) main.prepend(bar);
+    }
+
+    const buttons = Array.from(bar.querySelectorAll(".bc-lens-btn"));
+
+    function apply(mode) {
+      const valid = modes.some((m) => m.id === mode) ? mode : "all";
+      document.body.dataset.activeLens = valid;
+      buttons.forEach((btn) => {
+        const active = btn.dataset.lens === valid;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      try {
+        localStorage.setItem(storageKey, valid);
+      } catch {}
+    }
+
+    let initial = "all";
+    try {
+      initial = localStorage.getItem(storageKey) || "all";
+    } catch {}
+    apply(initial);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => apply(btn.dataset.lens));
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initKaTeX();
     initMermaid();
@@ -330,5 +386,6 @@
     initHashLab();
     initMerkleLab();
     initPbftLab();
+    initLensSwitch();
   });
 })();

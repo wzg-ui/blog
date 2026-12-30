@@ -103,12 +103,15 @@
 </blockquote>
 <hr>
 <h2 id="p1-s4">P04 · 智能合约的定义与尼克·萨博四大设计目标</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：智能合约根本不是“有人工智能的法律合同”，它就是<strong>一段写死在区块链上、满足 <code>if</code> 条件就自动执行 <code>then</code> 动作、谁也拦不住的死板程序</strong>。</li>
 <li><strong>生活例子</strong>：你和室友打赌“期末高数我考不到 90 分就请你喝一周奶茶”。传统做法是口头承诺，输了可能赖账；智能合约做法是双方提前把 100 块押进一台联网的透明保险箱，约定好“成绩一公布，程序自动读取教务成绩，小于 90 分直接把 100 块吐给室友，大于等于 90 分退回给你”——<strong>不用找辅导员当裁判，谁也没法事后反悔</strong>。</li>
 </ul>
-<h3>二、计算机科班视角（408 + 分布式系统 + 安全小白精讲）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（408 + 分布式系统 + 安全小白精讲）</h3>
 <p>尼克·萨博（Nick Szabo）早在 1994 年提出智能合约的四大设计目标，用软件工程与信息安全视角逐个拆透：</p>
 <ol>
 <li><strong>可观测性（Observability）</strong>
@@ -127,14 +130,31 @@
 </ul>
 </li>
 </ol>
+</div>
+<div class="bc-lens-block" data-bc-lens="fintech">
+<h3>三、金融科技</h3>
+<ul>
+<li><strong>可编程金融</strong>：智能合约把金融合同（清分、质押、清算、期权行权）从纸面条款变为自动执行的代码，大幅降低履约摩擦与对手方违约风险，但一旦存在逻辑漏洞，损失往往不可逆。</li>
+<li><strong>Gas 经济机制</strong>：Gas 费本质是链上计算与存储资源的动态定价机制（按拥堵程度浮动），既防止恶意死循环消耗全网资源，也为验证者提供手续费收入。</li>
+</ul>
+</div>
+<div class="bc-lens-block" data-bc-lens="algo">
+<h3>四、模型算法</h3>
+<ul>
+<li><strong>状态转换与停机问题</strong>：以太坊被建模为交易驱动的确定性状态机 $S_{t+1} = \Upsilon(S_t, T)$，世界状态用 Merkle Patricia Trie（MPT）维护；由于图灵完备语言存在停机问题不可判定性，必须引入 Gas 上限强制保证每次执行在有限步内终止。</li>
+</ul>
+</div>
 <hr>
 <h2 id="p1-s5">P05 · 智能合约的发展历程（1994 → 2014）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：智能合约熬了整整 20 年才真正落地——1994 年只画了图纸，1998 年造了半成品发动机，2008 年比特币做出了能跑简单指令的“计算器”，直到 2014 年以太坊才造出能装任意 App 的“智能手机”。</li>
 <li><strong>生活例子</strong>：就像手机进化史——1994 年是科幻小说里的“随身电脑”设想；2008 年比特币是诺基亚功能机（只能打电话发短信 + 内置贪吃蛇，规则写死）；2014 年以太坊是装了 iOS/Android 的智能手机，谁都能写自己的程序上架运行。</li>
 </ul>
-<h3>二、计算机科班视角（核心辨析：什么是“非图灵完备” vs “图灵完备”？）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（核心辨析：什么是“非图灵完备” vs “图灵完备”？）</h3>
 <p>这一页把 4 个里程碑串成一条技术演进线，最关键的科班分水岭在 <strong>2008 比特币 vs 2014 以太坊</strong>：</p>
 <ol>
 <li><strong>1994 智能合约（Nick Szabo） &amp; 1998 比特金（Bit Gold）</strong>
@@ -147,6 +167,7 @@
    - <strong>突破在哪？</strong> 在区块链底层嵌入了一个<strong>图灵完备虚拟机（EVM）</strong>，允许开发者像写常规软件一样使用条件分支、循环、函数调用和持久化变量。
    - <strong>怎么防死循环？</strong> 既然恢复了循环，就必须引入<strong>按计算步骤收过路费的 Gas 机制</strong>——想跑死循环？先把你的余额烧光，燃料耗尽立刻强行掐断进程！</li>
 </ol>
+</div>
 <hr>
 <h2 id="p1-s6">P06 · 5.2 智能合约工作原理（节标题）</h2>
 <blockquote>
@@ -154,7 +175,8 @@
 </blockquote>
 <hr>
 <h2 id="p1-s7">P07 · 账户结构与四个核心字段</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：比特币记账像兜里揣着一堆不同面额的“现金钞票”（UTXO），每次花钱都要找零；以太坊则直接改成大家最熟悉的<strong>银行活期存折（账户模型）</strong>，每个存折里固定印着 4 栏信息。</li>
 <li><strong>生活例子</strong>：把以太坊想象成一栋超大宿舍楼，每个宿舍门牌号就是地址，门后贴着一张 4 行信息卡：
@@ -163,7 +185,9 @@
   3. <code>storageRoot</code>：如果这间宿舍是“自动小卖部（合约）”，这行记录它货架账本的总校验码；
   4. <code>codeHash</code>：小卖部贴在墙上的营业规则（程序代码）的防伪指纹。</li>
 </ul>
-<h3>二、计算机科班视角（408 数据结构 + 数据库视角拆解 4 个字段）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（408 数据结构 + 数据库视角拆解 4 个字段）</h3>
 <p>在以太坊源码中，每个账户状态（<code>Account State</code>）本质上是一个包含 <strong>4 个字段的结构体（Struct）</strong>，随后经 RLP 序列化存入键值数据库：</p>
 <div class="bc-table-wrap"><table>
 <thead>
@@ -201,18 +225,22 @@
 </tr>
 </tbody>
 </table></div>
+</div>
 <h3>三、私链关联</h3>
 <p>在“Rust + TS 加密记忆私链”中，如果从单纯存证扩展到账户体系，每个用户地址同样需要维护单调递增的 <code>nonce</code> 防重放，以及类似 <code>Account</code> 结构体来做状态持久化。</p>
 <hr>
 <h2 id="p1-s8">P08 · 账户模型细节与两类账户（EOA vs CA）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：以太坊的区块里主要只记录“流水单（交易序列）”，真正的账户余额和合约代码都存在节点本地的后台数据库里；并且以太坊把账户严格分成两种——<strong>“真人手里握着私钥的个人账户（EOA）”</strong> 和 <strong>“没有私钥、靠代码活着的机器人账户（CA）”</strong>。</li>
 <li><strong>生活例子</strong>：</li>
 <li><strong>EOA（外部拥有账户）</strong> = 你本人拿着身份证开的银行卡。你能主动发起转账、能去按自动售货机的按钮；</li>
 <li><strong>CA（合约账户）</strong> = 宿舍楼下的自动售货机。它也有自己的收款账户能存钱，但它<strong>自己没有腿也没有手，永远不能主动发起一笔交易</strong>，必须等某个真人（EOA）投币按键触发它，它才会按照肚子里写好的代码自动干活！</li>
 </ul>
-<h3>二、计算机科班视角（存储架构 + EOA 与 CA 深度对比）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（存储架构 + EOA 与 CA 深度对比）</h3>
 <p>这页有两个极容易被初学者误解的架构真相：</p>
 <ol>
 <li>
@@ -240,9 +268,11 @@
 <ul>
 <li><strong>补充细节</strong>：因为 CA 没有私钥，所以<strong>一切链上活动的“第一推动力”必然来自某个 EOA 签名发出的交易</strong>（CA 可以再去调用另一个 CA，但源头一定是 EOA）。</li>
 </ul>
+</div>
 <hr>
 <h2 id="p1-s9">P09 · 智能合约状态机与世界状态（MPT 树）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：把以太坊上全世界几亿个账户当前的“门牌号 → 账户卡片”全部拍成一张全景快照，就叫<strong>世界状态（World State）</strong>；以太坊用一种叫做 <strong>MPT（默克尔帕特里夏前缀树）</strong> 的神级数据结构把这张全景快照存起来，既能飞快查到某个人余额，又能把整张快照浓缩成一个 32 字节的防伪总指纹塞进区块头。</li>
 <li><strong>生活例子</strong>：想象一本装了 1 亿个手机号码的超级通讯录：</li>
@@ -250,7 +280,9 @@
 <li><strong>前缀树（Trie）</strong> 就像按号码前几位建的分级抽屉：<code>138</code> 抽屉 -&gt; <code>1380</code> 抽屉 -&gt; ...，最多拉开 11 层抽屉就能精准拿到你要的号码；</li>
 <li>再给每个抽屉贴上<strong>哈希封条（Merkle）</strong>，抽屉里只要有 1 个号码的余额变了，只需重新算从这个小抽屉一路到总大柜门上的封条，其他 9999 万个抽屉原封不动！</li>
 </ul>
-<h3>二、计算机科班视角（408 数据结构高能拆解：MPT 到底把哪 3 棵树合体了？）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（408 数据结构高能拆解：MPT 到底把哪 3 棵树合体了？）</h3>
 <p>结合本页右侧经典黄皮书原图，我们彻底把 <strong>MPT（Modified Merkle Patricia Trie）</strong> 拆开讲透：</p>
 <ol>
 <li>
@@ -285,11 +317,13 @@
 </ul>
 </li>
 </ol>
+</div>
 <h3>三、私链关联</h3>
 <p>在“Rust + TS 加密记忆私链”中，虽然轻量级私链早期可以直接用标准 Merkle 树校验区块内交易列表，但只要需要维护全局状态并支持轻节点状态证明，MPT 或稀疏默克尔树（SMT）就是标准的进阶状态存储方案。</p>
 <hr>
 <h2 id="p1-s10">P10 · 合约触发机制与函数签名匹配</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：想让链上某个智能合约干活，你必须广播一笔交易，在信封上写清楚两件事：<strong>① 寄给哪个合约地址（找到哪栋楼）；② 调用它里面的哪个函数、传什么参数（找楼里哪个科室、办什么业务）</strong>。</li>
 <li><strong>生活例子</strong>：你给学校教务处写业务申请信：</li>
@@ -297,7 +331,9 @@
 <li>信纸里的 <code>data</code> = “【选课编号 #0xa9059cbb】学号 2026001，选修《区块链导论》”（函数签名 + 参数值）。</li>
 <li>教务处机器人拆开信，先对照门口的业务编号表找到 <code>0xa9059cbb</code> 对应的处理流程，再把你的学号和课程名代进去自动办完。</li>
 </ul>
-<h3>二、计算机科班视角（编译原理 + ABI 编码底层拆解）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（编译原理 + ABI 编码底层拆解）</h3>
 <p>课件里提到一个关键名词：<strong>函数签名（Function Signature）</strong>。小白经常把它和“数字签名（私钥签名）”搞混，千万注意区分！</p>
 <ol>
 <li><strong>函数签名（Function Signature / Selector）到底是什么？</strong>
@@ -317,9 +353,11 @@
 <li><strong>为什么只取 4 字节而不传完整函数名字符串？</strong>
    - <strong>省钱（省 Gas）且提速</strong>！链上带宽和存储寸土寸金，4 字节能表示 $2^{32} \approx 42.9$ 亿种不同函数，单个合约里几乎不可能撞车，比传几十字节的英文函数名省得多。</li>
 </ol>
+</div>
 <hr>
 <h2 id="p1-s11">P11 · 交易级状态转换函数 $Y$ 与排序一致性难题</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：整个以太坊就是一台巨大的“状态机”——输入“当前全网账本快照 $\sigma_t$”和“一笔新交易 $T_0$”，经过固定的计算规则 $Y$，吐出“下一秒的新账本快照 $\sigma_{t+1}$”。但如果大家收到交易的先后顺序不一样，最后算出的账本就会乱套，所以必须靠<strong>共识机制</strong>给交易排死队！</li>
 <li><strong>生活例子</strong>：你银行卡里原本有 100 块，同一秒发出两笔指令：</li>
@@ -329,7 +367,9 @@
 <li>如果上海服务器先跑 B 再跑 A：给室友转成，买门票因余额只剩 40 块失败！</li>
 <li><strong>两台电脑代码一模一样，只因交易顺序颠倒，最终余额和谁拿到票就彻底分叉了！</strong></li>
 </ul>
-<h3>二、计算机科班视角（408 离散数学/编译原理 + 分布式系统 SMR）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（408 离散数学/编译原理 + 分布式系统 SMR）</h3>
 <ol>
 <li><strong>什么是“确定性状态机（Deterministic State Machine）”？</strong>
    - 数学公式 $\sigma_{t+1} \equiv Y(\sigma_t, T_0)$ 定义了一个<strong>纯确定性映射</strong>：只要起点状态 $\sigma_t$ 相同、输入交易 $T_0$ 相同，无论在 Windows 电脑、Linux 服务器还是树莓派上运行函数 $Y$，结果 $\sigma_{t+1}$ 必须 <strong>100% 逐比特完全一致</strong>（不允许调用 <code>Math.random()</code> 或读取本机系统时钟 <code>Date.now()</code> 这类非确定性因素！）。</li>
@@ -338,14 +378,18 @@
      &gt; <strong>如果所有节点从相同的初始状态（创世块 $\sigma_0$）出发，按照完全相同的全局顺序执行相同的确定性操作序列（$T_0, T_1, T_2, \dots$），那么所有节点最终必然停在完全相同的状态！</strong>
    - 计算机网络由于物理光速和路由跳数，广播数据包必然乱序到达（网络异步性）。<strong>共识机制（PoW / PoS）的本质，就是强行把乱序的交易打包排成一个全网唯一的线性顺序</strong>，这直接呼应了《第一课》逻辑 02“双花即排序”。</li>
 </ol>
+</div>
 <hr>
 <h2 id="p1-s12">P12 · 区块级状态转换函数 $\Pi$ 与共识机制</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：现实中交易太多，不可能每来 1 笔交易就让全世界开会投票排一次序，那样慢死；所以以太坊把几百笔交易打包成一个“批次快递箱（区块 $B$）”，一次性把整箱交易按顺序全跑完，从挖矿前的旧状态 $\sigma_t$ 一步跨到打包后的新状态 $\sigma_B$。</li>
 <li><strong>生活例子</strong>：快递站不会每收到 1 个包裹就发一辆大货车跑高速，而是装满一整车（一个区块 $B$），给车里的包裹编好 1~200 号顺序，统一发车并更新仓库总库存表（区块级状态转换 $\Pi$）。</li>
 </ul>
-<h3>二、计算机科班视角（批处理思想 + PoW 到 PoS 演进）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（批处理思想 + PoW 到 PoS 演进）</h3>
 <ol>
 <li><strong>为什么要做“区块级批处理（Batching）”？</strong>
    - <strong>网络与共识开销摊销</strong>：在分布式网络里，全网达成一次共识（广播、验签、出块）成本很高。如果 1 笔交易共识一次，TPS（每秒交易数）极低；把成百上千笔交易打包进区块 $B \equiv (\dots, [T_0, T_1, \dots], \dots)$ 再执行 $\sigma_B \equiv \Pi(\sigma_t, B)$，就能把一次共识的通信成本均摊到几百笔交易上（类似于操作系统的<strong>磁盘 I/O 缓冲批写</strong>和数据库的 <strong>Group Commit 组提交</strong>）。</li>
@@ -353,14 +397,18 @@
    - 课件提到以太坊 1.0 用 PoW（拼算力抢出块权），以太坊 2.0（2022 年 The Merge 已正式完成切换）改用 PoS（拼质押 ETH 选出块者）。
    - 无论底层换什么共识算法，对上层智能合约状态机来说，<strong>接口完全不变</strong>：共识层只负责敲定“高度 $n$ 上到底认哪一个区块 $B_n$”，执行层只管老老实实把 $B_n$ 喂给 $\Pi$ 函数推进世界状态。这种<strong>共识层与执行层解耦</strong>正是典型的软件工程分层设计。</li>
 </ol>
+</div>
 <hr>
 <h2 id="p1-s13">P13 · 函数 $\Pi$ 的内部定义、出块奖励 $\Omega$ 与全网校验闭环</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：打包完一整箱交易还不算完，系统最后还要顺手给辛辛苦苦打包的出块节点发一份“工资（函数 $\Omega$）”，然后把最新全网账本的总防伪指纹（<code>stateRoot</code>）盖在区块头上广而告之；其他节点收到区块后，自己重新算一遍，<strong>只有自己算出的指纹和区块头上的指纹分毫不差，才肯把新账本写进自己硬盘</strong>！</li>
 <li><strong>生活例子</strong>：班长（出块节点）收齐 50 份班费收支单，自己在草稿纸上从头算到尾，再加上自己跑腿补贴 5 元（$\Omega$），算出最终班费总账校验码 <code>0x9f3a...</code> 写在封面发到班群。全班同学（其他验证节点）不会盲信班长，每人自己拿 50 张单子重新算一遍，核对校验码也是 <code>0x9f3a...</code>，才放心地把新余额抄进各自的记账本；如果班长偷偷多给自己加了 500 块补贴，大家算出的校验码对不上，当场拒收作废！</li>
 </ul>
-<h3>二、计算机科班视角（公式拆解 + 对比比特币 Coinbase + 状态根校验）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（公式拆解 + 对比比特币 Coinbase + 状态根校验）</h3>
 <p>把课件里的核心公式拆开看，每一层括号都非常清晰：</p>
 <div class="bc-math-block">$$\Pi(\sigma_t, B) \equiv \Omega\Big(B,\; Y\big(Y(\sigma_t, T_0), T_1\big)\dots\Big)$$</div>
 <ol>
@@ -387,11 +435,13 @@
    - <strong>比特币</strong>：没有账户余额概念，出块矿工必须在区块第一条亲自塞一笔特殊的<strong>铸币交易（Coinbase Transaction）</strong>，给自己凭空造出一张新的 UTXO 钞票。
    - <strong>以太坊</strong>：<strong>没有铸币交易！</strong> 出块奖励是由协议层的 $\Omega$ 函数在跑完区块内所有交易后，直接修改状态机里矿工地址的 <code>balance</code> 字段实现的。</li>
 </ol>
+</div>
 <h3>三、私链关联</h3>
 <p>在“Rust + TS 加密记忆私链”中，节点在接收并同步新区块时，同样必须独立重新验证区块内所有交易并重算 Merkle 根 / 状态哈希，与区块头严格比对通过后才允许落盘——绝不能只听广播节点的一面之词。</p>
 <hr>
 <h2 id="p1-s14">P14 · 以太坊交易结构（7 大核心字段）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：以太坊上每一笔交易就像一张标准化的<strong>快递面单 + 付款支票</strong>，上面明码标价写着“寄件编号、愿意出多少小费、最多花多少油费、寄给谁、转多少钱、亲笔签名、以及要办事的具体指令”。</li>
 <li><strong>生活例子</strong>：你打网约车去办事：</li>
@@ -400,7 +450,9 @@
 <li><code>To</code> 为空 = 你不是去别人家，而是去空地上盖一栋新房子（<strong>部署新智能合约</strong>）；</li>
 <li><code>To</code> 填了地址 = 你去指定地址拜访（普通转账或<strong>调用已有合约</strong>）。</li>
 </ul>
-<h3>二、计算机科班视角（逐字段拆解底层机制与密码学彩蛋）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（逐字段拆解底层机制与密码学彩蛋）</h3>
 <ol>
 <li><strong><code>nonce</code>（发送方交易序号）</strong>：与发送方账户的 <code>nonce</code> 严格对应，既防止重放攻击，又决定了同一个账户发出的多笔交易必须按 <code>0 -&gt; 1 -&gt; 2</code> 严格排队执行。</li>
 <li><strong><code>gasPrice</code>（燃料单价）与 <code>gasLimit</code>（燃料上限）</strong>：
@@ -417,14 +469,18 @@
    - <code>init</code>：部署合约时的初始化字节码（构造函数逻辑 + 返回真正要部署上链的运行时字节码）；
    - <code>data</code>：调用合约时的 <code>4 字节函数签名 + ABI 编码参数</code>。</li>
 </ol>
+</div>
 <hr>
 <h2 id="p1-s15">P15 · 智能合约全生命周期：编写、发送与交易池打包</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：让一个智能合约真正跑起来分三大步——<strong>先用 Solidity 写代码并编译（写菜谱）、再用 MetaMask 钱包签字花钱发上链（下单付费）、最后进矿工的交易池排队打包执行（进后厨炒菜出餐）</strong>。</li>
 <li><strong>生活例子</strong>：你写好一份自动抢课规则（Solidity），用校园卡（MetaMask 私钥）刷卡提交到教务大厅的待办窗口（交易池 Mempool），教务老师按你的预约排队号（<code>nonce</code> 从低到高）挑出一批连续合法的单子统一盖章执行。</li>
 </ul>
-<h3>二、计算机科班视角（工具链 + Mempool 交易池调度机制）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（工具链 + Mempool 交易池调度机制）</h3>
 <ol>
 <li><strong>编译链（Solidity &amp; Remix）</strong>：
    - 人类读得懂的是高级语言 <strong>Solidity</strong>（语法像 C++/JavaScript，支持继承、接口、结构体、映射 <code>mapping</code>）；
@@ -435,9 +491,11 @@
    - 节点收到全网广播的未确认交易后，暂存在内存里的<strong>交易池（Mempool）</strong>（就像操作系统的<strong>就绪队列 Ready Queue</strong>）。
    - 打包时，节点会按发送方分组，并要求每个账户的 <code>nonce</code> <strong>必须严格从低到高连续</strong>（例如账户当前 <code>nonce = 5</code>，交易池里收到了 <code>nonce = 5, 6, 8</code>，节点只能先打包 <code>5</code> 和 <code>6</code>，而 <code>8</code> 会因为中间缺了 <code>7</code> 被堵在池子里挂起等待——这就是典型的 <strong>Head-of-Line Blocking 队头阻塞</strong>）。在满足 <code>nonce</code> 连续的前提下，出块者通常优先挑选 <code>gasPrice</code> 最高的交易以赚取最大手续费（贪心调度策略）。</li>
 </ol>
+</div>
 <hr>
 <h2 id="p1-s16">P16 · 交易执行函数：上链执行前的六道安检门与 $g_0$ 计算</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：任何一笔交易想踏进 EVM 的大门跑代码，都必须先通过<strong>六道铁面无私的安检门</strong>——格式不对踢出去、签名造假踢出去、排队号不对踢出去、连“起步价 $g_0$”都付不起直接踢出去！全过了才会先把最高油费押金冻结扣下，然后放进去跑代码。</li>
 <li><strong>生活例子</strong>：你进高速收费站（或打出租车）：
@@ -446,7 +504,9 @@
   3. 出租车有<strong>起步价 $g_0$</strong>（包含固定起步费 + 行李超重费 + 跨省附加费），你设的最高预算 <code>gasLimit</code> 必须 $\ge g_0$，否则司机直接拒载；
   4. 提前把你最高预算 <code>gasLimit * gasPrice</code> 冻结押在平台（防你坐完霸王车跑路），同时把你的发车计数 <code>nonce + 1</code>，接着才真正踩油门出发！</li>
 </ul>
-<h3>二、计算机科班视角（交易预检流水线 + 固有燃料 $g_0$ 精确算账）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（交易预检流水线 + 固有燃料 $g_0$ 精确算账）</h3>
 <p>为什么以太坊要在跑合约之前先把手续费扣光？——<strong>防止免费 DDoS 算力攻击！</strong> 如果允许先跑完代码再结账，黑客只要用空钱包发几百万笔复杂计算交易，就能把全网节点的 CPU 免费耗死。</p>
 <p>来看完整的执行前校验与预算拆解：</p>
 <div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
@@ -469,14 +529,18 @@
   3. <strong>合约创建附加费</strong>：如果 <code>To</code> 为空（创建新合约），额外加收 <strong>32,000 Gas</strong>（因此部署一个最空合约起步就要 $21,000 + 32,000 = 53,000\text{ Gas}$ 起）。</li>
 <li><strong>真正留给合约执行指令的燃料</strong>：$\text{Gas}_{\text{available}} = \text{gasLimit} - g_0$。如果代码跑完还有剩，剩余部分按 <code>gasPrice</code> 原路退回发送方账户！</li>
 </ul>
+</div>
 <hr>
 <h2 id="p1-s17">P17 · 交易类型之一：合约创建类交易</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：<strong>合约创建类交易</strong>就是把一栋全新的“智能机器人大厦（合约账户）”盖到以太坊世界地图上——发一笔没有收件人（<code>To</code> 为空）、塞满施工图纸（<code>init</code> 初始化代码）的交易，全网节点照着图纸执行完，世界状态里就会凭空多出一个全新的<strong>合约地址 3</strong>，里面焊死了它的代码和初始存储数据。</li>
 <li><strong>生活例子</strong>：原本地图上只有“地址 1（张三家）”和“地址 2（李四家）”。张三寄出一份收件人留空、附带施工图（<code>init</code>）的建房申报单；施工队（EVM）按图纸在空地上盖起了一座“地址 3（无人奶茶店）”，把营业规则（代码）刻在墙上、把初始原料清单（存储）摆进仓库，世界地图从此更新为 $\sigma_{t+1}$！</li>
 </ul>
-<h3>二、计算机科班视角（对着原图拆解合约创建的 4 个底层步骤）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（对着原图拆解合约创建的 4 个底层步骤）</h3>
 <p>看本页原图：左边的世界状态 $\sigma_t$ 只有 <code>地址 1</code> 和 <code>地址 2</code>；经过上方箭头携带的 <strong>“初始化代码（<code>init</code>）”</strong> 转换后，右边的世界状态 $\sigma_{t+1}$ 多出了黄色高亮的 <strong><code>地址 3 -&gt; 账户状态 3</code></strong>，并且账户状态 3 下方长出了两个挂件：<strong><code>代码</code></strong> 和 <strong><code>存储</code></strong>。</p>
 <p>底层 EVM 在创建这个新合约账户时，严格执行以下 4 步（类似于面向对象编程语言里的 <strong><code>new MyContract()</code> 构造函数执行</strong>）：
 1. <strong>确定性计算新合约地址（<code>地址 3</code>）</strong>：
@@ -491,14 +555,18 @@
 <p><strong>本节导读</strong>：上一篇我们拆解了智能合约的“数据结构和数学公式”，这一篇将正式走进<strong>执行引擎与现实世界</strong>——从消息调用交易、系统级 vs 语言级虚拟机、<strong>EVM 沙盒隔离与全网确定性重放、图灵完备与停机问题、eWASM 性能演进</strong>，一路讲到<strong>自动售货机、联盟链电子合同、DApp 架构以及金融/供应链/物联网/医药落地</strong>，末尾附 4 道章末自测题检验掌握度。
 </p>
 </blockquote>
+</div>
 <hr>
 <h2 id="p2-s1">P18 · 交易类型之二：消息调用类交易</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：如果说 P17 的“合约创建交易”是在地图上盖一栋新楼，那 <strong>消息调用类交易（Message Call）</strong> 就是<strong>往已经盖好的楼里寄业务单子，让里面的机器人改账本数据——但楼里的程序代码本身纹丝不动！</strong></li>
 <li><strong>生活例子</strong>：无人奶茶店（<code>地址 3</code>）已经开业了。你发一笔交易（投币 15 元 + 附言 <code>data = "点一杯珍珠奶茶"</code>）寄给 <code>地址 3</code>。机器人按墙上早已刻死的营业代码算了一遍，把你的订单写进账本、把库存里的珍珠减 1（<strong>账户余额和存储数据变黄更新</strong>），但墙上的营业代码（<strong>蓝色“代码”块</strong>）连一个标点符号都不会变。</li>
 </ul>
-<h3>二、计算机科班视角（对着原图读懂“代码不可变、状态可变”的黄金法则）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（对着原图读懂“代码不可变、状态可变”的黄金法则）</h3>
 <p>仔细看本页原图与 P17 的精妙对比：
 - <strong>旧世界状态 $\sigma_t$</strong>：<code>地址 3</code> 已经存在，下面的 <code>代码</code> 和 <code>存储</code> 都是蓝色（初始状态）；
 - <strong>经过“交易 / 输入数据（<code>data</code>）”驱动后进入 $\sigma_{t+1}$</strong>：
@@ -514,6 +582,7 @@
 <li>一笔消息调用交易在执行过程中，可能连续修改了 10 个存储变量、甚至又内部调用（Internal Call）了另外 3 个合约（<code>地址 4</code>、<code>地址 5</code>）。</li>
 <li>如果跑到第 9 步遇到 <code>require</code> 条件失败或 Gas 耗尽（Out of Gas），EVM 会像 MySQL 的 <code>ROLLBACK</code> 一样，利用内存里的<strong>状态变更日志（Journal）把前面改过的全部存储、余额和内部调用统统撤销回退到 $\sigma_t$</strong>，只保留“发送方 <code>nonce + 1</code>”和“扣除已烧掉的 Gas 费”——绝不会出现“钱扣了一半、货没发出去”的脏状态！</li>
 </ul>
+</div>
 <h3>三、私链关联</h3>
 <p>在“Rust + TS 加密记忆私链”中，所有写链交易同样遵循“单笔事务原子提交”原则：校验失败的交易绝不能产生半成品状态写入本地存储。</p>
 <hr>
@@ -523,14 +592,17 @@
 </blockquote>
 <hr>
 <h2 id="p2-s3">P20 · 虚拟机的定义与两大分类（系统级 vs 语言级）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：虚拟机（Virtual Machine）就是<strong>用纯软件在电脑里假装出一台“独立的虚拟电脑”</strong>——既能像防毒隔离屋一样把危险程序关在里面跑，又能抹平 Windows、macOS、Linux 各种真电脑的硬件差异。</li>
 <li><strong>生活例子</strong>：</li>
 <li><strong>系统级虚拟机（如 VMware）</strong>：就像在你的真实卧室里，用隔音板完整再搭出一间“迷你套房”，里面有独立的床、桌子、水电（一整套独立的操作系统），套房里就算着火（中病毒），外面的真卧室毫发无损。</li>
 <li><strong>语言级虚拟机（如 Java 的 JVM）</strong>：就像给不同国家的人配了一位统一的“同声传译官”。你只要把剧本写给传译官（字节码），不管底下听众是 Windows、Mac 还是手机芯片，传译官都能当场翻成他们听得懂的母语，实现“一次编写，到处运行”。</li>
 </ul>
-<h3>二、计算机科班视角（408 操作系统 + 计组 + 编译原理拆解）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（408 操作系统 + 计组 + 编译原理拆解）</h3>
 <p>对比两大虚拟机到底在计算机分层架构的哪一层干活：</p>
 <div class="bc-table-wrap"><table>
 <thead>
@@ -563,14 +635,18 @@
 </tr>
 </tbody>
 </table></div>
+</div>
 <hr>
 <h2 id="p2-s4">P21 · 以太坊虚拟机（EVM）核心架构与沙盒隔离</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：<strong>EVM（以太坊虚拟机）就是装在每一个以太坊节点电脑里的“无网、无硬盘、完全隔离的通用程序沙盒”</strong>——任何陌生人上传的合约代码，都关在这间玻璃屋里运行，绝对摸不到你电脑的微信聊天记录，也不会把区块链主干搞崩。</li>
 <li><strong>生活例子</strong>：你电脑上运行着以太坊全节点，全世界每天都有几万个陌生人往链上发代码让你帮忙跑。如果没有 EVM 隔离，黑客只要在合约里写一行 <code>rm -rf /</code>（删光硬盘），全网矿工电脑瞬间团灭！有了 EVM 这间全封闭防爆玻璃屋，代码只能在玻璃屋里改自己的虚拟变量，<strong>既连不上外网、也碰不到宿主机硬盘</strong>，哪怕合约里写满 Bug 崩溃了，也只是玻璃屋里冒股烟回滚，外面的主链和你的电脑安然无恙。</li>
 </ul>
-<h3>二、计算机科班视角（计组体系结构：EVM 内部是怎么跑指令的？）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（计组体系结构：EVM 内部是怎么跑指令的？）</h3>
 <ol>
 <li><strong>它是基于栈（Stack-based）的 256 位虚拟机</strong>
    - 计组里常见真实 CPU（x86、ARM）是<strong>基于寄存器（Register-based）</strong> 的，指令直接操作 <code>EAX</code>、<code>R1</code> 等硬件寄存器；
@@ -582,14 +658,18 @@
 <li><strong>绝对沙盒隔离（Sandboxing）与确定性</strong>
    - EVM <strong>没有系统调用（Syscall）接口</strong>：不能读本地文件、不能发网络 Socket、不能开多线程、不能拿本机随机数。它唯一能看到的外部信息，只有<strong>当前区块头上下文</strong>（区块号、区块时间戳、发送方地址等）和<strong>世界状态</strong>——从而彻底保证全球几万台异构电脑算出的结果一模一样！</li>
 </ol>
+</div>
 <hr>
 <h2 id="p2-s5">P22 · 以太坊智能合约运行流程图（全网同步与重放）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：智能合约<strong>绝对不是“在云端某一台超级电脑上跑一次”</strong>，而是<strong>客户端通过 RPC 门卫把交易扔进以太坊网络，广播给全世界所有节点，每个节点都在自己家里的本地 EVM 里独立从头跑一遍，互相核对运算结果完全一致后，才共同写进各自的区块链账本！</strong></li>
 <li><strong>生活例子</strong>：你用手机 App（以太坊客户端）下单买一杯链上咖啡，订单先交到前台收银窗口（<strong>RPC 接口</strong>），收银员用大喇叭广播给全市 1000 家分店（<strong>以太坊网络里的各个节点</strong>）；每家分店都用自家一模一样的收银机（<strong>本地 EVM</strong>）算一遍余额（<strong>运算结果</strong>），互相核对账目（<strong>验证</strong>）确认大家都算得一分不差，再各自盖章存进总账柜（<strong>区块链数据</strong>）。</li>
 </ul>
-<h3>二、计算机科班视角（对着原图拆解 RPC + P2P + 冗余重放的代价）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（对着原图拆解 RPC + P2P + 冗余重放的代价）</h3>
 <p>严格对照本页原图从上到下的 6 个层级，用时序图把完整通信与执行闭环画出来：</p>
 <div class="bc-mermaid-wrap"><div class="mermaid">sequenceDiagram
     participant Client as 以太坊客户端 (钱包/DApp)
@@ -614,18 +694,22 @@
    - 请盯住图里并排画的 3 个 <strong><code>本地 EVM</code></strong>！现实中以太坊全网有<strong>成千上万个节点</strong>——你只调了 1 次简单的加法函数，<strong>全世界 10,000 台电脑都要在本地 EVM 里老老实实重复算一遍！</strong>
    - <strong>和传统阿里云服务器的本质区别</strong>：阿里云加 100 台服务器，总算力变 <strong>100 倍</strong>（并行分工）；区块链加 10,000 个全节点，总算力<strong>还是 1 台电脑的算力</strong>（全员冗余复算换取去中心化防作弊）！这就是《第一课》逻辑 06“设计皆权衡”最赤裸裸的工程体现。</li>
 </ol>
+</div>
 <h3>三、私链关联</h3>
 <p>在“Rust + TS 加密记忆私链”中，前端 TypeScript 应用与后端 Rust 节点之间的交互，同样是通过 HTTP/JSON-RPC 接口提交交易和查询链上状态，再由节点执行校验后落盘。</p>
 <hr>
 <h2 id="p2-s6">P23 · 图灵完备、停机问题与 Gas 的终极意义</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：<strong>图灵完备</strong>就是“只要数学上能算出来的程序，这门语言都能写出来”（核心靠 <code>if</code> 判断 + <code>while/for</code> 循环）；但允许写循环立刻带来一个致命麻烦——万一有人故意写个 <code>while(true){}</code> 死循环，全世界矿工岂不是要卡死到地老天荒？以太坊给出的绝妙解法就是：<strong>不禁止你写循环，但每转一圈收你一笔 Gas 过路费，钱烧光立刻强行拉闸断电！</strong></li>
 <li><strong>生活例子</strong>：</li>
 <li><strong>比特币脚本（非图灵完备）</strong>：像游乐场里的“单向滑梯”，不准回头绕圈（没有循环），所以无论谁滑上去，保证 10 秒内一定落地，绝不会堵死排队。</li>
 <li><strong>以太坊 Solidity（图灵完备）</strong>：像开放式大型赛车场，你可以随便绕圈飙车，但门口装了<strong>按圈计费油表（Gas）</strong>——你想恶意一直绕圈占着跑道？没问题，油箱（<code>gasLimit</code>）一见底，拖车立刻把你拖出场外！</li>
 </ul>
-<h3>二、计算机科班视角（计算理论核心：停机问题 Halting Problem）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（计算理论核心：停机问题 Halting Problem）</h3>
 <ol>
 <li><strong>艾伦·图灵与“图灵完备（Turing Complete）”到底怎么判断？</strong>
    - 只要一个计算系统具备：① <strong>条件分支跳转</strong>（<code>if / else</code>）；② <strong>可无限扩展的循环或递归</strong>（<code>while / jump</code>）；③ <strong>任意读写内存的能力</strong>，它就和图灵机拥有完全等价的计算能力，能够模拟世间一切可计算算法。</li>
@@ -642,14 +726,18 @@
 <ul>
 <li><strong>严谨小补充</strong>：由于区块本身还有 <code>Block Gas Limit</code>（单块燃料上限），严格从计算理论意义上说，单个交易的步数受限，所以学术界常称以太坊为 <strong>“准图灵完备（Quasi-Turing Complete）”</strong>——逻辑表达能力图灵完备，但单次运行步数受经济成本封顶。</li>
 </ul>
+</div>
 <hr>
 <h2 id="p2-s7">P24 · 虚拟机演进：从 EVM 到 eWASM（WebAssembly）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：第一代引擎 EVM 虽然开创了智能合约时代，但设计得太“非主流”——跑得慢、只认 Solidity 这类小众语言；为了提速和吸引全世界几百万 C++/Rust 程序员进场，以太坊 2.0 曾规划并启发整个行业转向了更贴近真实电脑硬件的 <strong>eWASM（基于 WebAssembly 的虚拟机）</strong>。</li>
 <li><strong>生活例子</strong>：EVM 就像一辆手工定制的奇特三轮车，只认特制小众汽油（Solidity），零件不好修、最高时速 30 公里；WASM 则是全球汽车巨头（Google、Microsoft 等）联合制定的标准高速赛车底盘，能直接吃大众主流燃料（C/C++、Rust、Go），底盘贴近真实物理引擎，速度飙到接近硬件原生级别！</li>
 </ul>
-<h3>二、计算机科班视角（计组指令集 + 编译生态对比 + 教材严谨勘误）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（计组指令集 + 编译生态对比 + 教材严谨勘误）</h3>
 <p>对照本页原图表格，逐项讲透为什么传统 EVM 慢、WASM 快：</p>
 <div class="bc-table-wrap"><table>
 <thead>
@@ -692,6 +780,7 @@
 1. 教材表格里把 EVM 写成了“32位，不支持64位”，其实是把 EVM 栈槽宽度 <strong>32 字节（32 Bytes = 256 bits）</strong> 误写成了“32位”——因为 EVM 只有 256 位指令，没有原生 64 位轻量指令，导致在 64 位硬件 CPU 上算小整数也要大炮打蚊子。<strong>期末闭卷答题请记牢教材表述，实际工程面试要答出“EVM 是 256 位（32 字节）字长”！</strong>
 2. <strong>最新生态现状</strong>：后来以太坊主网为了保住海量 Solidity 存量生态兼容性，没有直接一刀切把主网 EVM 替换成 eWASM，而是通过 <strong>Rollup（Layer 2，如 Arbitrum Stylus 已支持 Rust/WASM 与 EVM 共存）</strong> 和 EOF 升级持续优化；而 Polkadot（Substrate）、NEAR、Cosmos（CosmWasm）、EOS 等新公链则全面采用了 WASM 路线。</p>
 </blockquote>
+</div>
 <h3>三、私链关联</h3>
 <p>看到表格里的 <strong>Rust</strong> 了吗？在“Rust + TS 加密记忆私链”中，Rust 天然拥有顶级 WebAssembly 工具链（<code>wasm32-unknown-unknown</code> + <code>wasmtime</code>/<code>wasmer</code> 运行时），如果未来想给私链加上可编程智能合约引擎，直接嵌入 WASM 虚拟机就是最贴合 Rust 生态的工业级方案！</p>
 <hr>
@@ -701,55 +790,70 @@
 </blockquote>
 <hr>
 <h2 id="p2-s9">P26 · 智能合约的经典原型：自动售货机</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：尼克·萨博在 1994 年给全人类讲懂智能合约时，举的第一个也是最经典的例子就是<strong>自动售货机</strong>——不需要售货员在旁边盯着，只要“投够钱 + 按下按键”，机器就铁面无私地“吐出可乐 + 找零”。</li>
 <li><strong>生活例子</strong>：对着本页原图看交互逻辑：买家（左）投进 5 块钱硬币并按下“3 元可乐”按钮 $\rightarrow$ 自动售货机（右）内部的机械/电路程序检查金额 $\ge 3$ 元 $\rightarrow$ 自动掉出一瓶可乐并退回 2 元硬币。<strong>全程没有收银员卷款跑路，也没有老板看你面生临时涨价。</strong></li>
 </ul>
-<h3>二、计算机科班视角（有限状态机 FSM 映射）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（有限状态机 FSM 映射）</h3>
 <p>为什么说自动售货机是物理世界里的“原生智能合约”？用计算机的<strong>有限状态机（Finite State Machine）</strong> 拆解一下：
 - <strong>状态（State）</strong>：货道库存数、当前已投金额、零钱箱余额；
 - <strong>输入事件（Input / Transaction）</strong>：<code>insertCoin(5)</code>、<code>selectItem(cola)</code>；
 - <strong>状态转换规则（Contract Code）</strong>：<code>if (inserted &gt;= price &amp;&amp; stock &gt; 0) { dispense(); refund(inserted - price); stock--; }</code>；
 - <strong>物理防篡改（Enforcement）</strong>：厚重的铁皮外壳和防撬锁保护货仓——相当于区块链里用密码学哈希和全网共识保护链上资产与代码，<strong>把“防人作恶”的成本从请保安/打官司转移到了坚固的机器外壳/密码学协议上</strong>。</p>
+</div>
 <hr>
 <h2 id="p2-s10">P27 · 传统电子合同的演进与信任瓶颈</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：传统电子合同虽然帮大家省了纸张、快递费和档案室，但本质上只是<strong>把纸质盖章搬到了某家电子签章公司的中心化服务器上</strong>——如果哪天这家公司自己被黑客攻破、倒闭跑路、或者和某一方串通改后台记录，合同照样说不清！</li>
 <li><strong>生活例子</strong>：你在网上租房，用某第三方电子签 App 签了合同。房子住了半年发生纠纷，你打开 App 想下载合同去起诉，结果发现那个小众电子签平台倒闭关站了，或者对方花钱买通内部运维改了数据库时间——你虽然省了打印费，但<strong>把所有信任全押在了那家平台公司身上</strong>。</li>
 </ul>
-<h3>二、计算机科班视角（PKI / CA 证书体系 vs 区块链去中介化）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（PKI / CA 证书体系 vs 区块链去中介化）</h3>
 <p>课件提到了传统电子合同的核心底座——<strong>证书授权中心（CA, Certificate Authority）</strong>：
 1. <strong>传统 CA 电子签章原理是什么？</strong>
    - 靠 <strong>PKI（公钥基础设施）</strong>：权威第三方 CA 机构审核你的身份证后，用 CA 的根私钥给你签发一张数字证书（证明“这把公钥确实属于张三”）；签合同时，双方用各自私钥签名并由电子合同平台打上时间戳存进平台服务器。
 2. <strong>它的结构性短板在哪？</strong>
    - <strong>单点信任与单点故障（SPOF）</strong>：合同文本、签署时间戳、操作日志全部集中在<strong>电子合同服务商的中心化数据库</strong>里。一旦平台数据丢失、被内部篡改或停止服务，举证链路瞬间断裂。
    - <strong>只能“静态存证”，不能“自动履约”</strong>：传统电子合同只是一张带电子红章的 PDF 文件，到期对方不打款，文件自己不会自动扣款，还是得花半年时间去法院起诉强制执行。</p>
+</div>
 <hr>
 <h2 id="p2-s11">P28 · 5.4.1 智能合约在电子合同领域的应用（联盟链 + 公证处）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：把电子合同升级到区块链智能合约，核心做两件事：<strong>① 把合同存证同步写进多方（含公证处）共同维护的联盟链，谁也改不了、丢不掉；② 把“满足条件自动付款/违约自动扣押金”写成代码逻辑，让合同从死 PDF 变成活程序！</strong></li>
 <li><strong>生活例子</strong>：甲乙两家公司签 100 万原材料采购合同，拉上<strong>市公证处、银行、物流公司</strong>一起建一条联盟链。合同签字一完成，公证处电脑里的节点瞬间自动同步了一份带密码学指纹的完整存证；物流一签收验货，智能合约自动触发银行通道划款。万一扯皮打官司，公证处直接打开自己节点查账核验，根本不用争论“截图是不是 PS 的”！</li>
 </ul>
-<h3>二、计算机科班视角（对着原图三栏拆解“公证处联盟链”的精妙设计）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（对着原图三栏拆解“公证处联盟链”的精妙设计）</h3>
 <p>结合本页原图里的三个绿色/蓝色板块，注意看第三点——<strong>为什么这里特别强调用“联盟链（Consortium Blockchain）”而不是以太坊公链？</strong>
 1. <strong>板块 1（智能合约与电子合同结合）</strong>：用密码学签名防抵赖（Non-repudiation）、共识算法保证多方账本一致、分布式多副本存储防遗失，相当于用算法造了一个<strong>永不下班的中立第三方</strong>。
 2. <strong>板块 2（突破现阶段难题）</strong>：不仅解决存证可视化和篡改问题，还通过上链业务逻辑实现<strong>合同管理自动化与商业行为数字化</strong>（如自动结算、到期自动续约提醒/触发）。
 3. <strong>板块 3（与公证处组成联盟链——精准呼应《第一课》逻辑 01 &amp; 逻辑 05！）</strong>：
    - <strong>为什么不用公链？</strong> ① 商业合同涉及金额、客户名单等<strong>商业机密</strong>，不能裸奔贴在全世界都能查的以太坊公链上；② 现实法律纠纷最终要靠<strong>法院和公证处</strong>认账（逻辑 01“记录不等于现实”）。
    - <strong>拉公证处直接当联盟链记账节点（许可准入制，逻辑 05）</strong>：合同签完瞬间实时同步进公证处节点，既享受了“多方共管、单方改不了”的技术红利，又打通了现实司法采信的最后一公里！</p>
+</div>
 <hr>
 <h2 id="p2-s12">P29 · DApp（去中心化应用）的概念、四大特征与案例</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：普通手机 App（微信、抖音）是“前端界面 + 老板自己机房里的中心化后端服务器”；<strong>DApp（去中心化应用）</strong> 则是把最核心的账本和规则代码搬到区块链智能合约上跑，<strong>老板就算把自家服务器拔电源跑路，只要以太坊还在转，你的资产和核心规则就永远在！</strong></li>
 <li><strong>生活例子</strong>：课件提到的经典案例 <strong>“加密猫（CryptoKitties）”</strong>：</li>
 <li>如果你在传统手游里花 5000 块抽到一只稀有宠物，游戏停服那天宠物瞬间灰飞烟灭，你连转卖给别人都得看游戏公司脸色；</li>
 <li>在“加密猫”这个 DApp 里，每只猫的基因和归属权直接写成区块链上的 <strong>NFT（ERC-721 标准智能合约资产）</strong>。哪怕开发商官网打不开了，你照样能直接拿着私钥去链上合约把猫转卖给别人（顺便一提，2017 年底加密猫火到一度把整个以太坊主网堵得水泄不通，Gas 费暴涨，直接暴露了当时公链的低 TPS 瓶颈！）。</li>
 </ul>
-<h3>二、计算机科班视角（软件架构对比 + 辩证看 DApp 四大特征）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（软件架构对比 + 辩证看 DApp 四大特征）</h3>
 <ol>
 <li><strong>架构本质对比</strong>：
    - <strong>传统 Web/App（C/S 或 B/S 架构）</strong>：<code>前端 UI (React/iOS)</code> $\leftrightarrow$ <code>中心化后端 (SpringBoot/Node.js)</code> $\leftrightarrow$ <code>中心化数据库 (MySQL/Redis)</code>。
@@ -761,14 +865,18 @@
    - <strong>去中介化的共识机制</strong>：业务规则的最终裁决由底层区块链共识保证，而非公司客服；
    - <strong>无单点故障（No SPOF）</strong>：只要底层区块链网络不整体瘫痪，智能合约服务永远 7×24 小时在线（高可用性 High Availability）。</li>
 </ol>
+</div>
 <hr>
 <h2 id="p2-s13">P30 · DApp 的工作流程（调用合约 + 订阅事件）</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：DApp 前端和区块链打交道是<strong>双向奔赴</strong>的——<strong>去的时候</strong>，DApp 主动发交易“调用智能合约”去改账本；<strong>回来的时候</strong>，因为链上出块要等好几秒，DApp 不会傻傻死等，而是像订阅快递物流短信一样 <strong>“订阅账本更新事件（Event）”</strong>，一旦链上改完账本发出通知，前端界面立刻自动刷新！</li>
 <li><strong>生活例子</strong>：你在奶茶店小程序下单（<strong>DApp 调用智能合约</strong>），后厨系统扣掉原料并生成订单（<strong>智能合约操作账本</strong>）。你不用一直盯着后厨干等，你的小程序提前打开了取餐提醒（<strong>订阅账本更新事件</strong>），一旦奶茶做好出杯，系统立刻弹窗推送“请到 3 号口取餐”，页面状态瞬间变为“已完成”。</li>
 </ul>
-<h3>二、计算机科班视角（对着原图拆解“异步事件驱动架构”与 Bloom Filter）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（对着原图拆解“异步事件驱动架构”与 Bloom Filter）</h3>
 <p>看本页原图中的两条反向箭头——<strong><code>调用智能合约</code>（右向）</strong> 和 <strong><code>订阅账本更新事件</code>（左向）</strong>，它们对应着软件工程中经典的 <strong>CQRS（读写分离）与发布/订阅（Pub/Sub）异步事件驱动模式</strong>：</p>
 <div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
     subgraph Trad[&quot;传统中心化 App (同步请求-响应)&quot;]
@@ -789,17 +897,21 @@
    - 合约在修改账本后，会通过 Solidity 的 <code>emit Transfer(from, to, amount)</code> 触发一条轻量级日志，写入区块的 <strong>交易收据树（Receipts Trie）</strong> 中（比写入 Storage 便宜得多，只占极少 Gas！）。
    - 更妙的是，以太坊区块头里专门塞了一个 <strong>2048 位的布隆过滤器（Bloom Filter，408 高级数据结构）</strong> 来索引当前区块里出现过的所有事件主题！DApp 前端通过 WebSocket 订阅节点事件时，节点扫一眼布隆过滤器只要 <strong>$O(1)$ 时间</strong> 就能瞬间判断“这个块里有没有我关心的转账事件”，不需要遍历区块里几百笔交易的明细！</li>
 </ol>
+</div>
 <h3>三、私链关联</h3>
 <p>在“Rust + TS 加密记忆私链”中，TypeScript 前端同样可以通过 WebSocket 订阅 Rust 节点的新区块/交易确认事件，实现界面实时刷新而无需暴力轮询 HTTP 接口。</p>
 <hr>
 <h2 id="p2-s14">P31 · 智能合约的四大延展应用场景</h2>
-<h3>一、大白话与生活例子</h3>
+<div class="bc-lens-block" data-bc-lens="plain">
+<h3>一、大白话</h3>
 <ul>
 <li><strong>一句话</strong>：凡是 <strong>“涉及多方互不完全信任、流程僵化繁琐、容易互相扯皮甩锅”</strong> 的行业，都是智能合约大显身手的舞台——从银行跨境结算、智能家电自动买电，到生鲜冷链防掉包、跨医院病历共享，本质都是用同一套防篡改规则打通多方协作。</li>
 <li><strong>生活例子</strong>：</li>
 <li><strong>供应链管理</strong>：一盒进口车厘子从智利果园出发，装箱贴上带温湿度传感器的芯片（物联网），每次过海关、上冷链车，传感器自动把温度写进链上合约。一旦中途冷链断电超过 2 小时，智能合约自动触发“货物变质预警 + 扣减物流公司运费 + 启动保险赔付”，全流程透明，谁也赖不掉！</li>
 </ul>
-<h3>二、计算机科班视角（逐领域拆解技术抓手与落地边界）</h3>
+
+</div><div class="bc-lens-block" data-bc-lens="cs">
+<h3>二、计算机技术（逐领域拆解技术抓手与落地边界）</h3>
 <p>用计算机系统架构视角冷静审视这 4 个场景，既看“解决什么问题”，也看“真实短板在哪”：</p>
 <div class="bc-table-wrap"><table>
 <thead>
@@ -837,6 +949,7 @@
 </tr>
 </tbody>
 </table></div>
+</div>
 <hr>
 <h2 id="p2-s15">P32 · 本章结束页</h2>
 <blockquote>

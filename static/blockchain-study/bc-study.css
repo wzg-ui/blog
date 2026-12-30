@@ -398,6 +398,88 @@
 
 .bc-quiz-head h3 {
   margin: 0;
+}
+
+/* ==================== 四重视角筛选栏与区块色标 ==================== */
+.bc-lens-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.bc-lens-label {
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  margin-right: 4px;
+}
+
+.bc-lens-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.bc-lens-btn:hover {
+  background: var(--bg-soft);
+}
+
+.bc-lens-btn.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.bc-lens-block {
+  margin: 12px 0 14px;
+  padding: 10px 14px 4px;
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-2);
+}
+
+.bc-lens-block > h3 {
+  margin-top: 2px;
+}
+
+.bc-lens-block[data-bc-lens="plain"] {
+  border-left-color: #11654c;
+}
+
+.bc-lens-block[data-bc-lens="cs"] {
+  border-left-color: #1d4ed8;
+}
+
+.bc-lens-block[data-bc-lens="fintech"] {
+  border-left-color: #b45309;
+  background: #fffbeb;
+}
+
+.bc-lens-block[data-bc-lens="algo"] {
+  border-left-color: #7c3aed;
+  background: #f5f3ff;
+}
+
+.bc-page[data-active-lens="plain"] .bc-lens-block:not([data-bc-lens="plain"]),
+.bc-page[data-active-lens="cs"] .bc-lens-block:not([data-bc-lens="cs"]),
+.bc-page[data-active-lens="fintech"] .bc-lens-block:not([data-bc-lens="fintech"]),
+.bc-page[data-active-lens="algo"] .bc-lens-block:not([data-bc-lens="algo"]) {
+  display: none;
+}
   font-size: 1.05rem;
 }
 
