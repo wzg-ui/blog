@@ -125,19 +125,19 @@
 </blockquote>
 <hr>
 <h2 id="p1-s1">P01 · 教材封面</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：《区块链导论》教材配套课件总封面（陈钟、单志广主编，新一代信息技术系列教材）。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s2">P02 · 第六章标题页：联盟链——更灵活的区块链架构</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第六章开篇大标题页。副标题“更灵活的区块链架构”点明了全章核心：相比规则写死、全网公开的公有链，联盟链可以通过<strong>准入控制、权限分层、可插拔共识与多通道隔离</strong>，灵活适配金融、政务、供应链等真实产业场景。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s3">P03 · 第六章内容目录</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：本章按“是什么（6.1 概述与主流平台）→ 区别在哪（6.2 六层架构对比公有链）→ 怎么记账一致（6.3 PBFT/Raft 等共识机制）→ 谁能进来干什么（6.4 认证与授权准入机制）”四大板块层层递进。</p>
 </blockquote>
@@ -148,13 +148,13 @@
     C6 --&gt; S4[&quot;6.4 联盟链准入机制\n(认证 + 授权 / CA证书 / ACL / ABAC)&quot;]</div></div>
 <hr>
 <h2 id="p1-s4">P04 · 6.1 联盟链概述（章节过渡页）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：进入 6.1 节，先搞清楚企业界为什么放着现成的公有链不用，非要造一种“有限信任”的联盟链。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s5">P05 · 6.1.1 联盟链的提出与意义：公有链面临的问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -166,12 +166,18 @@
 <h3>二、计算机技术（408 + 分布式系统痛点拆解）</h3>
 <p>课件把公有链的短板归纳为“技术 3 痛点 + 应用 1 红线”，我们从底层性能指标彻底拆解：
 1. <strong>数据记录效率低下（TPS 吞吐量与出块延迟）</strong>：
-   - <strong>是什么</strong>：<strong>TPS（Transactions Per Second）</strong> 指系统每秒能处理多少笔交易。
-   - <strong>底层原因与数字对比</strong>：比特币每秒只能处理约 <strong>7 笔</strong>（7 TPS），以太坊早期仅 <strong>15~30 笔</strong>，且等确认往往要几分钟到一小时；而传统中心化数据库（如支付宝双十一峰值）可达<strong>几十万 TPS</strong>。原因在于公有链节点成千上万且分散全球，必须靠故意拖慢出块速度（如比特币 10 分钟/块）来留出全网广播同步的时间，防止频繁分叉。
+<ul>
+<li><strong>是什么</strong>：<strong>TPS（Transactions Per Second）</strong> 指系统每秒能处理多少笔交易。</li>
+<li><strong>底层原因与数字对比</strong>：比特币每秒只能处理约 <strong>7 笔</strong>（7 TPS），以太坊早期仅 <strong>15~30 笔</strong>，且等确认往往要几分钟到一小时；而传统中心化数据库（如支付宝双十一峰值）可达<strong>几十万 TPS</strong>。原因在于公有链节点成千上万且分散全球，必须靠故意拖慢出块速度（如比特币 10 分钟/块）来留出全网广播同步的时间，防止频繁分叉。</li>
+</ul>
 2. <strong>记录成本高昂（算力/电力开销 + Gas 手续费）</strong>：
-   - <strong>底层原理</strong>：PoW 公有链为了防止坏人低成本注册 10 万个假账号投票（女巫攻击），强迫矿工做无意义的哈希暴力穷举，消耗国家级电力；同时区块空间极其稀缺，用户想插队记账就得拼高价 Gas 费。
+<ul>
+<li><strong>底层原理</strong>：PoW 公有链为了防止坏人低成本注册 10 万个假账号投票（女巫攻击），强迫矿工做无意义的哈希暴力穷举，消耗国家级电力；同时区块空间极其稀缺，用户想插队记账就得拼高价 Gas 费。</li>
+</ul>
 3. <strong>操作灵活性不足（绝对不可篡改 vs 业务纠错需求）</strong>：
-   - <strong>底层区别</strong>：在数据库（MySQL）里，输错一笔账可以走审批执行 <code>UPDATE</code> 或 <code>ROLLBACK</code> 冲正；公有链为了保证无中介信任，底层数据结构是<strong>只追加（Append-Only）</strong> 且全网无管理员，哪怕遇上黑客盗币或法院判决冻结，技术上也极难回滚。
+<ul>
+<li><strong>底层区别</strong>：在数据库（MySQL）里，输错一笔账可以走审批执行 <code>UPDATE</code> 或 <code>ROLLBACK</code> 冲正；公有链为了保证无中介信任，底层数据结构是<strong>只追加（Append-Only）</strong> 且全网无管理员，哪怕遇上黑客盗币或法院判决冻结，技术上也极难回滚。</li>
+</ul>
 4. <strong>内生数字资产的法律监管风险</strong>：
    - 呼应《第一课》逻辑 05（开放靠激励，许可靠身份）：公有链没有“老板发工资”，只能靠系统自己印代币（如 BTC、ETH）奖励矿工；但在现实金融监管下，机构私自发行或交易加密代币面临极高的合规风险。</p>
 </div>
@@ -190,7 +196,7 @@
 </div>
 <hr>
 <h2 id="p1-s6">P06 · 6.1.1 联盟链的提出与意义：有限信任下的应用</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -218,7 +224,7 @@
 </ul>
 <hr>
 <h2 id="p1-s7">P07 · 6.1.2 联盟链的定义</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -246,7 +252,7 @@
 </div>
 <hr>
 <h2 id="p1-s8">P08 · 6.1.3 联盟链的优势</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -258,15 +264,25 @@
 <h3>二、计算机技术（逐条拆解底层工程优势）</h3>
 <ol>
 <li><strong>多样化数据权限 &amp; 隐私保护（非全网公开）</strong>：
-   - 在 Fabric（多通道）和 Corda（点对点账本）中，账本物理上做了<strong>数据隔离/分片</strong>，无关机构连密文都收不到，解决了企业最怕的“把商业订单暴露给竞争对手”问题。</li>
+<ul>
+<li>在 Fabric（多通道）和 Corda（点对点账本）中，账本物理上做了<strong>数据隔离/分片</strong>，无关机构连密文都收不到，解决了企业最怕的“把商业订单暴露给竞争对手”问题。</li>
+</ul></li>
 <li><strong>节点少、多中心的高效共识（PoS / BFT / Raft）</strong>：
-   - 因为节点有限（比如只有 10 家银行），无需跑耗时 10 分钟的 PoW 挖矿，直接用 <strong>PBFT 或 Raft</strong> 这类传统分布式一致性算法，几十到几百毫秒就能完成确认，TPS 轻松飙升至<strong>数千甚至上万</strong>。</li>
+<ul>
+<li>因为节点有限（比如只有 10 家银行），无需跑耗时 10 分钟的 PoW 挖矿，直接用 <strong>PBFT 或 Raft</strong> 这类传统分布式一致性算法，几十到几百毫秒就能完成确认，TPS 轻松飙升至<strong>数千甚至上万</strong>。</li>
+</ul></li>
 <li><strong>方便数据修改与“回滚”（治理式修正 vs 数据库回滚）</strong>：
-   - <strong>和普通 MySQL <code>ROLLBACK</code> 的区别</strong>：MySQL 里管理员一个人敲命令就能悄悄把历史删掉且不留痕迹；联盟链的“回滚/修改”不是某一家偷改，而是<strong>必须在联盟治理规则下，由法定比例的多个机构联合签名达成新共识</strong>（比如写入冲正交易、升级区块状态或执行共识销毁），既有纠错弹性，又有审计留痕。</li>
+<ul>
+<li><strong>和普通 MySQL <code>ROLLBACK</code> 的区别</strong>：MySQL 里管理员一个人敲命令就能悄悄把历史删掉且不留痕迹；联盟链的“回滚/修改”不是某一家偷改，而是<strong>必须在联盟治理规则下，由法定比例的多个机构联合签名达成新共识</strong>（比如写入冲正交易、升级区块状态或执行共识销毁），既有纠错弹性，又有审计留痕。</li>
+</ul></li>
 <li><strong>明确责任主体 + 无需内生代币</strong>：
-   - 每个链上地址都绑定真实机构的数字证书（实名追责）；系统运维靠联盟成员共同分摊服务器成本，<strong>彻底去掉了“发币激励”</strong>，合规落地无障碍。</li>
+<ul>
+<li>每个链上地址都绑定真实机构的数字证书（实名追责）；系统运维靠联盟成员共同分摊服务器成本，<strong>彻底去掉了“发币激励”</strong>，合规落地无障碍。</li>
+</ul></li>
 <li><strong>统一账本降低对账与接口开发成本</strong>：
-   - 传统跨企业对接面临“$N$ 家公司两两开发网状 API 接口”的噩梦——每两家连一条专线，总共需要 $\frac{N(N-1)}{2}$ 套对接协议，复杂度高达 <strong>$O(N^2)$</strong>；接入统一联盟链节点后，每家只需按统一 SDK 对接自己的本地节点，接口维护复杂度降为 <strong>$O(N)$</strong>！</li>
+<ul>
+<li>传统跨企业对接面临“$N$ 家公司两两开发网状 API 接口”的噩梦——每两家连一条专线，总共需要 $\frac{N(N-1)}{2}$ 套对接协议，复杂度高达 <strong>$O(N^2)$</strong>；接入统一联盟链节点后，每家只需按统一 SDK 对接自己的本地节点，接口维护复杂度降为 <strong>$O(N)$</strong>！</li>
+</ul></li>
 </ol>
 </div>
 <h3>三、私链关联</h3>
@@ -275,7 +291,7 @@
 </ul>
 <hr>
 <h2 id="p1-s9">P09 · 6.1.4 知名联盟链项目介绍（总览）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -295,7 +311,7 @@
 </div>
 <hr>
 <h2 id="p1-s10">P10 · 6.1.4 主流平台一：超级账本 Fabric</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -309,23 +325,29 @@
 1. <strong>模块化与可插拔架构（软件工程解耦）</strong>：
    - 就像电脑主板预留了 PCIe 插槽，Fabric 把身份认证（MSP）、排序共识（Raft/Kafka/早期的 PBFT）、状态数据库（LevelDB/CouchDB）全部做成标准接口，企业按需替换组件，无需重写整条链。
 2. <strong>CA 与三类数字证书（计算机网络 TLS + 信息安全 PKI）</strong>：
-   - <strong>CA（Certificate Authority，证书颁发机构）</strong> 就像网络世界的公安局发证处。Fabric 用它签发三类证书：
-     - <strong>TLS 证书</strong>：用于网络传输层加密（类似访问网站时的 HTTPS 小绿锁），防止节点间网线被窃听；
-     - <strong>注册证书（ECert）</strong>：节点的“长期身份证”，证明你是合法成员；
-     - <strong>交易证书（TCert）</strong>：发交易时用的“一次性化名凭据”，防外部追踪关联。
+<ul>
+<li><strong>CA（Certificate Authority，证书颁发机构）</strong> 就像网络世界的公安局发证处。Fabric 用它签发三类证书：</li>
+<li><strong>TLS 证书</strong>：用于网络传输层加密（类似访问网站时的 HTTPS 小绿锁），防止节点间网线被窃听；</li>
+<li><strong>注册证书（ECert）</strong>：节点的“长期身份证”，证明你是合法成员；</li>
+<li><strong>交易证书（TCert）</strong>：发交易时用的“一次性化名凭据”，防外部追踪关联。</li>
+</ul>
 3. <strong>多通道技术（Channel）与数据隔离</strong>：
-   - <strong>是什么</strong>：在同一个物理 P2P 集群上，逻辑上切出多条互不可见的子账本。
-   - <strong>和数据库对比</strong>：类似在同一个数据库集群里为不同租户创建完全隔离的独立库（Multi-Tenant Database），只有被授权加入某条 Channel 的节点，才能同步和解密该通道内的区块数据。
+<ul>
+<li><strong>是什么</strong>：在同一个物理 P2P 集群上，逻辑上切出多条互不可见的子账本。</li>
+<li><strong>和数据库对比</strong>：类似在同一个数据库集群里为不同租户创建完全隔离的独立库（Multi-Tenant Database），只有被授权加入某条 Channel 的节点，才能同步和解密该通道内的区块数据。</li>
+</ul>
 4. <strong>链码（Chaincode）与 Docker 容器（408 操作系统必懂！）</strong>：
-   - <strong>链码是什么</strong>：就是 Fabric 里的智能合约。它牛在<strong>不需要学小众语言（如以太坊 Solidity）</strong>，直接用主流的 Go、Java、JavaScript 就能写。
-   - <strong>Docker 容器到底是什么？和普通虚拟机（VM）有什么区别？</strong>
-     - <strong>虚拟机（如 VMware）</strong>：为了隔离一个程序，硬生生在宿主电脑里再装一整套完整的操作系统（占好几个 GB 内存，开机要几十秒）。
-     - <strong>Docker 容器</strong>：利用 Linux 内核的 <strong>Namespace（命名空间，做视图隔离，让程序以为自己独占机器）</strong> 和 <strong>Cgroups（控制组，限制它最多用多少 CPU 和内存）</strong>，多个容器<strong>共享同一个宿主机操作系统内核</strong>，毫秒级启动、内存开销极小！
-     - <strong>为什么把链码放进 Docker 里跑？</strong> 因为智能合约是业务方自己写的代码，万一里面有死循环或内存泄漏，Docker 沙箱能立刻把它关在笼子里限流/杀掉，<strong>绝对不会拖垮外面的区块链核心节点进程</strong>！</p>
+<ul>
+<li><strong>链码是什么</strong>：就是 Fabric 里的智能合约。它牛在<strong>不需要学小众语言（如以太坊 Solidity）</strong>，直接用主流的 Go、Java、JavaScript 就能写。</li>
+<li><strong>Docker 容器到底是什么？和普通虚拟机（VM）有什么区别？</strong></li>
+<li><strong>虚拟机（如 VMware）</strong>：为了隔离一个程序，硬生生在宿主电脑里再装一整套完整的操作系统（占好几个 GB 内存，开机要几十秒）。</li>
+<li><strong>Docker 容器</strong>：利用 Linux 内核的 <strong>Namespace（命名空间，做视图隔离，让程序以为自己独占机器）</strong> 和 <strong>Cgroups（控制组，限制它最多用多少 CPU 和内存）</strong>，多个容器<strong>共享同一个宿主机操作系统内核</strong>，毫秒级启动、内存开销极小！</li>
+<li><strong>为什么把链码放进 Docker 里跑？</strong> 因为智能合约是业务方自己写的代码，万一里面有死循环或内存泄漏，Docker 沙箱能立刻把它关在笼子里限流/杀掉，<strong>绝对不会拖垮外面的区块链核心节点进程</strong>！</p></li>
+</ul>
 </div>
 <hr>
 <h2 id="p1-s11">P11 · 6.1.4 主流平台二：Corda</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_11.webp" alt="P11 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P11）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_11.webp" alt="P11 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P11）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -337,17 +359,23 @@
 <h3>二、计算机技术（分布式账本 DLT vs 狭义区块链）</h3>
 <ol>
 <li><strong>为什么说 Corda“无区块链结构、无全局账本”？</strong>
-   - 狭义的区块链必须把所有人的交易打包进全局区块并按哈希串联；而 Corda 属于广义的 <strong>DLT（分布式账本技术）</strong>，它底层采用类似比特币的 <strong>UTXO 状态模型（State Object）</strong>，每份金融合约是一个独立状态对象，只保存在<strong>与这笔交易直接相关的参与方节点</strong>的本地关系型数据库里。</li>
+<ul>
+<li>狭义的区块链必须把所有人的交易打包进全局区块并按哈希串联；而 Corda 属于广义的 <strong>DLT（分布式账本技术）</strong>，它底层采用类似比特币的 <strong>UTXO 状态模型（State Object）</strong>，每份金融合约是一个独立状态对象，只保存在<strong>与这笔交易直接相关的参与方节点</strong>的本地关系型数据库里。</li>
+</ul></li>
 <li><strong>点对点通信 vs 全网广播（网络带宽复杂度对比）</strong>：
-   - <strong>全网广播（如比特币）</strong>：一笔交易要泛洪发给全网 $N$ 个节点，通信复杂度至少 $O(N)$，既费带宽又暴露隐私。
-   - <strong>点对点单播（Corda）</strong>：交易只发给交易对手方 + 公证人节点，参与方通常是常数 2~3 个，通信复杂度 <strong>$O(1)$</strong>，隐私性拉满。</li>
+<ul>
+<li><strong>全网广播（如比特币）</strong>：一笔交易要泛洪发给全网 $N$ 个节点，通信复杂度至少 $O(N)$，既费带宽又暴露隐私。</li>
+<li><strong>点对点单播（Corda）</strong>：交易只发给交易对手方 + 公证人节点，参与方通常是常数 2~3 个，通信复杂度 <strong>$O(1)$</strong>，隐私性拉满。</li>
+</ul></li>
 <li><strong>监管观察员节点（Observer Node）</strong>：
-   - 在架构层面原生支持给监管机构（如央行、证监会）配一个只读观察节点，交易发生时可按合规规则自动抄送，完美契合“强监管金融”需求。</li>
+<ul>
+<li>在架构层面原生支持给监管机构（如央行、证监会）配一个只读观察节点，交易发生时可按合规规则自动抄送，完美契合“强监管金融”需求。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p1-s12">P12 · 6.1.4 主流平台三：Quorum</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_12.webp" alt="P12 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P12）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_12.webp" alt="P12 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P12）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -359,16 +387,20 @@
 <h3>二、计算机技术（CFT vs BFT 共识选型 &amp; Gas 清零原理）</h3>
 <ol>
 <li><strong>可插拔共识：Raft vs Istanbul-BFT（提前剧透 6.3 节核心）</strong>：
-   - <strong>Raft（崩溃容错 CFT）</strong>：假设已知联盟节点都是自己人，不会故意撒谎作恶，只会意外断电/死机；速度极快、毫秒级出块。
-   - <strong>Istanbul-BFT（拜占庭容错 BFT）</strong>：假设联盟里可能有被黑客攻破或耍赖撒谎的恶意节点（最多容忍不到 $1/3$ 叛徒），安全性更高。Quorum 允许你按业务信任度二选一。</li>
+<ul>
+<li><strong>Raft（崩溃容错 CFT）</strong>：假设已知联盟节点都是自己人，不会故意撒谎作恶，只会意外断电/死机；速度极快、毫秒级出块。</li>
+<li><strong>Istanbul-BFT（拜占庭容错 BFT）</strong>：假设联盟里可能有被黑客攻破或耍赖撒谎的恶意节点（最多容忍不到 $1/3$ 叛徒），安全性更高。Quorum 允许你按业务信任度二选一。</li>
+</ul></li>
 <li><strong>为什么公有链以太坊不能把 Gas 设为 0，而 Quorum 可以？</strong>
-   - <strong>底层原理</strong>：以太坊智能合约是<strong>图灵完备</strong>的（可以写 <code>while(true)</code> 死循环）。在公有链上，如果不收 Gas 费，匿名黑客写一个死循环合约免费广播出去，就能瞬间把全世界所有节点的 CPU 卡死（拒绝服务攻击 DoS）。
-   - <strong>Quorum 的解法</strong>：因为节点全部实名准入、有合同约束，没人敢故意发死循环瘫痪自己的业务网；同时底层仍保留 <code>Gas Limit</code>（最大步数上限）防止程序员不小心写错死循环，但把 <code>Gas Price</code> 统一设为 <strong>0</strong>，实现“防误死循环 + 零真实转账成本”。</li>
+<ul>
+<li><strong>底层原理</strong>：以太坊智能合约是<strong>图灵完备</strong>的（可以写 <code>while(true)</code> 死循环）。在公有链上，如果不收 Gas 费，匿名黑客写一个死循环合约免费广播出去，就能瞬间把全世界所有节点的 CPU 卡死（拒绝服务攻击 DoS）。</li>
+<li><strong>Quorum 的解法</strong>：因为节点全部实名准入、有合同约束，没人敢故意发死循环瘫痪自己的业务网；同时底层仍保留 <code>Gas Limit</code>（最大步数上限）防止程序员不小心写错死循环，但把 <code>Gas Price</code> 统一设为 <strong>0</strong>，实现“防误死循环 + 零真实转账成本”。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p1-s13">P13 · 6.1.4 主流平台四：Diem（原 Libra）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_13.webp" alt="P13 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P13）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_13.webp" alt="P13 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P13）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -387,7 +419,7 @@
 </div>
 <hr>
 <h2 id="p1-s14">P14 · 6.1.4 主流平台五：FISCO BCOS</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_14.webp" alt="P14 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P14）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_14.webp" alt="P14 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P14）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -400,7 +432,9 @@
 <p>这页包含两个极其漂亮的计算机硬核优化，一定要吃透原理：</p>
 <ol>
 <li><strong>基于有向无环图（DAG）并行执行交易（408 数据结构“图”的绝妙应用！）</strong>：
-   - <strong>DAG（Directed Acyclic Graph）到底是什么？</strong><ul>
+<ul>
+<li><strong>DAG（Directed Acyclic Graph）到底是什么？</strong><ul></li>
+</ul>
 <li>一种“有方向箭头、但绝对不能绕回起点成圈”的图结构。在 408 数据结构里，它专门用来表示<strong>任务的先后依赖关系</strong>（比如学《操作系统》前必须先学《数据结构》）。</li>
 <li><strong>为什么传统区块链只能“单线程串行”，不能直接多线程瞎跑？</strong></li>
 <li>假设区块里有 3 笔交易：<code>Tx1: A 转给 B 10元</code>、<code>Tx2: B 转给 C 5元</code>、<code>Tx3: D 转给 E 20元</code>。</li>
@@ -422,19 +456,21 @@
     end</div></div>
 <ol start="2">
 <li><strong>预编译合约（Precompiled Contract）如何突破 EVM 性能瓶颈？</strong>
-   - <strong>EVM 为什么慢？</strong> 以太坊虚拟机（EVM）是一个<strong>解释型栈式虚拟机</strong>。普通智能合约编译成 EVM 字节码后，每执行一条加减或哈希指令，都要经过虚拟机的软件取指、译码、扣 Gas、栈操作，开销比直接跑本机机器码慢几十到上百倍。
-   - <strong>预编译合约的原理</strong>：把高频、固定的底层逻辑（比如国密 SM2/SM3 验签、CRUD 表操作、权限管理）直接用 <strong>C++ 写成原生二进制机器码</strong>，编译进区块链节点程序里，并分配一个固定的虚拟合约地址。当业务调用该地址时，引擎直接跳过臃肿的 EVM 解释器，<strong>像调用操作系统原生系统调用（syscall）一样全速执行 C++ 代码</strong>，速度提升一个数量级！</li>
+<ul>
+<li><strong>EVM 为什么慢？</strong> 以太坊虚拟机（EVM）是一个<strong>解释型栈式虚拟机</strong>。普通智能合约编译成 EVM 字节码后，每执行一条加减或哈希指令，都要经过虚拟机的软件取指、译码、扣 Gas、栈操作，开销比直接跑本机机器码慢几十到上百倍。</li>
+<li><strong>预编译合约的原理</strong>：把高频、固定的底层逻辑（比如国密 SM2/SM3 验签、CRUD 表操作、权限管理）直接用 <strong>C++ 写成原生二进制机器码</strong>，编译进区块链节点程序里，并分配一个固定的虚拟合约地址。当业务调用该地址时，引擎直接跳过臃肿的 EVM 解释器，<strong>像调用操作系统原生系统调用（syscall）一样全速执行 C++ 代码</strong>，速度提升一个数量级！</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p1-s15">P15 · 6.2 联盟链与公有链的区别（章节过渡页）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_15.webp" alt="P15 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P15）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_15.webp" alt="P15 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P15）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：进入 6.2 节。如果说 6.1 是认识“联盟链长什么样”，6.2 就是把联盟链和公有链按计算机分层架构一层层剖开，做一次全方位的“X 光透视对比”。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s16">P16 · 联盟链与公有链的六层架构区别总览</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_16.webp" alt="P16 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P16）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_16.webp" alt="P16 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P16）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -457,7 +493,7 @@
 </div>
 <hr>
 <h2 id="p1-s17">P17 · 6.2.1 数据层的区别</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_17.webp" alt="P17 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P17）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_17.webp" alt="P17 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P17）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -510,7 +546,7 @@
 </div>
 <hr>
 <h2 id="p1-s18">P18 · 6.2.2 网络层的区别</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_18.webp" alt="P18 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P18）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_18.webp" alt="P18 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P18）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -522,18 +558,24 @@
 <h3>二、计算机技术（408 计网：P2P 拓扑结构与消息扩散模型）</h3>
 <p>课件提到两个极其专业的网络词：<strong>“混合式/结构化 P2P 拓扑”</strong> 与 <strong>“全网广播 vs 通道广播/点对点通信”</strong>，小白一定要搞懂：
 1. <strong>什么是 P2P（Peer-to-Peer，对等网络）？和常见 C/S 架构的区别？</strong>
-   - <strong>C/S（客户端-服务器，如淘宝、B站）</strong>：所有手机都只连中央大服务器，服务器一宕机全员断网。
-   - <strong>P2P（对等网络，如 BT 下载、区块链）</strong>：没有唯一的中心服务器，每台节点电脑既是客户端又是服务器，互相直连转发数据。
+<ul>
+<li><strong>C/S（客户端-服务器，如淘宝、B站）</strong>：所有手机都只连中央大服务器，服务器一宕机全员断网。</li>
+<li><strong>P2P（对等网络，如 BT 下载、区块链）</strong>：没有唯一的中心服务器，每台节点电脑既是客户端又是服务器，互相直连转发数据。</li>
+</ul>
 2. <strong>非结构化 / 混合式拓扑 vs 结构化小规模拓扑</strong>：
-   - <strong>公有链（规模大、动态进出频繁）</strong>：节点随时可能关机或新加入，没法维护死板的固定连线图，只能采用类似 <strong>Gossip（流言/传染病协议）</strong> 的随机邻居泛洪——你把消息传给随机连着的 8 个邻居，他们再各传给自己的 8 个邻居，几跳之后覆盖全网 $N$ 个节点（总消息数至少 $O(N \log N)$ 或更大，延迟达数秒）。
-   - <strong>联盟链（规模小、节点固定稳定）</strong>：一共就 10 个或 20 个已知固定 IP 的机房节点，可以直接拉专线建成<strong>全连接网状拓扑（Mesh）</strong> 或按通道划分的<strong>结构化路由表</strong>。
+<ul>
+<li><strong>公有链（规模大、动态进出频繁）</strong>：节点随时可能关机或新加入，没法维护死板的固定连线图，只能采用类似 <strong>Gossip（流言/传染病协议）</strong> 的随机邻居泛洪——你把消息传给随机连着的 8 个邻居，他们再各传给自己的 8 个邻居，几跳之后覆盖全网 $N$ 个节点（总消息数至少 $O(N \log N)$ 或更大，延迟达数秒）。</li>
+<li><strong>联盟链（规模小、节点固定稳定）</strong>：一共就 10 个或 20 个已知固定 IP 的机房节点，可以直接拉专线建成<strong>全连接网状拓扑（Mesh）</strong> 或按通道划分的<strong>结构化路由表</strong>。</li>
+</ul>
 3. <strong>消息传递的带宽与隐私差异</strong>：
-   - <strong>通道独立广播</strong>（如 Fabric Channel）：只把交易包推给同一个通道订阅列表里的节点；
-   - <strong>点对点单播</strong>（如 Corda）：直接用 TLS 加密 TCP 长连接发给交易对手方，非相关节点在网卡层压根收不到任何数据包！</p>
+<ul>
+<li><strong>通道独立广播</strong>（如 Fabric Channel）：只把交易包推给同一个通道订阅列表里的节点；</li>
+<li><strong>点对点单播</strong>（如 Corda）：直接用 TLS 加密 TCP 长连接发给交易对手方，非相关节点在网卡层压根收不到任何数据包！</p></li>
+</ul>
 </div>
 <hr>
 <h2 id="p1-s19">P19 · 6.2.3 身份层的区别</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_19.webp" alt="P19 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P19）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_19.webp" alt="P19 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P19）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -547,15 +589,19 @@
 1. <strong>扫雷 1</strong>：原图 Xuperchain（百度超级链）准入控制一栏印成了“内置合约<strong>张航</strong>权限系统”，这是原课件的拼写错别字，实际应为 <strong>“内置合约账号权限系统”</strong>。
 2. <strong>扫雷 2</strong>：原图 Libra 智能合约一栏写着“<strong>移动模块</strong>”，这是把 Libra 独创编程语言 <strong>Move</strong> 的模块（Move Module）直译成了“移动模块”，记住它指的是 Move 智能合约模块！
 3. <strong>关键角色与硬核术语拆解</strong>：
-   - <strong>Fabric 的五类节点分工（典型的分布式“执行-排序-验证”解耦架构）</strong>：
-     - <strong>背书节点（Endorser）</strong>：先运行链码模拟执行交易，算完结果盖章背书（不改账本）；
-     - <strong>排序节点（Orderer）</strong>：不管业务细节，专职给所有交易排一个全局死顺序并打成区块；
-     - <strong>提交节点（Committer）</strong>：拿到排序好的区块，检查背书签名合法且没冲突后，正式写入本地账本；
-     - <strong>主节点（Leader）与锚节点（Anchor）</strong>：主节点负责替本组织从排序节点拉区块再内部分发（省跨网带宽），锚节点负责跨组织之间互相发现通信。
-   - <strong>FISCO BCOS 的 AMOP（链上信使协议）</strong>：
+<ul>
+<li><strong>Fabric 的五类节点分工（典型的分布式“执行-排序-验证”解耦架构）</strong>：</li>
+<li><strong>背书节点（Endorser）</strong>：先运行链码模拟执行交易，算完结果盖章背书（不改账本）；</li>
+<li><strong>排序节点（Orderer）</strong>：不管业务细节，专职给所有交易排一个全局死顺序并打成区块；</li>
+<li><strong>提交节点（Committer）</strong>：拿到排序好的区块，检查背书签名合法且没冲突后，正式写入本地账本；</li>
+<li><strong>主节点（Leader）与锚节点（Anchor）</strong>：主节点负责替本组织从排序节点拉区块再内部分发（省跨网带宽），锚节点负责跨组织之间互相发现通信。</li>
+<li><strong>FISCO BCOS 的 AMOP（链上信使协议）</strong>：</li>
+</ul>
      - 类似网络层上的实时点对点消息总线（Message Queue），允许联盟链上不同机构的业务系统直接安全、低延迟地互发即时业务消息，而不必把所有临时沟通都塞进永久账本里。
-   - <strong>WASM 字节码（Xuperchain）vs 二进制代码</strong>：
-     - <strong>WASM（WebAssembly）</strong> 是一种轻量级、跨平台、运行接近原生 CPU 速度的二进制指令格式。用 WASM 虚拟机跑智能合约，开发者可以用 C++、Rust、Go 等多种语言写合约，编译成统一 <code>.wasm</code> 字节码在安全沙箱里高速运行！</p>
+<ul>
+<li><strong>WASM 字节码（Xuperchain）vs 二进制代码</strong>：</li>
+<li><strong>WASM（WebAssembly）</strong> 是一种轻量级、跨平台、运行接近原生 CPU 速度的二进制指令格式。用 WASM 虚拟机跑智能合约，开发者可以用 C++、Rust、Go 等多种语言写合约，编译成统一 <code>.wasm</code> 字节码在安全沙箱里高速运行！</p></li>
+</ul>
 </div>
 <h3>三、私链关联</h3>
 <ul>
@@ -563,7 +609,7 @@
 </ul>
 <hr>
 <h2 id="p1-s20">P20 · 6.2.4 共识层的区别（上）：分叉、确定性与软件升级</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_20.webp" alt="P20 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P20）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_20.webp" alt="P20 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P20）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -577,11 +623,15 @@
 <h3>二、计算机技术（概率性终局 vs 确定性终局 + 软/硬分叉）</h3>
 <p>回扣《第一课》逻辑 02（双花即排序与终局性），这里把两个极易考的分布式概念彻底讲透：
 1. <strong>概率性终局性（Probabilistic Finality）vs 确定性终局性（Deterministic Finality）</strong>：
-   - <strong>公有链（PoW 最长链）</strong>：因为网络延迟不可控，不同矿工可能同时挖出同一高度的合法区块导致<strong>自然分叉</strong>。刚打包进最新区块的交易，在概率上仍有机会被另一条更长的分叉链覆盖回滚（成为“孤块”）。所以比特币规定通常要等 <strong>6 个区块（约 60 分钟）</strong>，让被推翻概率跌到几乎为 0，才敢算“交易确认”——响应时间极慢。
-   - <strong>联盟链（PBFT / Raft 等投票型共识）</strong>：必须先经过节点间多轮通信投票（例如 PBFT 收到超过 $\frac{2}{3}$ 节点的 Commit 投票），<strong>只要区块被正式提交，数学上就绝对不可能再出现另一个冲突的合法区块</strong>！这就是<strong>确定性终局性（即刻终局）</strong>——零分叉、秒级/毫秒级到账，银行系统才敢用！
+<ul>
+<li><strong>公有链（PoW 最长链）</strong>：因为网络延迟不可控，不同矿工可能同时挖出同一高度的合法区块导致<strong>自然分叉</strong>。刚打包进最新区块的交易，在概率上仍有机会被另一条更长的分叉链覆盖回滚（成为“孤块”）。所以比特币规定通常要等 <strong>6 个区块（约 60 分钟）</strong>，让被推翻概率跌到几乎为 0，才敢算“交易确认”——响应时间极慢。</li>
+<li><strong>联盟链（PBFT / Raft 等投票型共识）</strong>：必须先经过节点间多轮通信投票（例如 PBFT 收到超过 $\frac{2}{3}$ 节点的 Commit 投票），<strong>只要区块被正式提交，数学上就绝对不可能再出现另一个冲突的合法区块</strong>！这就是<strong>确定性终局性（即刻终局）</strong>——零分叉、秒级/毫秒级到账，银行系统才敢用！</li>
+</ul>
 2. <strong>软件升级为何在公有链上如此困难？</strong>
-   - <strong>硬分叉（Hard Fork）</strong>：新版本软件放宽了规则，老版本节点不认新版本出的块。在公有链里，没有任何组织能强迫全世界上万个匿名矿工在明天中午 12 点前升级软件，只要有一批矿工拒绝升级，区块链就会永久一分为二。
-   - <strong>联盟链的治理优势</strong>：节点数量有限、运维团队实名在线，软件版本升级就像常规互联网集群的<strong>灰度发布/滚动升级（Rolling Upgrade）</strong>，协调成本极低。</p>
+<ul>
+<li><strong>硬分叉（Hard Fork）</strong>：新版本软件放宽了规则，老版本节点不认新版本出的块。在公有链里，没有任何组织能强迫全世界上万个匿名矿工在明天中午 12 点前升级软件，只要有一批矿工拒绝升级，区块链就会永久一分为二。</li>
+<li><strong>联盟链的治理优势</strong>：节点数量有限、运维团队实名在线，软件版本升级就像常规互联网集群的<strong>灰度发布/滚动升级（Rolling Upgrade）</strong>，协调成本极低。</p></li>
+</ul>
 </div>
 <hr>
 <blockquote>
@@ -594,7 +644,7 @@
 </blockquote>
 <hr>
 <h2 id="p2-s1">P21 · 6.2.4 共识层的区别（下）：核心指标对照表</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_21.webp" alt="P21 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P21）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_21.webp" alt="P21 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P21）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -611,7 +661,7 @@
 </div>
 <hr>
 <h2 id="p2-s2">P22 · 6.2.5 合约层的区别</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_22.webp" alt="P22 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P22）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_22.webp" alt="P22 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P22）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -623,11 +673,15 @@
 <h3>二、计算机技术（图灵完备、停机问题与合约安全治理）</h3>
 <ol>
 <li><strong>为什么公有链非收 Gas 不可？（算法理论中的“停机问题”）</strong>
-   - <strong>是什么</strong>：智能合约支持循环和条件跳转（图灵完备）。计算机科学之父图灵证明过：你无法写一个通用程序提前 100% 判定“任意一段代码会不会陷入死循环”（停机问题不可判定）。
-   - <strong>公有链的无奈解法</strong>：如果免费，匿名黑客写一行 <code>while(true) {}</code> 就能把全世界矿工的 CPU 永远卡死。以太坊发明了 <strong>Gas（燃料计费）</strong>——每执行一条虚拟机汇编指令（如加法耗 3 Gas、写硬盘耗 20000 Gas）就扣费，Gas 耗尽立刻强制抛出异常终止运行，用经济成本堵死死循环 DoS 攻击。</li>
+<ul>
+<li><strong>是什么</strong>：智能合约支持循环和条件跳转（图灵完备）。计算机科学之父图灵证明过：你无法写一个通用程序提前 100% 判定“任意一段代码会不会陷入死循环”（停机问题不可判定）。</li>
+<li><strong>公有链的无奈解法</strong>：如果免费，匿名黑客写一行 <code>while(true) {}</code> 就能把全世界矿工的 CPU 永远卡死。以太坊发明了 <strong>Gas（燃料计费）</strong>——每执行一条虚拟机汇编指令（如加法耗 3 Gas、写硬盘耗 20000 Gas）就扣费，Gas 耗尽立刻强制抛出异常终止运行，用经济成本堵死死循环 DoS 攻击。</li>
+</ul></li>
 <li><strong>为什么联盟链大多不用付 Gas，但必须加强“合约管控”？</strong>
-   - 联盟链参与者全实名，没人敢故意写死循环攻击自家联盟（且底层依然可以用超时时间或 <code>Gas Limit</code> 兜底，只是单价为 0）。
-   - <strong>管控元素包含什么？</strong> 合约部署前的代码审查投票、合约生命周期管理（冻结/解冻/版本升级）、合约函数级别的<strong>调用权限控制（谁能调哪一个函数）</strong>。</li>
+<ul>
+<li>联盟链参与者全实名，没人敢故意写死循环攻击自家联盟（且底层依然可以用超时时间或 <code>Gas Limit</code> 兜底，只是单价为 0）。</li>
+<li><strong>管控元素包含什么？</strong> 合约部署前的代码审查投票、合约生命周期管理（冻结/解冻/版本升级）、合约函数级别的<strong>调用权限控制（谁能调哪一个函数）</strong>。</li>
+</ul></li>
 </ol>
 </div>
 <h3>三、私链关联</h3>
@@ -636,7 +690,7 @@
 </ul>
 <hr>
 <h2 id="p2-s3">P23 · 6.2.6 应用层与其他</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_23.webp" alt="P23 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P23）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_23.webp" alt="P23 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P23）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -654,7 +708,7 @@
 </div>
 <hr>
 <h2 id="p2-s4">P24 · 6.2.7 小结：公有链 vs 联盟链全景终极对照</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_24.webp" alt="P24 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P24）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_24.webp" alt="P24 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P24）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -676,13 +730,13 @@
 </div>
 <hr>
 <h2 id="p2-s5">P25 · 6.3 联盟链的共识机制（章节过渡页）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_25.webp" alt="P25 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P25）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_25.webp" alt="P25 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P25）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：进入全章最硬核的 6.3 节！既然联盟链抛弃了耗电的 PoW 挖矿，那几十个机构节点靠什么算法在“可能断网、可能死机、甚至可能有内鬼叛变”的恶劣网络里，依然对每一笔账达成毫秒级 100% 一致？下面按顺序拆解 <strong>PBFT、Raft</strong> 及其他前沿联盟链共识算法。</p>
 </blockquote>
 <hr>
 <h2 id="p2-s6">P26 · 6.3.1 PBFT 算法：定义、设计目的与容错优势</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_26.webp" alt="P26 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P26）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_26.webp" alt="P26 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P26）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -723,7 +777,7 @@
 </div>
 <hr>
 <h2 id="p2-s7">P27 · 6.3.1 PBFT 算法：基本原理与三大组成协议</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_27.webp" alt="P27 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P27）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_27.webp" alt="P27 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P27）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -738,20 +792,26 @@
 <h3>二、计算机技术（408 OS/DB 必考概念拆解）</h3>
 <ol>
 <li><strong>什么是“复制状态机（SMR，State Machine Replication）”？</strong>
-   - <strong>是什么</strong>：分布式系统里实现高可用一致性的终极通用范式。
-   - <strong>公式</strong>：$\text{相同初始状态} + \text{完全相同顺序的确定性指令序列} \implies \text{必然演进到完全一致的最终状态}$。
-   - <strong>为什么联盟链/数据库主从复制都用它？</strong> 因为只要共识算法保证了每个节点收到的<strong>指令顺序 100% 一致</strong>（比如都是先执行 <code>Tx1</code> 再执行 <code>Tx2</code>），各个节点本地各自算一遍，账本余额自然一分不差！</li>
+<ul>
+<li><strong>是什么</strong>：分布式系统里实现高可用一致性的终极通用范式。</li>
+<li><strong>公式</strong>：$\text{相同初始状态} + \text{完全相同顺序的确定性指令序列} \implies \text{必然演进到完全一致的最终状态}$。</li>
+<li><strong>为什么联盟链/数据库主从复制都用它？</strong> 因为只要共识算法保证了每个节点收到的<strong>指令顺序 100% 一致</strong>（比如都是先执行 <code>Tx1</code> 再执行 <code>Tx2</code>），各个节点本地各自算一遍，账本余额自然一分不差！</li>
+</ul></li>
 <li><strong>检查点协议（Checkpoint）与数据库 Checkpoint 的异同</strong>：
-   - <strong>它解决什么问题？</strong> PBFT 共识过程中每个节点要在内存里缓存大量的 <code>Pre-prepare / Prepare / Commit</code> 投票日志，用来做审计和异常恢复。如果不清理，内存早晚 OOM（内存溢出）崩溃！
-   - <strong>原理</strong>：每处理完固定数量（如 $K=100$ 条）请求，各节点对当前状态打一个<strong>稳定快照（Stable Checkpoint）</strong>，互相广播确认超过 $2f+1$ 份一致后，就可以安全垃圾回收（GC）之前的历史过程日志，顺便帮断线重连的落后节点一键追平进度。</li>
+<ul>
+<li><strong>它解决什么问题？</strong> PBFT 共识过程中每个节点要在内存里缓存大量的 <code>Pre-prepare / Prepare / Commit</code> 投票日志，用来做审计和异常恢复。如果不清理，内存早晚 OOM（内存溢出）崩溃！</li>
+<li><strong>原理</strong>：每处理完固定数量（如 $K=100$ 条）请求，各节点对当前状态打一个<strong>稳定快照（Stable Checkpoint）</strong>，互相广播确认超过 $2f+1$ 份一致后，就可以安全垃圾回收（GC）之前的历史过程日志，顺便帮断线重连的落后节点一键追平进度。</li>
+</ul></li>
 <li><strong>视图切换协议（View Change）</strong>：
-   - PBFT 引入了逻辑编号<strong>视图号 $v$（View Number）</strong>，当前谁当主节点由简单取模公式决定：$\text{Primary} = v \bmod N$。
-   - 当从节点启动的<strong>计时器超时</strong>（主节点迟迟不干活）或发现主节点发了自相矛盾的作恶消息时，从节点广播 <code>VIEW-CHANGE</code> 提议把视图号递增为 $v+1$，从而自动切换到下一位主节点，防止“单点主节点作恶拖死全网”。</li>
+<ul>
+<li>PBFT 引入了逻辑编号<strong>视图号 $v$（View Number）</strong>，当前谁当主节点由简单取模公式决定：$\text{Primary} = v \bmod N$。</li>
+<li>当从节点启动的<strong>计时器超时</strong>（主节点迟迟不干活）或发现主节点发了自相矛盾的作恶消息时，从节点广播 <code>VIEW-CHANGE</code> 提议把视图号递增为 $v+1$，从而自动切换到下一位主节点，防止“单点主节点作恶拖死全网”。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p2-s8">P28 · 6.3.1 PBFT 算法：五阶段文字流程精讲</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_28.webp" alt="P28 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P28）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_28.webp" alt="P28 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P28）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -772,11 +832,13 @@
 2. <strong>第二轮全网广播（Commit 阶段）解决什么？</strong>
    - 解决 <strong>“跨视图切换（换班长时）的数据不丢失问题”</strong>！
    - 设想如果没有 Commit 阶段，节点 1 刚凑齐 <code>Prepared</code> 就直接把交易执行扣款并返回给客户了；但此时节点 2、3 因为网络抖动还没收齐 Prepare 消息，正好这时主节点死机触发<strong>视图切换</strong>！新主节点上台后问大家“序号 5 准备好了吗”，节点 2、3 说没准备好，于是新主节点把序号 5 覆盖成了另一笔交易——结果节点 1 早就扣款了，全网状态彻底分裂！
-   - <strong>加上 Commit 阶段后</strong>：只有当节点收到 $2f+1$ 个 Commit（说明<strong>全网至少有大多数诚实节点都已经知道了“序号 5 处于 Prepared 状态”</strong>），才会真正执行提交！这样就算下一秒立刻换班长，新班长收集大家日志时，由抽屉原理保证<strong>必然能从至少一个诚实节点那里捞出这条已 Prepared 的记录并原样继承</strong>，永远不会回滚覆盖！</p>
+<ul>
+<li><strong>加上 Commit 阶段后</strong>：只有当节点收到 $2f+1$ 个 Commit（说明<strong>全网至少有大多数诚实节点都已经知道了“序号 5 处于 Prepared 状态”</strong>），才会真正执行提交！这样就算下一秒立刻换班长，新班长收集大家日志时，由抽屉原理保证<strong>必然能从至少一个诚实节点那里捞出这条已 Prepared 的记录并原样继承</strong>，永远不会回滚覆盖！</p></li>
+</ul>
 </div>
 <hr>
 <h2 id="p2-s9">P29 · 6.3.1 PBFT 算法：五阶段交互时序图深度解读</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_29.webp" alt="P29 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P29）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_29.webp" alt="P29 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P29）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -841,7 +903,7 @@
 </div>
 <hr>
 <h2 id="p2-s10">P30 · 6.3.1 PBFT 算法：特点与工程应用</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_30.webp" alt="P30 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P30）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_30.webp" alt="P30 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P30）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -853,16 +915,20 @@
 <h3>二、计算机技术（中心化主节点瓶颈与工业魔改版）</h3>
 <ol>
 <li><strong>为什么说“实际算法流程依然基于中心化假设且易受攻击”？</strong>
-   - 在每一个视图（View）内，只有唯一的主节点（Primary）负责给请求排号发 <code>Pre-prepare</code>，客户端流量和带宽压力高度集中在主节点身上。黑客如果用 <strong>DDoS（分布式拒绝服务攻击）</strong> 精准瘫痪主节点的 IP，就会不断迫使系统进入高开销的 <code>View Change</code> 视图切换，导致 TPS 断崖式暴跌。</li>
+<ul>
+<li>在每一个视图（View）内，只有唯一的主节点（Primary）负责给请求排号发 <code>Pre-prepare</code>，客户端流量和带宽压力高度集中在主节点身上。黑客如果用 <strong>DDoS（分布式拒绝服务攻击）</strong> 精准瘫痪主节点的 IP，就会不断迫使系统进入高开销的 <code>View Change</code> 视图切换，导致 TPS 断崖式暴跌。</li>
+</ul></li>
 <li><strong>工业界的演化与应用</strong>：
-   - <strong>Fabric 早期版本（v0.6）</strong>：曾内置 PBFT，但后来为了追求更高扩展性与模块化排序服务，默认切换成了 Raft 排序集群；
-   - <strong>Istanbul-BFT（IBFT，Quorum 采用）</strong>：借鉴 PBFT 思想，加入了<strong>轮换提议者（每个区块轮流换主节点）</strong> 和动态增删验证者机制，避免固定主节点长期被盯上；
-   - <strong>FISCO BCOS（早期 PBFT/FBFT）</strong>：结合流水线与签名聚合优化，将传统 PBFT 的延迟进一步压低。</li>
+<ul>
+<li><strong>Fabric 早期版本（v0.6）</strong>：曾内置 PBFT，但后来为了追求更高扩展性与模块化排序服务，默认切换成了 Raft 排序集群；</li>
+<li><strong>Istanbul-BFT（IBFT，Quorum 采用）</strong>：借鉴 PBFT 思想，加入了<strong>轮换提议者（每个区块轮流换主节点）</strong> 和动态增删验证者机制，避免固定主节点长期被盯上；</li>
+<li><strong>FISCO BCOS（早期 PBFT/FBFT）</strong>：结合流水线与签名聚合优化，将传统 PBFT 的延迟进一步压低。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p2-s11">P31 · 6.3.2 Raft 算法：定义与基本原理</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_31.webp" alt="P31 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P31）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_31.webp" alt="P31 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P31）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -874,8 +940,10 @@
 <h3>二、计算机技术（CFT vs BFT 与 $N \ge 2f+1$ 容错公式！）</h3>
 <p>这是分布式系统和面试中最核心的对比，必须刻进 DNA 里：
 1. <strong>非拜占庭容错（CFT，Crash Fault Tolerance）到底是什么？</strong>
-   - <strong>假设前提</strong>：网络里可能会丢包、延迟，机器可能会断电死机重启，但<strong>只要一台机器活着，它就一定老老实实按代码协议办事，绝不篡改消息、绝不两面撒谎</strong>！
-   - <strong>容错公式</strong>：因为不需要防坏人投假票，只要保证还活着的正常节点占<strong>严格多数（过半数）</strong> 即可选出唯一领导、避免脑裂！</p>
+<ul>
+<li><strong>假设前提</strong>：网络里可能会丢包、延迟，机器可能会断电死机重启，但<strong>只要一台机器活着，它就一定老老实实按代码协议办事，绝不篡改消息、绝不两面撒谎</strong>！</li>
+<li><strong>容错公式</strong>：因为不需要防坏人投假票，只要保证还活着的正常节点占<strong>严格多数（过半数）</strong> 即可选出唯一领导、避免脑裂！</p></li>
+</ul>
 <div class="bc-math-block">$$N \ge 2f + 1$$</div>
 <ul>
 <li><strong>与 PBFT 对比容错成本</strong>：<ul>
@@ -890,7 +958,7 @@
 </div>
 <hr>
 <h2 id="p2-s12">P32 · 6.3.2 Raft 算法：步骤 1——领导者选举（状态机图解）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_32.webp" alt="P32 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P32）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_32.webp" alt="P32 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P32）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -911,15 +979,19 @@
     Leader --&gt; [*]: 正常领导决策 / 节点宕机失效</div></div>
 <ol>
 <li><strong>什么是心跳机制（Heartbeat）？</strong>
-   - Leader 周期性（比如每 50ms）向所有 Follower 发送空的 <code>AppendEntries RPC</code>（日志追加远程过程调用）。Follower 只要收到心跳，就把自己的“选举倒计时闹钟”重置清零，乖乖继续当小弟。</li>
+<ul>
+<li>Leader 周期性（比如每 50ms）向所有 Follower 发送空的 <code>AppendEntries RPC</code>（日志追加远程过程调用）。Follower 只要收到心跳，就把自己的“选举倒计时闹钟”重置清零，乖乖继续当小弟。</li>
+</ul></li>
 <li><strong>为什么每个节点的选举超时时间（Election Timeout）必须设为随机值（如 150ms ~ 300ms）？</strong>
-   - <strong>反证法秒懂</strong>：如果所有 4 个 Follower 的超时时间都死板地写死成 <code>200ms</code>，那么 Leader 宕机满 200ms 那一瞬间，4 个人会<strong>同一毫秒一起跳出来当 Candidate，并且每人都把唯一的一张票先投给自己</strong>！结果谁也拿不到过半数（平票死锁 Split Vote），下一轮 200ms 后又同时平票，整个集群永远瘫痪！
-   - <strong>随机化打破对称性（Symmetry Breaking）</strong>：让每个节点在 <code>[150ms, 300ms]</code> 之间随机抽签一个倒计时，极大概率会有某一个节点率先超时拉票，迅速收割还在倒计时的其他节点选票，<strong>往往一轮（不到半秒）就能和平选出唯一 Leader</strong>！就算万一撞巧出现平票（原图“情况 2”），下一轮重新随机抽签也能瞬间破局。</li>
+<ul>
+<li><strong>反证法秒懂</strong>：如果所有 4 个 Follower 的超时时间都死板地写死成 <code>200ms</code>，那么 Leader 宕机满 200ms 那一瞬间，4 个人会<strong>同一毫秒一起跳出来当 Candidate，并且每人都把唯一的一张票先投给自己</strong>！结果谁也拿不到过半数（平票死锁 Split Vote），下一轮 200ms 后又同时平票，整个集群永远瘫痪！</li>
+<li><strong>随机化打破对称性（Symmetry Breaking）</strong>：让每个节点在 <code>[150ms, 300ms]</code> 之间随机抽签一个倒计时，极大概率会有某一个节点率先超时拉票，迅速收割还在倒计时的其他节点选票，<strong>往往一轮（不到半秒）就能和平选出唯一 Leader</strong>！就算万一撞巧出现平票（原图“情况 2”），下一轮重新随机抽签也能瞬间破局。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p2-s13">P33 · 6.3.2 Raft 算法：步骤 2——分类账复制（与 PBFT 复杂度巅峰对决！）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_33.webp" alt="P33 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P33）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_33.webp" alt="P33 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P33）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -937,8 +1009,10 @@
 </ul>
 </li>
 <li><strong>🔥 必考硬核手算：PBFT 通信复杂度 $O(N^2)$ vs Raft 通信复杂度 $O(N)$！</strong>
-   - 在 Raft 里，Follower 之间<strong>压根不需要互相通信广播</strong>，全部是“Leader 1 对多扇出发送 + Follower 1 对 1 回复确认”，单次日志复制总共只需要发 <strong>$2(N-1)$</strong> 条消息，通信复杂度仅为<strong>线性级 $O(N)$</strong>！
-   - 我们拿同一批联盟规模直接算账对比：</li>
+<ul>
+<li>在 Raft 里，Follower 之间<strong>压根不需要互相通信广播</strong>，全部是“Leader 1 对多扇出发送 + Follower 1 对 1 回复确认”，单次日志复制总共只需要发 <strong>$2(N-1)$</strong> 条消息，通信复杂度仅为<strong>线性级 $O(N)$</strong>！</li>
+<li>我们拿同一批联盟规模直接算账对比：</li>
+</ul></li>
 </ol>
 <div class="bc-table-wrap"><table>
 <thead>
@@ -982,7 +1056,7 @@
 </div>
 <hr>
 <h2 id="p2-s14">P34 · 6.3.2 Raft 算法：步骤 3——安全性约束</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_34.webp" alt="P34 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P34）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_34.webp" alt="P34 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P34）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -994,15 +1068,19 @@
 <h3>二、计算机技术（拆解 Raft 论文中最精妙的两大安全性铁律）</h3>
 <p>原图列出的两条约束对应 Raft 经典论文中的 <strong>Election Restriction（选举限制）</strong> 与 <strong>Committing entries from previous terms（旧任期日志提交规则）</strong>：
 1. <strong>约束一：选举限制（保证新 Leader 必然包含所有已提交日志）</strong>
-   - <strong>原理</strong>：Candidate 拉票时（<code>RequestVote RPC</code>）必须亮出自己最后一条日志的<strong>任期号（Term）</strong> 和<strong>索引号（Index）</strong>。投票人对比自己的日志，如果发现候选人的日志比自己旧，直接拒绝投票！
-   - <strong>数学保障</strong>：因为任何一条已经提交的日志，必然至少存在于<strong>多数派（超过一半）</strong> 节点上；而新当选的 Leader 也必须获得<strong>多数派</strong>的选票。由集合论/抽屉原理，两个多数派的交集<strong>至少包含 1 个公共节点</strong>！所以新 Leader 的日志绝对不可能漏掉任何一条已提交的历史命令！
+<ul>
+<li><strong>原理</strong>：Candidate 拉票时（<code>RequestVote RPC</code>）必须亮出自己最后一条日志的<strong>任期号（Term）</strong> 和<strong>索引号（Index）</strong>。投票人对比自己的日志，如果发现候选人的日志比自己旧，直接拒绝投票！</li>
+<li><strong>数学保障</strong>：因为任何一条已经提交的日志，必然至少存在于<strong>多数派（超过一半）</strong> 节点上；而新当选的 Leader 也必须获得<strong>多数派</strong>的选票。由集合论/抽屉原理，两个多数派的交集<strong>至少包含 1 个公共节点</strong>！所以新 Leader 的日志绝对不可能漏掉任何一条已提交的历史命令！</li>
+</ul>
 2. <strong>约束二：新 Leader 只能直接提交当前任期（Current Term）的日志，借此间接提交旧任期日志</strong>
-   - <strong>为什么不能直接按“过半数”去提交前任留下的旧日志？</strong>（这是 Raft 论文著名的 Figure 8 陷阱！）因为如果旧任期一条未提交日志虽然复制到了过半数节点，但在某些极端连续宕机重启场景下，仍可能被一个持有更高任期新日志的 Leader 覆盖掉。
-   - <strong>Raft 的优雅解法</strong>：新 Leader 上任后，绝不直接把前任遗留的旧日志标为 <code>Committed</code>，而是等自己<strong>当前新任期</strong>写入至少一条新日志（或空操作日志 <code>No-op</code>）并成功复制到多数派并提交后，利用日志的<strong>前缀匹配性质（Log Matching Property）</strong>——只要第 100 条提交了，排在它前面的第 1~99 条旧任期日志也就自动被彻底锁死、间接完成提交！</p>
+<ul>
+<li><strong>为什么不能直接按“过半数”去提交前任留下的旧日志？</strong>（这是 Raft 论文著名的 Figure 8 陷阱！）因为如果旧任期一条未提交日志虽然复制到了过半数节点，但在某些极端连续宕机重启场景下，仍可能被一个持有更高任期新日志的 Leader 覆盖掉。</li>
+<li><strong>Raft 的优雅解法</strong>：新 Leader 上任后，绝不直接把前任遗留的旧日志标为 <code>Committed</code>，而是等自己<strong>当前新任期</strong>写入至少一条新日志（或空操作日志 <code>No-op</code>）并成功复制到多数派并提交后，利用日志的<strong>前缀匹配性质（Log Matching Property）</strong>——只要第 100 条提交了，排在它前面的第 1~99 条旧任期日志也就自动被彻底锁死、间接完成提交！</p></li>
+</ul>
 </div>
 <hr>
 <h2 id="p2-s15">P35 · 6.3.2 Raft 算法：特点与应用</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_35.webp" alt="P35 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P35）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_35.webp" alt="P35 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P35）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><em>(注：原课件本页左上角标题误印为 <code>6.3.1 RAFT算法</code>，实际承接前四页，属于 <code>6.3.2 Raft算法</code> 的收尾总结。)</em></p>
 </blockquote>
@@ -1029,7 +1107,7 @@
 </ul>
 <hr>
 <h2 id="p2-s16">P36 · 6.3.3 其他共识算法简介（上）：Tendermint 与哈希图（Hashgraph）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_36.webp" alt="P36 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P36）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_36.webp" alt="P36 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P36）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1045,11 +1123,15 @@
 <h3>二、计算机技术（408 图论 + 异步 BFT 核心拆解）</h3>
 <ol>
 <li><strong>Tendermint 算法（Cosmos 生态与多链引擎基石）</strong>：
-   - <strong>角色与流程</strong>：每一轮轮流选出一个<strong>提议者（Proposer）</strong> 打包新区块，其余<strong>验证者（Validator）</strong> 依次执行 <code>Pre-vote（预投票）</code> 和 <code>Pre-commit（预提交）</code> 两阶段投票（同样要求超过 $\frac{2}{3}$ 权重）。
-   - <strong>锁定机制（Locking）</strong>：当一个验证者看到某个区块收到了超过 $\frac{2}{3}$ 的 Pre-vote，它就会<strong>锁定（Lock）</strong> 在这个区块上，并在 Pre-commit 阶段投它；如果本轮因网络超时没能敲定，进入下一轮时它也不能轻易解锁改投别的冲突块——这用极其优雅的状态约束，把 PBFT 复杂的“正常流程 + 视图切换”两套协议合并成了一套简洁的轮换循环，并且做成了独立解耦的共识引擎（通过 <strong>ABCI 接口</strong>可无缝对接 Hyperledger Burrow 或 Ethermint 的 EVM）。</li>
+<ul>
+<li><strong>角色与流程</strong>：每一轮轮流选出一个<strong>提议者（Proposer）</strong> 打包新区块，其余<strong>验证者（Validator）</strong> 依次执行 <code>Pre-vote（预投票）</code> 和 <code>Pre-commit（预提交）</code> 两阶段投票（同样要求超过 $\frac{2}{3}$ 权重）。</li>
+<li><strong>锁定机制（Locking）</strong>：当一个验证者看到某个区块收到了超过 $\frac{2}{3}$ 的 Pre-vote，它就会<strong>锁定（Lock）</strong> 在这个区块上，并在 Pre-commit 阶段投它；如果本轮因网络超时没能敲定，进入下一轮时它也不能轻易解锁改投别的冲突块——这用极其优雅的状态约束，把 PBFT 复杂的“正常流程 + 视图切换”两套协议合并成了一套简洁的轮换循环，并且做成了独立解耦的共识引擎（通过 <strong>ABCI 接口</strong>可无缝对接 Hyperledger Burrow 或 Ethermint 的 EVM）。</li>
+</ul></li>
 <li><strong>哈希图算法（Hashgraph，异步 BFT 代表）</strong>：
-   - <strong>底层数据结构</strong>：不是单链条，而是一张由“八卦事件节点”连成的<strong>有向无环图（DAG）</strong>。
-   - <strong>两大绝招</strong>：<ul>
+<ul>
+<li><strong>底层数据结构</strong>：不是单链条，而是一张由“八卦事件节点”连成的<strong>有向无环图（DAG）</strong>。</li>
+<li><strong>两大绝招</strong>：<ul></li>
+</ul>
 <li><strong>Gossip about Gossip（关于八卦的八卦）</strong>：每次节点随机挑一个邻居同步事件时，额外附上两个极小的父哈希指针（“我自己上一条事件哈希” + “我刚听到的邻居事件哈希”），只需极小带宽就在全网同步了完整的事件因果拓扑图；</li>
 <li><strong>虚拟投票（Virtual Voting）</strong>：因为全网节点最终看到的这张哈希图拓扑结构完全相同，任何节点只需在本地 CPU 上运行确定性图算法，就能推算出“如果真的让大家投票，其他节点会投什么票”，彻底省去了 PBFT 令人头疼的 $O(N^2)$ 显式全网投票消息洪流！</li>
 </ul>
@@ -1076,7 +1158,7 @@
 </blockquote>
 <hr>
 <h2 id="p3-s1">P37 · 6.3.3 其他共识算法简介（下）：SCP、PoET 与 LibraBFT</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_37.webp" alt="P37 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P37）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_37.webp" alt="P37 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P37）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1091,13 +1173,19 @@
 <h3>二、计算机技术（408 计组/OS + 算法复杂度大拆解！）</h3>
 <ol>
 <li><strong>SCP（Stellar 共识协议）与 FBA（联邦拜占庭协议）</strong>
-   - <strong>是什么</strong>：一种不需要预先定死“全网总人数 $N$”的拜占庭容错算法，核心结构叫 <strong>法定人数切片（Quorum Slice）</strong>。
-   - <strong>和 PBFT 的区别</strong>：PBFT 要求所有节点都认同一张相同的成员名单并凑够超过 $2/3$ 投票；SCP 允许每个节点<strong>自己选自己信任的小圈子</strong>（灵活信任），只要不同圈子之间存在重叠交集（图论中的连通/相交性），就能保证全局安全且不会分裂。</li>
+<ul>
+<li><strong>是什么</strong>：一种不需要预先定死“全网总人数 $N$”的拜占庭容错算法，核心结构叫 <strong>法定人数切片（Quorum Slice）</strong>。</li>
+<li><strong>和 PBFT 的区别</strong>：PBFT 要求所有节点都认同一张相同的成员名单并凑够超过 $2/3$ 投票；SCP 允许每个节点<strong>自己选自己信任的小圈子</strong>（灵活信任），只要不同圈子之间存在重叠交集（图论中的连通/相交性），就能保证全局安全且不会分裂。</li>
+</ul></li>
 <li><strong>PoET（消逝时间证明）与 TEE（可信执行环境）——计组 + 操作系统硬件安全！</strong>
-   - <strong>TEE（如 Intel SGX）到底是什么？</strong>：普通电脑上，操作系统内核（<code>root</code> 最高权限）可以随便偷看或篡改任何软件的内存数据——如果你用普通软件写个 <code>sleep(random())</code>，黑客改一行代码把等待时间改成 <code>0.001</code> 秒就作弊成功了。<strong>TEE 是 CPU 硬件层划出的一块“加密防窥飞地（Enclave）”</strong>，里面的代码和内存数据由 CPU 芯片硬件加密保护，<strong>连操作系统内核和机房管理员都改不了里面的计时器</strong>！
-   - <strong>原理与优缺点</strong>：PoET 把 PoW 的“拼算力哈希竞赛”换成“在 TEE 硬件里生成随机等待时间 + 附带硬件远程证明（Attestation）”，节点醒来后拿硬件签名证明“我真的老老实实等够了随机时间”。优点是几乎零能耗；缺点是<strong>信任迁移</strong>（呼应第一课逻辑 03）——你必须高度信任芯片厂商（如 Intel）的硬件没后门、没侧信道漏洞。代表平台为 <strong>Hyperledger Sawtooth</strong>。</li>
+<ul>
+<li><strong>TEE（如 Intel SGX）到底是什么？</strong>：普通电脑上，操作系统内核（<code>root</code> 最高权限）可以随便偷看或篡改任何软件的内存数据——如果你用普通软件写个 <code>sleep(random())</code>，黑客改一行代码把等待时间改成 <code>0.001</code> 秒就作弊成功了。<strong>TEE 是 CPU 硬件层划出的一块“加密防窥飞地（Enclave）”</strong>，里面的代码和内存数据由 CPU 芯片硬件加密保护，<strong>连操作系统内核和机房管理员都改不了里面的计时器</strong>！</li>
+<li><strong>原理与优缺点</strong>：PoET 把 PoW 的“拼算力哈希竞赛”换成“在 TEE 硬件里生成随机等待时间 + 附带硬件远程证明（Attestation）”，节点醒来后拿硬件签名证明“我真的老老实实等够了随机时间”。优点是几乎零能耗；缺点是<strong>信任迁移</strong>（呼应第一课逻辑 03）——你必须高度信任芯片厂商（如 Intel）的硬件没后门、没侧信道漏洞。代表平台为 <strong>Hyperledger Sawtooth</strong>。</li>
+</ul></li>
 <li><strong>LibraBFT（注意：PPT 原文里“LibraBET”为印刷笔误，全称 LibraBFT）与 HotStuff 复杂度降维！</strong>
-   - <strong>为什么 PBFT 撑不起大节点数？算一笔复杂度账！</strong><ul>
+<ul>
+<li><strong>为什么 PBFT 撑不起大节点数？算一笔复杂度账！</strong><ul></li>
+</ul>
 <li>前面 PBFT 的 Prepare 和 Commit 两阶段都是 <strong>全网两两广播（All-to-All）</strong>，单轮消息数是 $N(N-1)$，时间/通信复杂度为 <strong>$O(N^2)$</strong>；</li>
 <li>假设联盟里有 $N = 100$ 个机构节点：PBFT 光一轮两两广播就要发 <strong>$100 \times 99 = 9,900$ 条</strong>消息（两阶段近 <strong>20,000 条</strong>），网络瞬间拥堵；</li>
 <li><strong>HotStuff / LibraBFT 怎么破解？</strong> 它把网状拓扑改成了<strong>星型通信（Star Topology）</strong> + <strong>门限签名聚合（Threshold Signature）</strong>：所有从节点只把投票发给主节点（$N$ 条），主节点把收到的 $2f+1$ 个签名在密码学上<strong>压缩聚合成 1 个固定大小的法定人数证书（QC, Quorum Certificate）</strong>，再广播给所有人（$N$ 条）！</li>
@@ -1108,13 +1196,13 @@
 </div>
 <hr>
 <h2 id="p3-s2">P38 · 6.4 联盟链的准入机制（章节过渡页）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_38.webp" alt="P38 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P38）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_38.webp" alt="P38 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P38）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本节导读</strong>：公有链“来者不拒”，联盟链“验明正身才开门”。从本页开始，我们正式拆解联盟链的四大支柱之一——<strong>准入机制（身份认证 + 权限控制）</strong>，看懂企业级区块链是如何把闲杂人等挡在门外、又如何精细分配内部权限的。</p>
 </blockquote>
 <hr>
 <h2 id="p3-s3">P39 · 什么是准入机制？（准入 = 认证 + 授权）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_39.webp" alt="P39 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P39）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_39.webp" alt="P39 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P39）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1142,7 +1230,7 @@
 </ul>
 <hr>
 <h2 id="p3-s4">P40 · 6.4.1 认证与授权的基本概念</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_40.webp" alt="P40 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P40）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_40.webp" alt="P40 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P40）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1196,7 +1284,7 @@
 </div>
 <hr>
 <h2 id="p3-s5">P41 · 6.4.1 认证与授权的区别</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_41.webp" alt="P41 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P41）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_41.webp" alt="P41 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P41）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1216,7 +1304,9 @@
 </ul>
 </li>
 <li><strong>和传统 MySQL 数据库的对比</strong>：
-   - 在 MySQL 里，你执行 <code>mysql -u student -p</code> 输入密码连上服务器，这是<strong>认证</strong>；连上之后，MySQL 内部去查 <code>mysql.db</code> / <code>mysql.tables_priv</code> 系统权限表，看管理员有没有给你 <code>GRANT SELECT</code> 或 <code>GRANT DELETE</code> 权限，这是<strong>授权</strong>。</li>
+<ul>
+<li>在 MySQL 里，你执行 <code>mysql -u student -p</code> 输入密码连上服务器，这是<strong>认证</strong>；连上之后，MySQL 内部去查 <code>mysql.db</code> / <code>mysql.tables_priv</code> 系统权限表，看管理员有没有给你 <code>GRANT SELECT</code> 或 <code>GRANT DELETE</code> 权限，这是<strong>授权</strong>。</li>
+</ul></li>
 <li><strong>认证与授权的完整拦截时序图</strong>：</li>
 </ol>
 <div class="bc-mermaid-wrap"><div class="mermaid">sequenceDiagram
@@ -1245,7 +1335,7 @@
 </ul>
 <hr>
 <h2 id="p3-s6">P42 · 6.4.2 联盟链中的认证机制（PKI 与数字证书）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_42.webp" alt="P42 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P42）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_42.webp" alt="P42 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P42）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1258,12 +1348,16 @@
 <p>PPT 提到联盟链认证的基本原理是 <strong>“基于密钥的数字证书机制”</strong>，这就是计算机网络与信息安全里大名鼎鼎的 <strong>PKI（Public Key Infrastructure，公钥基础设施）</strong>：</p>
 <ol>
 <li><strong>为什么光有非对称加密（公钥/私钥）还不够，非要多搞个“数字证书”和“CA”？</strong>
-   - <strong>痛点（中间人攻击 MITM）</strong>：假设 A 银行想把公钥发给 B 银行，黑客中途拦截，把公钥悄悄替换成黑客自己的公钥发给 B 银行。B 银行根本分不清这串冷冰冰的乱码到底属于 A 银行还是黑客！
-   - <strong>CA（Certificate Authority，证书颁发机构）的作用</strong>：引入全联盟公认的“电子公安局”——CA。CA 核实完 A 银行的线下真实身份后，用 <strong>CA 自己的私钥</strong> 给“A 银行名字 + A 银行公钥 + 有效期 + 证书序列号”打上一个防伪数字签名，打包成一份 <strong>X.509 数字证书</strong>。
-   - <strong>新手极易误解的工程细节澄清</strong>：PPT 写“获得一个包含一对代表用户身份密钥的数字身份证书”——在实际密码学工程中，<strong>公开的数字证书（<code>.crt</code>/<code>.pem</code>）里只放你的【公钥】+【身份信息】+【CA 的签名】</strong>，你的 <strong>【私钥】严格保存在你自己的本地安全目录/硬件模块里，绝不写进对外公开的证书中</strong>！验证时，别人先用全网公开的 <strong>CA 公钥</strong> 验真证书没被改（$O(1)$），确认里面的公钥确实归你，再用你的公钥验你的交易签名（$O(1)$）。</li>
+<ul>
+<li><strong>痛点（中间人攻击 MITM）</strong>：假设 A 银行想把公钥发给 B 银行，黑客中途拦截，把公钥悄悄替换成黑客自己的公钥发给 B 银行。B 银行根本分不清这串冷冰冰的乱码到底属于 A 银行还是黑客！</li>
+<li><strong>CA（Certificate Authority，证书颁发机构）的作用</strong>：引入全联盟公认的“电子公安局”——CA。CA 核实完 A 银行的线下真实身份后，用 <strong>CA 自己的私钥</strong> 给“A 银行名字 + A 银行公钥 + 有效期 + 证书序列号”打上一个防伪数字签名，打包成一份 <strong>X.509 数字证书</strong>。</li>
+<li><strong>新手极易误解的工程细节澄清</strong>：PPT 写“获得一个包含一对代表用户身份密钥的数字身份证书”——在实际密码学工程中，<strong>公开的数字证书（<code>.crt</code>/<code>.pem</code>）里只放你的【公钥】+【身份信息】+【CA 的签名】</strong>，你的 <strong>【私钥】严格保存在你自己的本地安全目录/硬件模块里，绝不写进对外公开的证书中</strong>！验证时，别人先用全网公开的 <strong>CA 公钥</strong> 验真证书没被改（$O(1)$），确认里面的公钥确实归你，再用你的公钥验你的交易签名（$O(1)$）。</li>
+</ul></li>
 <li><strong>PPT 强调的两层“认证内容”有什么区别？</strong>
-   - <strong>对用户身份的简单认证（接入层）</strong>：就像连入联盟链网络时的 <strong>mTLS（双向 TLS）握手</strong>——普通浏览器逛淘宝是<strong>单向 TLS</strong>（你验淘宝证书，淘宝不验你的证书）；联盟链节点互联普遍是 <strong>双向 mTLS</strong>，双方都要亮出 CA 颁发的证书，先确认身份再建立加密 TCP 通道。
-   - <strong>参与交易活动的全流程认证（业务层）</strong>：进门之后不是就彻底不管了！用户发起的每一笔交易提案、背书节点的每一次签名背书、排序节点的打包，都要附带证书和私钥签名，链上每个环节都能离线独立复核“这笔钱到底是谁签的字”，做到<strong>全流程不可抵赖</strong>。</li>
+<ul>
+<li><strong>对用户身份的简单认证（接入层）</strong>：就像连入联盟链网络时的 <strong>mTLS（双向 TLS）握手</strong>——普通浏览器逛淘宝是<strong>单向 TLS</strong>（你验淘宝证书，淘宝不验你的证书）；联盟链节点互联普遍是 <strong>双向 mTLS</strong>，双方都要亮出 CA 颁发的证书，先确认身份再建立加密 TCP 通道。</li>
+<li><strong>参与交易活动的全流程认证（业务层）</strong>：进门之后不是就彻底不管了！用户发起的每一笔交易提案、背书节点的每一次签名背书、排序节点的打包，都要附带证书和私钥签名，链上每个环节都能离线独立复核“这笔钱到底是谁签的字”，做到<strong>全流程不可抵赖</strong>。</li>
+</ul></li>
 </ol>
 <div class="bc-mermaid-wrap"><div class="mermaid">sequenceDiagram
     autonumber
@@ -1285,7 +1379,7 @@
 </ul>
 <hr>
 <h2 id="p3-s7">P43 · 6.4.3 联盟链中的授权机制（授予与 CRL 吊销）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_43.webp" alt="P43 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P43）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_43.webp" alt="P43 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P43）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1299,13 +1393,19 @@
 <h3>二、计算机技术（白名单 vs 证书链的复杂度差距 + CRL 工作原理）</h3>
 <ol>
 <li><strong>授权的两级粒度</strong>：
-   - <strong>粗粒度接入权</strong>：只决定能不能接入网络或某个隔离通道（Channel）；
-   - <strong>细粒度角色权限（RBAC）</strong>：把节点绑定成不同角色——比如在 Fabric 里分为只管背书的 Endorser、管排序的 Orderer、只存账本的 Committer，或只读不写的审计观察者（Observer）。</li>
+<ul>
+<li><strong>粗粒度接入权</strong>：只决定能不能接入网络或某个隔离通道（Channel）；</li>
+<li><strong>细粒度角色权限（RBAC）</strong>：把节点绑定成不同角色——比如在 Fabric 里分为只管背书的 Endorser、管排序的 Orderer、只存账本的 Committer，或只读不写的审计观察者（Observer）。</li>
+</ul></li>
 <li><strong>授予新节点权限的两种机制，工程成本差在哪？</strong>
-   - <strong>① 基于公钥的节点授权（静态白名单）</strong>：每个老节点本地都存一份允许通信的公钥清单。来一个新人，必须通知全网所有 $N$ 个老节点修改白名单配置，运维同步成本是 <strong>$O(N)$</strong>；节点少时简单直观，节点多了极其痛苦。
-   - <strong>② 基于证书的节点授权（CA 信任链）</strong>：老节点压根不用背所有人的公钥，本地只需要存 <strong>1 个 CA 根证书公钥</strong>！新节点只要拿着 CA 签发的新证书来敲门，老节点现场 $O(1)$ 验一下 CA 签名和证书里的角色字段，直接动态放行，<strong>无需改动老节点配置</strong>！</li>
+<ul>
+<li><strong>① 基于公钥的节点授权（静态白名单）</strong>：每个老节点本地都存一份允许通信的公钥清单。来一个新人，必须通知全网所有 $N$ 个老节点修改白名单配置，运维同步成本是 <strong>$O(N)$</strong>；节点少时简单直观，节点多了极其痛苦。</li>
+<li><strong>② 基于证书的节点授权（CA 信任链）</strong>：老节点压根不用背所有人的公钥，本地只需要存 <strong>1 个 CA 根证书公钥</strong>！新节点只要拿着 CA 签发的新证书来敲门，老节点现场 $O(1)$ 验一下 CA 签名和证书里的角色字段，直接动态放行，<strong>无需改动老节点配置</strong>！</li>
+</ul></li>
 <li><strong>吊销机制：什么是 CRL（Certificate Revocation List，证书吊销列表）？</strong>
-   - <strong>数据结构是什么？</strong>：它是 PKI 体系里由 CA 定期生成并<strong>亲笔签名</strong>（防篡改！）的一份结构化黑名单文件，核心字段就是 PPT 写的：<ul>
+<ul>
+<li><strong>数据结构是什么？</strong>：它是 PKI 体系里由 CA 定期生成并<strong>亲笔签名</strong>（防篡改！）的一份结构化黑名单文件，核心字段就是 PPT 写的：<ul></li>
+</ul>
 <li>颁发机构名（CA Issuer）</li>
 <li><strong>已吊销的证书序列号列表（Serial Numbers）</strong></li>
 <li>对应的<strong>吊销日期</strong>与下次更新时间</li>
@@ -1318,7 +1418,7 @@
 </div>
 <hr>
 <h2 id="p3-s8">P44 · 6.4.3 联盟链中的授权机制（ACL 与 ABAC 模型）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_44.webp" alt="P44 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P44）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_44.webp" alt="P44 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P44）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1372,7 +1472,7 @@
 </ul>
 <hr>
 <h2 id="p3-s9">P45 · 6.4.4 联盟链准入机制案例（一）：Hyperledger Fabric</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_45.webp" alt="P45 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P45）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_45.webp" alt="P45 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P45）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1388,17 +1488,21 @@
 <p>这张原图包含了大量企业级后端与分布式架构的干货，逐块拆透：</p>
 <ol>
 <li><strong>核心抽象：MSP（Membership Service Provider，成员服务提供者）到底是什么？</strong>
-   - <strong>是什么</strong>：软件工程里的 <strong>“接口抽象层”</strong>，负责定义“一个组织的成员证书长什么样、信任哪个根 CA、谁是管理员、谁在 CRL 吊销名单里”。
-   - <strong>为什么厉害（可插拔解耦）</strong>：Fabric 没有把身份系统死绑在某一家发证软件上！你可以直接用官方自带的 <code>Fabric CA</code>，也可以把大银行早已买好的商用外部 PKI/CA（比如中国金融认证中心 CFCA）无缝插进 MSP 里使用。</li>
+<ul>
+<li><strong>是什么</strong>：软件工程里的 <strong>“接口抽象层”</strong>，负责定义“一个组织的成员证书长什么样、信任哪个根 CA、谁是管理员、谁在 CRL 吊销名单里”。</li>
+<li><strong>为什么厉害（可插拔解耦）</strong>：Fabric 没有把身份系统死绑在某一家发证软件上！你可以直接用官方自带的 <code>Fabric CA</code>，也可以把大银行早已买好的商用外部 PKI/CA（比如中国金融认证中心 CFCA）无缝插进 MSP 里使用。</li>
+</ul></li>
 <li><strong>深度解读《图 6-9》里的四大后端工程组件</strong>：
-   - <strong>① 根 CA + 中间 CA 两级隔离</strong>：图中左侧 <code>Fabric CA 根服务器</code> 只负责给 <code>Fabric CA 中间服务器</code> 签发证书，不直接面向普通客户端。<strong>为什么？</strong> 一旦对外暴露的中间服务器被黑客攻破，只需要吊销这个中间 CA 再换一个，不需要推翻整个联盟链的根信任锚！
-   - <strong>② 客户端注册接口 <code>/api/v1/cfssl/enroll</code></strong>：看图左侧，Fabric-CA 客户端或业务 <code>SDK</code> 通过标准的 HTTP REST 接口向中间服务器发起注册/登记（底层复用了 Cloudflare 开源的密码学工具包 <strong>CFSSL</strong>），拿到注册证书（ECert）与密钥后，再去连右下方网状互联的 <strong><code>对等方（Peer 节点）</code></strong> 参与背书和记账。
-   - <strong>③ 高可用服务器集群（图右上角放大框！）</strong>：发证服务器如果只跑一台单机，挂了的话全联盟的新用户都注册不了（单点故障 SPOF）。所以生产架构采用了经典的<strong>无状态横向扩展（Horizontal Scaling）</strong>：前端挂一个 <strong><code>负载均衡器</code></strong> 分发流量，中间跑多台完全对等的 <strong><code>Fabric CA 服务器</code></strong>，把有状态的用户/证书记录全部下沉到统一的后端数据库集群——支持 <strong><code>MySQL</code></strong>、<strong><code>PgSQL（PostgreSQL）</code></strong> 或企业目录服务 <strong><code>LDAP</code></strong>！</li>
+<ul>
+<li><strong>① 根 CA + 中间 CA 两级隔离</strong>：图中左侧 <code>Fabric CA 根服务器</code> 只负责给 <code>Fabric CA 中间服务器</code> 签发证书，不直接面向普通客户端。<strong>为什么？</strong> 一旦对外暴露的中间服务器被黑客攻破，只需要吊销这个中间 CA 再换一个，不需要推翻整个联盟链的根信任锚！</li>
+<li><strong>② 客户端注册接口 <code>/api/v1/cfssl/enroll</code></strong>：看图左侧，Fabric-CA 客户端或业务 <code>SDK</code> 通过标准的 HTTP REST 接口向中间服务器发起注册/登记（底层复用了 Cloudflare 开源的密码学工具包 <strong>CFSSL</strong>），拿到注册证书（ECert）与密钥后，再去连右下方网状互联的 <strong><code>对等方（Peer 节点）</code></strong> 参与背书和记账。</li>
+<li><strong>③ 高可用服务器集群（图右上角放大框！）</strong>：发证服务器如果只跑一台单机，挂了的话全联盟的新用户都注册不了（单点故障 SPOF）。所以生产架构采用了经典的<strong>无状态横向扩展（Horizontal Scaling）</strong>：前端挂一个 <strong><code>负载均衡器</code></strong> 分发流量，中间跑多台完全对等的 <strong><code>Fabric CA 服务器</code></strong>，把有状态的用户/证书记录全部下沉到统一的后端数据库集群——支持 <strong><code>MySQL</code></strong>、<strong><code>PgSQL（PostgreSQL）</code></strong> 或企业目录服务 <strong><code>LDAP</code></strong>！</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p3-s10">P46 · 6.4.4 联盟链准入机制案例（二）：Quorum</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_46.webp" alt="P46 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P46）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_46.webp" alt="P46 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P46）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1413,9 +1517,11 @@
 <p>看懂《图 6-10》就彻底看懂了 Quorum 的 <strong>“双层公钥过滤架构”</strong>：</p>
 <ol>
 <li><strong>第一层：网络级准入——扁平化公钥白名单（无 CA、无特殊角色）</strong>
-   - 图中灰底大框是 <code>Quorum 联盟链网络</code>，里面每一个节点脚下都挂着一份完全相同的 <strong><code>准入节点列表</code></strong>（左下角放大文档：<code>允许进入网络的节点公钥列表：公钥1、公钥2...公钥6</code>），<strong>且所有节点的列出顺序必须严格一致</strong>（便于共识算法如 Raft/IBFT 给节点统一编号）。
-   - <strong>底层网络原理</strong>：在以太坊原有的 devp2p 节点发现与 TCP 握手阶段插入一道拦截钩子——每当有节点请求建连，先提取对方的节点公钥（enode ID），查一下本地白名单文件；图右上角虚线外的 <strong><code>未被准入的节点</code></strong> 因为公钥不在表里，握手包会被直接丢弃！
-   - <strong>优缺点权衡</strong>：极简轻量、没有中心化 CA 单点风险；但缺点很明显——<strong>缺乏动态扩展性</strong>，每增删一个联盟节点，需要所有现有节点同步更新白名单文件（运维复杂度 $O(N)$），且所有节点身份平等，缺乏 Fabric 那种细粒度角色区分。</li>
+<ul>
+<li>图中灰底大框是 <code>Quorum 联盟链网络</code>，里面每一个节点脚下都挂着一份完全相同的 <strong><code>准入节点列表</code></strong>（左下角放大文档：<code>允许进入网络的节点公钥列表：公钥1、公钥2...公钥6</code>），<strong>且所有节点的列出顺序必须严格一致</strong>（便于共识算法如 Raft/IBFT 给节点统一编号）。</li>
+<li><strong>底层网络原理</strong>：在以太坊原有的 devp2p 节点发现与 TCP 握手阶段插入一道拦截钩子——每当有节点请求建连，先提取对方的节点公钥（enode ID），查一下本地白名单文件；图右上角虚线外的 <strong><code>未被准入的节点</code></strong> 因为公钥不在表里，握手包会被直接丢弃！</li>
+<li><strong>优缺点权衡</strong>：极简轻量、没有中心化 CA 单点风险；但缺点很明显——<strong>缺乏动态扩展性</strong>，每增删一个联盟节点，需要所有现有节点同步更新白名单文件（运维复杂度 $O(N)$），且所有节点身份平等，缺乏 Fabric 那种细粒度角色区分。</li>
+</ul></li>
 <li><strong>第二层：交易级隐私——公开交易 vs 私有交易（小范围 ACL）</strong>
    - 看图右侧白色椭圆 <strong><code>小范围私有事务</code></strong> 及其下方放大的 <strong><code>ACL</code></strong> 文件（<code>允许加入该事务的节点公钥列表：公钥1、公钥2、公钥3</code>）：
    - Quorum 把以太坊原本唯一公开的“世界状态树（World State Trie）”一劈为二：<ul>
@@ -1427,7 +1533,7 @@
 </div>
 <hr>
 <h2 id="p3-s11">P47 · 6.4.4 联盟链准入机制案例（三）：Corda</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_47.webp" alt="P47 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P47）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_47.webp" alt="P47 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P47）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1444,10 +1550,12 @@
 <ol>
 <li>
 <p><strong>逐层拆解《图 6-11》中的 X.509 四级证书信任链</strong>：
-   - <strong>Level 1 · <code>根网络 CA</code>（图中注 <code>null</code>，根认证角色设为空）</strong>：最高信任锚（Trust Anchor），通常完全离线保存在硬件安全模块（HSM）里。它只签发两个核心下级：左边的 <code>Doorman 门卫 CA</code>，以及右边的 <strong><code>网络地图（NETWORK_MAP）</code></strong>（类似分布式系统里的服务发现注册表 DNS/Consul——因为 Corda 没有全网广播，点对点交易全靠查网络地图找对方地址）。
-   - <strong>Level 2 · <code>Doorman 门卫 CA</code>（中间 CA）</strong>：执行现实世界的 <strong>KYC（了解你的客户）</strong> 法律实体审核。新节点向其 <strong><code>提交 CSR（证书签名请求）</code></strong>，审核通过后获颁下一级证书。
-   - <strong>Level 3 · <code>节点 CA（NodeCA）</code></strong>：由各合规金融节点自己在本地运行，充当节点专属的微型 CA。
-   - <strong>Level 4 · 双证职责分离（密码学最佳实践：密钥用途隔离 Key Separation）</strong>：</p>
+<ul>
+<li><strong>Level 1 · <code>根网络 CA</code>（图中注 <code>null</code>，根认证角色设为空）</strong>：最高信任锚（Trust Anchor），通常完全离线保存在硬件安全模块（HSM）里。它只签发两个核心下级：左边的 <code>Doorman 门卫 CA</code>，以及右边的 <strong><code>网络地图（NETWORK_MAP）</code></strong>（类似分布式系统里的服务发现注册表 DNS/Consul——因为 Corda 没有全网广播，点对点交易全靠查网络地图找对方地址）。</li>
+<li><strong>Level 2 · <code>Doorman 门卫 CA</code>（中间 CA）</strong>：执行现实世界的 <strong>KYC（了解你的客户）</strong> 法律实体审核。新节点向其 <strong><code>提交 CSR（证书签名请求）</code></strong>，审核通过后获颁下一级证书。</li>
+<li><strong>Level 3 · <code>节点 CA（NodeCA）</code></strong>：由各合规金融节点自己在本地运行，充当节点专属的微型 CA。</li>
+<li><strong>Level 4 · 双证职责分离（密码学最佳实践：密钥用途隔离 Key Separation）</strong>：</p></li>
+</ul>
 <ul>
 <li><strong><code>已知身份（LEGAL_IDENTITY）</code> / 合法身份 CA</strong>：专用于对链上金融状态和合约交易做数字签名，强绑定现实法律主体名称（X.500 规范名，如某国某市某银行），方便监管审计追责；</li>
 <li><strong><code>TLS 证书（TLS）</code></strong>：专用于节点间 P2P 网络传输通道加密（传输层安全），即使通信层 TLS 密钥频繁轮换或意外受损，也不会波及具备法律效力的核心交易签名私钥！</li>
@@ -1474,7 +1582,7 @@
 </div>
 <hr>
 <h2 id="p3-s12">P48 · 第六章结束页（谢谢）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_48.webp" alt="P48 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P48）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_48.webp" alt="P48 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P48）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>全章收官导读</strong>：至此，第六章《联盟链》全部完结！我们从“为什么公链落不了企服场景”出发，一路走完了<strong>主流平台选型 → 联盟链与公链六层对比 → PBFT/Raft/HotStuff 共识权衡 → 认证授权与三大准入架构</strong>的完整闭环。趁热打铁，来做下面 4 道本章高频自测题吧！</p>
 </blockquote>

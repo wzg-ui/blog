@@ -63,25 +63,25 @@
 </blockquote>
 <hr>
 <h2 id="p1-s1">P01 · 教材封面</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：《区块链导论》（新一代信息技术系列教材）统一封面页，进入全书最后一章——合规、法律与监管边界。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s2">P02 · 第十章标题页：区块链的监管问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第十章开篇页。再酷炫的底层技术，如果不能在法律框架内和平共处，最终只能沦为极客自嗨或黑产温床；理解监管边界，是每个工程师做真实项目落地前的必修课。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s3">P03 · 本章目录（两大核心模块）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：本章结构干净利落，一分为二：<strong>前半段“找痛点”</strong>（法律定性、代码安全归责、金融洗钱三大难题），<strong>后半段“给药方”</strong>（严守底线、监管沙盒、多方共治、以链治链四大趋势）。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s4">P04 · 挑战一：法律定性问题——智能合约与《民法典》的正面碰撞</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -96,13 +96,19 @@
 <p>原图把智能合约的法律难题拆成了左右两栏（<strong>肯定说 vs 否定说</strong> + <strong>三大现实困境</strong>），站在计算机科班视角看，这背后是 3 个底层机制的天然矛盾：</p>
 <ol>
 <li><strong>自然语言（法条）vs 形式语言（智能合约代码）的语义鸿沟</strong>
-   - <strong>编译原理视角</strong>：法律条文用的是<strong>自然语言</strong>，故意保留了“显失公平”、“公序良俗”、“合理注意义务”等弹性词，留给法官根据具体案情做动态裁量；
-   - 智能合约用的是<strong>严格形式语言（如 Solidity / Rust）</strong>，经编译器翻译成字节码后在虚拟机里按<strong>确定性状态机</strong>运行，所有分支必须在部署前就写死成 <code>true / false</code>。一旦出现没写进 <code>if</code> 条件的突发情况（如一方受胁迫签约），机器根本无法识别，法官也很难从几千行晦涩的代码里反推出双方当初的“真实意思表示”。</li>
+<ul>
+<li><strong>编译原理视角</strong>：法律条文用的是<strong>自然语言</strong>，故意保留了“显失公平”、“公序良俗”、“合理注意义务”等弹性词，留给法官根据具体案情做动态裁量；</li>
+<li>智能合约用的是<strong>严格形式语言（如 Solidity / Rust）</strong>，经编译器翻译成字节码后在虚拟机里按<strong>确定性状态机</strong>运行，所有分支必须在部署前就写死成 <code>true / false</code>。一旦出现没写进 <code>if</code> 条件的突发情况（如一方受胁迫签约），机器根本无法识别，法官也很难从几千行晦涩的代码里反推出双方当初的“真实意思表示”。</li>
+</ul></li>
 <li><strong>违背公序良俗的合约为何在链上依然能跑？</strong>
-   - 区块链共识节点只做<strong>语法与密码学合法性校验</strong>（签名对不对、余额够不够、Gas 够不够），复杂度极低（$O(1)$ 级单笔验签）；节点<strong>不做现实语义合法性审查</strong>——哪怕有人写了一个“暗杀悬赏合约”或“非法赌博合约”，只要语法合法，公链矿工照样打包执行，但现实法律绝对不承认其效力。</li>
+<ul>
+<li>区块链共识节点只做<strong>语法与密码学合法性校验</strong>（签名对不对、余额够不够、Gas 够不够），复杂度极低（$O(1)$ 级单笔验签）；节点<strong>不做现实语义合法性审查</strong>——哪怕有人写了一个“暗杀悬赏合约”或“非法赌博合约”，只要语法合法，公链矿工照样打包执行，但现实法律绝对不承认其效力。</li>
+</ul></li>
 <li><strong>假名性（Pseudonymity）切断了“网络地址 $\leftrightarrow$ 自然人”绑定</strong>
-   - <strong>密码学原理</strong>：以太坊/比特币地址不是身份证实名注册来的，而是本地随机摇出 256 位私钥 $\rightarrow$ 椭圆曲线乘法算出公钥 $\rightarrow$ 哈希截取（如 Keccak-256 后 20 字节）生成的一串随机十六进制字符。
-   - <strong>诉讼死结</strong>：传统民事诉讼立案必须有<strong>明确的被告</strong>；匿名地址导致“找不到人、无法送达传票、即使胜诉也无法强制划扣对方的加密资产”。</li>
+<ul>
+<li><strong>密码学原理</strong>：以太坊/比特币地址不是身份证实名注册来的，而是本地随机摇出 256 位私钥 $\rightarrow$ 椭圆曲线乘法算出公钥 $\rightarrow$ 哈希截取（如 Keccak-256 后 20 字节）生成的一串随机十六进制字符。</li>
+<li><strong>诉讼死结</strong>：传统民事诉讼立案必须有<strong>明确的被告</strong>；匿名地址导致“找不到人、无法送达传票、即使胜诉也无法强制划扣对方的加密资产”。</li>
+</ul></li>
 </ol>
 <div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
     SC[&quot;智能合约上线运行\n(代码自动执行 + 不可篡改 + 匿名地址)&quot;]
@@ -136,7 +142,7 @@
 </ul>
 <hr>
 <h2 id="p1-s5">P05 · 挑战二：区块链的安全监管问题（以 The DAO 为例）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -149,8 +155,10 @@
 <p>原图右侧专门点了区块链史上最著名的安全惨案——<strong>2016 年 The DAO 被盗逾 5000 万美元以太币</strong>。小白千万别只背名字，一定要用 <strong>408 函数调用栈（Call Stack）</strong> 看懂它到底怎么被掏空的：</p>
 <ol>
 <li><strong>什么是“重入攻击（Reentrancy Attack）”？</strong>
-   - <strong>前置 408 知识——函数调用栈（Call Stack）</strong>：程序里函数 A 调用函数 B 时，CPU 会把 A 当前的局部变量和下一行返回地址压进内存的<strong>栈（Stack，后进先出 LIFO）</strong> 里，先跳去执行 B，等 B 跑完再出栈继续执行 A 剩下的代码。
-   - <strong>The DAO 的致命代码顺序（先打钱，后扣余额！）</strong>：<ul>
+<ul>
+<li><strong>前置 408 知识——函数调用栈（Call Stack）</strong>：程序里函数 A 调用函数 B 时，CPU 会把 A 当前的局部变量和下一行返回地址压进内存的<strong>栈（Stack，后进先出 LIFO）</strong> 里，先跳去执行 B，等 B 跑完再出栈继续执行 A 剩下的代码。</li>
+<li><strong>The DAO 的致命代码顺序（先打钱，后扣余额！）</strong>：<ul></li>
+</ul>
 <li>第 1 步（检查）：查看黑客账上余额 <code>balance[hacker] &gt;= 10 ETH</code>（通过！）；</li>
 <li>第 2 步（转账）：直接把 <code>10 ETH</code> 发送给黑客的智能合约地址；</li>
 <li>第 3 步（更新）：把 <code>balance[hacker]</code> 减掉 <code>10 ETH</code>（清零）。</li>
@@ -177,8 +185,10 @@
     Note over D: 直到 Gas 耗尽或资金池归零才退栈执行扣余额</div></div>
 <ol start="2">
 <li><strong>传统运维止损 vs 区块链无中心安全监管的本质区别</strong>
-   - <strong>中心化系统（如银行/电商）</strong>：发现漏洞，运维工程师 1 分钟内在 Nginx 网关拉黑黑客 IP、停服维护、热更补丁、回滚数据库，且公司作为明确法律主体承担赔付责任；
-   - <strong>去中心化公链</strong>：没有运维停服开关（没有 <code>kill -9</code>），合约一旦部署即全网永久暴露；最终以太坊社区被迫采取极具争议的<strong>硬分叉</strong>强行修改状态追回资金，导致网络永久分裂。</li>
+<ul>
+<li><strong>中心化系统（如银行/电商）</strong>：发现漏洞，运维工程师 1 分钟内在 Nginx 网关拉黑黑客 IP、停服维护、热更补丁、回滚数据库，且公司作为明确法律主体承担赔付责任；</li>
+<li><strong>去中心化公链</strong>：没有运维停服开关（没有 <code>kill -9</code>），合约一旦部署即全网永久暴露；最终以太坊社区被迫采取极具争议的<strong>硬分叉</strong>强行修改状态追回资金，导致网络永久分裂。</li>
+</ul></li>
 </ol>
 </div>
 <h3>三、私链关联</h3>
@@ -189,7 +199,7 @@
 </ul>
 <hr>
 <h2 id="p1-s6">P06 · 挑战三：区块链金融与数字资产监管问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -202,19 +212,25 @@
 <p>为什么传统跨境反洗钱（AML）管得住美元和人民币，却对私人虚拟货币极其头疼？核心答案藏在 <strong>408 计算机网络拓扑结构</strong>里：</p>
 <ol>
 <li><strong>传统跨境金融网络（如 SWIFT）：层级化星型/树状必经网关</strong>
-   - <strong>怎么跑？</strong> 你从北京往纽约汇 100 万美元，报文和资金必须经过 <code>开户行 -&gt; 国内清算中心/央行 -&gt; 国际代理行（SWIFT） -&gt; 境外收款行</code>。
-   - <strong>监管优势</strong>：每一个中间银行都是持有牌照的<strong>强监管卡点（Chokepoint）</strong>，系统自动运行反洗钱风控规则引擎，一旦发现大额异常或黑名单账户，直接拦截冻结，成功率极高。</li>
+<ul>
+<li><strong>怎么跑？</strong> 你从北京往纽约汇 100 万美元，报文和资金必须经过 <code>开户行 -&gt; 国内清算中心/央行 -&gt; 国际代理行（SWIFT） -&gt; 境外收款行</code>。</li>
+<li><strong>监管优势</strong>：每一个中间银行都是持有牌照的<strong>强监管卡点（Chokepoint）</strong>，系统自动运行反洗钱风控规则引擎，一旦发现大额异常或黑名单账户，直接拦截冻结，成功率极高。</li>
+</ul></li>
 <li><strong>公链虚拟货币网络：扁平化无中心 P2P Mesh 拓扑 + Gossip 协议</strong>
-   - <strong>怎么跑？</strong> 依托 <strong>P2P（点对点）网络</strong>和 <strong>Gossip（流言传播协议）</strong>，交易报文像感冒病毒一样在成千上万个全球节点间直接转发，几秒内广播全球（传播延迟仅 $O(\log N)$ 跳）。
-   - <strong>监管痛点</strong>：互联网底层的 TCP/IP 协议天生<strong>不区分国界</strong>，也没有“银行柜台”这一中间层。发送方哪怕身处严管区，只要把本地私钥签好名的一段 250 字节交易数据广播出去，就能绕过全部商业银行和外汇管制完成跨境资产转移。</li>
+<ul>
+<li><strong>怎么跑？</strong> 依托 <strong>P2P（点对点）网络</strong>和 <strong>Gossip（流言传播协议）</strong>，交易报文像感冒病毒一样在成千上万个全球节点间直接转发，几秒内广播全球（传播延迟仅 $O(\log N)$ 跳）。</li>
+<li><strong>监管痛点</strong>：互联网底层的 TCP/IP 协议天生<strong>不区分国界</strong>，也没有“银行柜台”这一中间层。发送方哪怕身处严管区，只要把本地私钥签好名的一段 250 字节交易数据广播出去，就能绕过全部商业银行和外汇管制完成跨境资产转移。</li>
+</ul></li>
 <li><strong>无锚定私人虚拟货币 vs 法定数字货币（如数字人民币 e-CNY）的区别</strong>
-   - <strong>私人虚拟货币</strong>：无国家信用或实物储备锚定，完全由二级市场投机情绪驱动，价值剧烈波动（暴涨暴跌易引发系统性金融风险与诈骗）；
-   - <strong>央行数字货币（CBDC）</strong>：由国家主权信用 1:1 锚定法币，价值绝对稳定，且在技术上采用 <strong>“可控匿名”</strong>（小额日常消费保护隐私、大额异常交易依法可穿透溯源反洗钱）。</li>
+<ul>
+<li><strong>私人虚拟货币</strong>：无国家信用或实物储备锚定，完全由二级市场投机情绪驱动，价值剧烈波动（暴涨暴跌易引发系统性金融风险与诈骗）；</li>
+<li><strong>央行数字货币（CBDC）</strong>：由国家主权信用 1:1 锚定法币，价值绝对稳定，且在技术上采用 <strong>“可控匿名”</strong>（小额日常消费保护隐私、大额异常交易依法可穿透溯源反洗钱）。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p1-s7">P07 · 区块链应用领域的四大监管方法与趋势</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -231,10 +247,14 @@
 <p>这一页藏着两个极其硬核的计算机工程落地概念——<strong>监管沙盒</strong>与<strong>以链治链（RegTech）</strong>，我们彻底拆解：</p>
 <ol>
 <li><strong>什么是“监管沙盒（Regulatory Sandbox）”？（类比 OS 进程沙箱 Sandbox）</strong>
-   - <strong>408 操作系统类比</strong>：在 OS 和浏览器安全里，<strong>沙箱（如 Docker 容器、Chrome 渲染进程沙箱）</strong> 是一个通过命名空间（Namespace）和权限隔离划出来的“隔离试验盒”——你在盒子里跑新程序，就算它崩溃甚至藏着木马，也绝对碰不到宿主机的真实硬盘和核心内存。
-   - <strong>监管原理</strong>：监管部门对合规意愿强的区块链创新项目发放<strong>受限测试牌照</strong>，硬性限制“参与用户白名单数量上限、单户资金上限、测试时长与赔付准备金”。跑通了说明风险可控，发正式牌照推广；出问题了立刻把风险锁死在盒子里熔断退场，实现<strong>创新与安全的动态平衡</strong>。</li>
+<ul>
+<li><strong>408 操作系统类比</strong>：在 OS 和浏览器安全里，<strong>沙箱（如 Docker 容器、Chrome 渲染进程沙箱）</strong> 是一个通过命名空间（Namespace）和权限隔离划出来的“隔离试验盒”——你在盒子里跑新程序，就算它崩溃甚至藏着木马，也绝对碰不到宿主机的真实硬盘和核心内存。</li>
+<li><strong>监管原理</strong>：监管部门对合规意愿强的区块链创新项目发放<strong>受限测试牌照</strong>，硬性限制“参与用户白名单数量上限、单户资金上限、测试时长与赔付准备金”。跑通了说明风险可控，发正式牌照推广；出问题了立刻把风险锁死在盒子里熔断退场，实现<strong>创新与安全的动态平衡</strong>。</li>
+</ul></li>
 <li><strong>什么是“用区块链技术监管区块链（以链治链 / RegTech）”？两大落地技术引擎</strong>
-   - <strong>引擎 A（面向联盟链/许可链）：原生监管审计节点（Observer Node）</strong><ul>
+<ul>
+<li><strong>引擎 A（面向联盟链/许可链）：原生监管审计节点（Observer Node）</strong><ul></li>
+</ul>
 <li><strong>传统监管痛点</strong>：企业年底才交纸质/Excel 财务报表，既滞后又容易造假，人工审计查一家公司要花几周。</li>
 <li><strong>区块链解法</strong>：直接给监管机构签发一个<strong>只读审计节点证书</strong>接入联盟链！每笔业务上链达成共识的毫秒间，监管节点同步收到一份带密码学签名、不可篡改的实时账本副本，配合自动化智能合约风控规则（如资金流异常瞬间自动报警），把<strong>事后抽查</strong>升级为<strong>事中穿透式实时审计</strong>，验证成本趋近于 $O(1)$！</li>
 <li><strong>引擎 B（面向公链反洗钱）：链上交易图谱分析与污点追踪（Graph Analytics）</strong></li>
@@ -258,7 +278,7 @@
 </ul>
 <hr>
 <h2 id="p1-s8">P08 · 结束页（谢谢）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第十章完结，也是《区块链导论》全书十章逐页图解笔记的圆满收官！回头再看《第一课》的六条基本逻辑，你会发现从底层的哈希指针、共识算法，到顶层的 DAO 治理与国家法律监管，全部都在同一套逻辑骨架上严丝合缝地运转。</p>
 </blockquote>

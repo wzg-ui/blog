@@ -65,31 +65,31 @@
 </blockquote>
 <hr>
 <h2 id="p1-s1">P01 · 教材封面</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：《区块链导论》（新一代信息技术系列教材）统一封面页，正式进入教材后半程的“组织协同与制度设计”板块。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s2">P02 · 第九章标题页：区块链的治理机制</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第九章开篇页。如果说密码学和共识算法搭建了区块链的“骨骼”，那么<strong>治理机制</strong>就是决定这套系统能否长期活下去、不分裂、不崩盘的“神经中枢”。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s3">P03 · 本章目录（三大核心模块）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：本章按“<strong>是什么 $\rightarrow$ 有何特别 $\rightarrow$ 怎么设计</strong>”三步展开：先厘清治理的定义与目标，再剖析代码化治理和 DAO 的双刃剑特征，最后用五级阶梯教你从零搭出一套完整的链上治理体系。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s4">P04 · 第一节过渡：区块链治理的定义和目的</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第一节导引页——先把传统政治、公司、IT 里的“治理”搬到台面上，看看搬进区块链后到底变了什么。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s5">P05 · 区块链治理的定义、目的与待解决问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -102,11 +102,15 @@
 <p>PPT 里专门提到了 <strong>IT 治理</strong>（决策权归属 + 责任承担机制）和 <strong>区块链待解决问题</strong>（多方建立并高效执行有效契约）。把它翻译成计算机底层架构，核心差异在于<strong>权限控制模型与协调复杂度</strong>：</p>
 <ol>
 <li><strong>传统数据库 / 中心化 IT 治理：RBAC 与超级管理员 <code>root</code></strong>
-   - <strong>是什么</strong>：在 MySQL 或企业 OA 系统里，权限管理采用 <strong>ACL（访问控制列表）</strong> 或 <strong>RBAC（基于角色的访问控制）</strong>，顶层永远坐着一个拥有最高权限的 <code>root</code> / DBA（数据库管理员）。
-   - <strong>怎么跑</strong>：公司决定把表结构改一下（<code>ALTER TABLE</code>）或封禁某个违规账号，只需老板批条子 $\rightarrow$ DBA 敲一条 SQL，系统立刻生效，决策与下发复杂度极低（对 $N$ 台从库单向同步仅 $O(N)$，甚至本地执行 $O(1)$），因为从库无条件服从主库。</li>
+<ul>
+<li><strong>是什么</strong>：在 MySQL 或企业 OA 系统里，权限管理采用 <strong>ACL（访问控制列表）</strong> 或 <strong>RBAC（基于角色的访问控制）</strong>，顶层永远坐着一个拥有最高权限的 <code>root</code> / DBA（数据库管理员）。</li>
+<li><strong>怎么跑</strong>：公司决定把表结构改一下（<code>ALTER TABLE</code>）或封禁某个违规账号，只需老板批条子 $\rightarrow$ DBA 敲一条 SQL，系统立刻生效，决策与下发复杂度极低（对 $N$ 台从库单向同步仅 $O(N)$，甚至本地执行 $O(1)$），因为从库无条件服从主库。</li>
+</ul></li>
 <li><strong>区块链分布式治理：无 <code>root</code> 状态机的“链上 / 链下”规则升级</strong>
-   - <strong>是什么</strong>：区块链本质是一台由全球节点共同维护的<strong>分布式确定性状态机</strong>（$S_{t+1} = f(S_t, \text{tx})$），全网没有任何一个节点拥有“强行帮别人改规则”的超级密码。
-   - <strong>怎么跑（两种路线）</strong>：<ul>
+<ul>
+<li><strong>是什么</strong>：区块链本质是一台由全球节点共同维护的<strong>分布式确定性状态机</strong>（$S_{t+1} = f(S_t, \text{tx})$），全网没有任何一个节点拥有“强行帮别人改规则”的超级密码。</li>
+<li><strong>怎么跑（两种路线）</strong>：<ul></li>
+</ul>
 <li><strong>链下治理（Off-chain Governance）</strong>：如比特币的 BIP、以太坊的 EIP。开发者和社区在 GitHub、论坛开会吵架定出新版本代码，再发布客户端安装包，由全球节点<strong>自愿下载升级</strong>（如果一半人升、一半人不升，链就裂成两条！）。</li>
 <li><strong>链上治理（On-chain Governance）</strong>：把“提案 $\rightarrow$ 投票 $\rightarrow$ 改参数”直接写成智能合约。投票通过后，协议参数自动生效，无需人工逐个通知。</li>
 <li><strong>和中心化系统的通信成本对比</strong>：假设系统有 $N = 100$ 个核心治理节点，中心化管理员下发指令只需发送 <strong>100 条</strong>单向消息（$O(N)$）；而去中心化网络若采用全网互认的 BFT 类表决达成治理共识，节点间两两广播投票与确认消息，通信量级会飙升到 $O(N^2) = 10,000$ 条！这就是“消除单点老板”必须支付的协调代价。</li>
@@ -144,13 +148,13 @@
 </ul>
 <hr>
 <h2 id="p1-s6">P06 · 第二节过渡：区块链治理的特点</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第二节导引页——把治理规则写进区块链后，它会展现出哪些传统规章制度绝不具备的“超能力”和“致命软肋”？</p>
 </blockquote>
 <hr>
 <h2 id="p1-s7">P07 · 区块链治理的七大特点与 DAO（分布式自治组织）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -167,18 +171,26 @@
 <p>原图上方用 7 张彩色卡片精准概括了区块链治理的 7 大技术特征，我们把背后的计算机底层原理彻底拆透：</p>
 <ol>
 <li><strong>代码化 + 透明 $\rightarrow$ 确定性虚拟机（EVM / WASM）</strong>
-   - <strong>是什么</strong>：智能合约不是普通的 Python 或 C++ 程序，而是运行在<strong>确定性虚拟机（Deterministic VM）</strong> 里的字节码。
-   - <strong>为什么必须确定性？</strong> 普通程序可以调用 <code>random()</code> 取随机数或读取电脑当前时间，两台电脑跑出结果不同；但区块链治理合约必须保证全球 10,000 台不同 CPU 架构（x86 / ARM）的节点执行同一条投票计票代码时，算出 <strong>100% 一模一样的哈希结果</strong>，否则全网账本瞬间分裂。</li>
+<ul>
+<li><strong>是什么</strong>：智能合约不是普通的 Python 或 C++ 程序，而是运行在<strong>确定性虚拟机（Deterministic VM）</strong> 里的字节码。</li>
+<li><strong>为什么必须确定性？</strong> 普通程序可以调用 <code>random()</code> 取随机数或读取电脑当前时间，两台电脑跑出结果不同；但区块链治理合约必须保证全球 10,000 台不同 CPU 架构（x86 / ARM）的节点执行同一条投票计票代码时，算出 <strong>100% 一模一样的哈希结果</strong>，否则全网账本瞬间分裂。</li>
+</ul></li>
 <li><strong>设备友好 $\rightarrow$ IoT 嵌入式设备 + 硬件安全元件（SE / TEE）</strong>
-   - <strong>原理怎么跑？</strong> 传统共享单车开锁靠的是：<code>手机 -&gt; 运营商中心服务器 -&gt; 4G 指令 -&gt; 车锁</code>。结合区块链后，智能设备（如门锁、电表、充电桩）芯片内部烧录一对<strong>不可导出的硬件公私钥</strong>，作为轻量级节点直接监听链上事件，一旦收到带有效数字签名的“已授权”交易证明，微控制器（MCU）直接输出电信号开锁，把物理硬件变成了忠实执行链上规则的“铁面执法官”。</li>
+<ul>
+<li><strong>原理怎么跑？</strong> 传统共享单车开锁靠的是：<code>手机 -&gt; 运营商中心服务器 -&gt; 4G 指令 -&gt; 车锁</code>。结合区块链后，智能设备（如门锁、电表、充电桩）芯片内部烧录一对<strong>不可导出的硬件公私钥</strong>，作为轻量级节点直接监听链上事件，一旦收到带有效数字签名的“已授权”交易证明，微控制器（MCU）直接输出电信号开锁，把物理硬件变成了忠实执行链上规则的“铁面执法官”。</li>
+</ul></li>
 <li><strong>安全敏感 + 契约刚性 $\rightarrow$ 数据库 Undo Log 回滚 vs 区块链 Append-Only 哈希链</strong>
-   - <strong>核心区别（408 数据库事务 ACID 必考对比！）</strong>：<ul>
+<ul>
+<li><strong>核心区别（408 数据库事务 ACID 必考对比！）</strong>：<ul></li>
+</ul>
 <li><strong>传统数据库（如 MySQL）</strong>：支持 <code>BEGIN ... ROLLBACK</code> 事务回滚。它维护一份 <strong>Undo Log（撤销日志）</strong>，发现扣错钱或程序报错，只需沿 Undo Log 把数据恢复成旧值，修正成本接近 $O(1)$；</li>
 <li><strong>区块链账本</strong>：底层是<strong>只追加不可覆写（Append-Only）的哈希链</strong>，每个区块头都死锁了上一个区块的 SHA-256 哈希。一旦合约部署并执行，想事后反悔修改第 $k$ 个区块的历史，会导致第 $k$ 到最新区块的哈希全部雪崩失效！想强行回滚，唯一办法是发动全网矿工/节点同意<strong>硬分叉（Hard Fork）</strong> 重写历史——代价极其惨烈（正如以太坊因 The DAO 事件硬分叉，永久分裂为 ETH 和 ETC 两条链）。</li>
 </ul>
 </li>
 <li><strong>工程补救：现实中的 DAO 怎么缓解“契约刚性”？</strong>
-   - 成熟的 DAO 绝不会让投票一通过就毫秒级执行高危操作，而是会在状态机里强行插入一个 <strong>时间锁（Timelock，如冷却 48 小时）</strong>：提案通过后先公示挂起两天，如果社区发现代码藏了木马或恶意提案，还有窗口期触发紧急暂停（Guardian / Emergency Pause）或安全撤离资产。</li>
+<ul>
+<li>成熟的 DAO 绝不会让投票一通过就毫秒级执行高危操作，而是会在状态机里强行插入一个 <strong>时间锁（Timelock，如冷却 48 小时）</strong>：提案通过后先公示挂起两天，如果社区发现代码藏了木马或恶意提案，还有窗口期触发紧急暂停（Guardian / Emergency Pause）或安全撤离资产。</li>
+</ul></li>
 </ol>
 <div class="bc-mermaid-wrap"><div class="mermaid">stateDiagram-v2
     state &quot;草拟提案 (链下讨论与代码审计)&quot; as Draft
@@ -205,13 +217,13 @@
 </ul>
 <hr>
 <h2 id="p1-s8">P08 · 第三节过渡：区块链治理机制设计</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第三节导引页——知道了治理是什么和有哪些坑，接下来看实战方法论：怎么像搭积木一样，分 5 步设计出一套防作恶、能长久运转的区块链治理机制？</p>
 </blockquote>
 <hr>
 <h2 id="p1-s9">P09 · 区块链治理机制五步设计法（核心框架）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -240,7 +252,9 @@
 <h4>2. 博弈机制设计：为什么“剩余权力”必须交给“权益最大、流动性最差”的一方？</h4>
 <p>这是整张 PPT 最具含金量的一句经济学 + 分布式安全铁律！
 - <strong>反面漏洞：闪电贷治理攻击（Flash Loan Governance Attack）</strong>
-  - <strong>怎么发生的？</strong> 在 DeFi 区块链里有一种神奇的原子交易叫“闪电贷”：只要你在<strong>同一个区块的同一笔交易里</strong>还钱，你可以零抵押凭空借走 1 亿美元的治理代币。
+<ul>
+<li><strong>怎么发生的？</strong> 在 DeFi 区块链里有一种神奇的原子交易叫“闪电贷”：只要你在<strong>同一个区块的同一笔交易里</strong>还钱，你可以零抵押凭空借走 1 亿美元的治理代币。</li>
+</ul>
   - 如果系统允许“现买现投”（流动性极高、无锁仓期），黑客就可以在同一秒内完成：<code>借 1 亿币 -&gt; 瞬间获得 51% 投票权 -&gt; 投票通过把国库全部转给自己 -&gt; 归还 1 亿币</code>！整个作恶过程持仓时间 <strong>0 秒</strong>，系统崩盘跌到 0 元也伤不到黑客一根汗毛！
 - <strong>博弈论解法（纳什均衡 Nash Equilibrium）</strong>：
   - 必须提高治理投票者的<strong>沉没成本</strong>和<strong>退出摩擦力（降低流动性）</strong>！
@@ -249,10 +263,14 @@
 <p>在实现“投票制度”代码时，常见的两种算法设计截然不同：
 - <strong>一币一票（Linear Voting）</strong>：票数 = 代币数 $w_i$，统计 $M$ 个投票者的总票数只需线性遍历累加，时间复杂度 $O(M)$。缺点是容易演变成“巨鲸独裁”（前 3 名大户加起来超过 51%，小散户投了也白投）。
 - <strong>二次方投票（Quadratic Voting, QV）</strong>：如果想投出 $k$ 票，必须付出 $k^2$ 枚代币！
-  - <strong>直观算一笔账</strong>：
+<ul>
+<li><strong>直观算一笔账</strong>：</li>
+</ul>
     - 普通人想投 <strong>1 票</strong>，只需花 $1^2 = 1$ 币；
     - 巨鲸想投 <strong>100 票</strong>，需要花 $100^2 = 10,000$ 币（单票成本暴涨 100 倍！）。
-  - <strong>关键前提（408 网络安全联动！）</strong>：二次方投票<strong>必须配合严格的实名身份防女巫机制</strong>！否则巨鲸只要花 1 毫秒在程序里拆出 100 个假小号，每个小号各投 1 票，总共只需花 $100 \times 1^2 = 100$ 币就能轻松绕过 $10,000$ 币的惩罚！</p>
+<ul>
+<li><strong>关键前提（408 网络安全联动！）</strong>：二次方投票<strong>必须配合严格的实名身份防女巫机制</strong>！否则巨鲸只要花 1 毫秒在程序里拆出 100 个假小号，每个小号各投 1 票，总共只需花 $100 \times 1^2 = 100$ 币就能轻松绕过 $10,000$ 币的惩罚！</p></li>
+</ul>
 <div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
     S1[&quot;第1步: 参与角色分析\n(系统/社群/基金会\n开发者/节点/外部用户)&quot;]
     S2[&quot;第2步: 描述契约\n(明确各方权责\n奖励诚实, 惩罚欺诈)&quot;]
@@ -270,7 +288,7 @@
 </ul>
 <hr>
 <h2 id="p1-s10">P10 · 结束页（谢谢）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：第九章完结。至此，我们已经掌握了区块链内部“怎么自己管好自己”的治理设计全貌；下一章将把视角拉出代码世界，直面区块链与现实法律、金融监管的正面交锋。</p>
 </blockquote>

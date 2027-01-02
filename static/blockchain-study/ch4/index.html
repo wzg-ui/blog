@@ -146,25 +146,25 @@
 </blockquote>
 <hr>
 <h2 id="p1-s1">P01 · 封面：比特币——区块链的首个应用</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>导读</strong>：本章聚焦区块链技术的第一个完整工程落地系统——比特币（Bitcoin），从设计动机、底层数据结构、记账与共识机制、钱包密码学一直讲到防双花与协议升级。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s2">P02 · 本章目录</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>导读</strong>：全章按“先看全貌 → 再抛问题 → 最后拆解实现”的逻辑推进，分为三大模块：<strong>1. 比特币概述</strong>、<strong>2. 无中介支付体系基础问题</strong>、<strong>3. 比特币实现原理</strong>。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s3">P03 · 过渡页：1. 比特币概述</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>导读</strong>：先用一页核心参数表，建立对比特币总量、发行节奏、难度控制和起源历史的直观坐标。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s4">P04 · 比特币核心参数与中本聪简介</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -177,14 +177,18 @@
 <p>这页虽然全是数字，但背后藏着 4 个非常经典的计算机工程设计：</p>
 <ol>
 <li><strong>为什么最小单位是 <code>1 聪 = 10^-8 BTC</code>？（计组 / 金融系统定点整数设计）</strong>
-   - <strong>是什么</strong>：比特币底层代码里<strong>压根不用浮点数（<code>float</code> / <code>double</code>）存余额</strong>，而是用 64 位整数（<code>int64</code>）存“聪（Satoshi）”的数量。
-   - <strong>为什么不能用浮点数？</strong><ul>
+<ul>
+<li><strong>是什么</strong>：比特币底层代码里<strong>压根不用浮点数（<code>float</code> / <code>double</code>）存余额</strong>，而是用 64 位整数（<code>int64</code>）存“聪（Satoshi）”的数量。</li>
+<li><strong>为什么不能用浮点数？</strong><ul></li>
+</ul>
 <li>在计算机组成原理里，IEEE 754 二进制浮点数无法精确表示很多十进制小数（比如 <code>0.1 + 0.2 = 0.30000000000000004</code>）。如果在全网几万台不同 CPU 上用浮点数记账，微小舍入误差积累起来就会导致全网账本对不上（分叉崩溃）！</li>
 <li>对比 MySQL/银行系统：现实银行用 <code>DECIMAL</code> 定点数或直接以“分”为整数单位存钱；比特币用“聪”为整数单位，总供应量 $2.1 \times 10^7 \times 10^8 = 2.1 \times 10^{15}$ 聪，远小于 64 位有符号整数上限（约 $9.22 \times 10^{18}$），既永不溢出，又绝对零误差。</li>
 </ul>
 </li>
 <li><strong>2100 万枚是怎么算出来的？（等比数列收敛）</strong>
-   - 最初每块奖励 50 BTC，每 $210,000$ 个区块减半一次：</li>
+<ul>
+<li>最初每块奖励 50 BTC，每 $210,000$ 个区块减半一次：</li>
+</ul></li>
 </ol>
 <div class="bc-math-block">$$\text{总量} = 210,000 \times (50 + 25 + 12.5 + 6.25 + \dots) = 210,000 \times \frac{50}{1 - 0.5} = 21,000,000 \text{ BTC}$$</div>
 <div class="bc-lens-block" data-bc-lens="fintech">
@@ -212,13 +216,13 @@
 </div>
 <hr>
 <h2 id="p1-s5">P05 · 过渡页：2. 无中介支付体系基础问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>导读</strong>：要理解比特币为什么要造这么多复杂组件，最好的办法是先问自己：<strong>如果把银行、支付宝全部撤掉，靠陌生人互转电子现金，究竟会卡死在哪些基础问题上？</strong></p>
 </blockquote>
 <hr>
 <h2 id="p1-s6">P06 · 无中介支付的前四个核心难题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -263,7 +267,7 @@
 </div>
 <hr>
 <h2 id="p1-s7">P07 · 无中介支付的后两个核心难题：防双花与改协议</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -275,12 +279,16 @@
 <h3>二、计算机技术（分布式系统 + 并发控制 + 协议兼容）</h3>
 <ol>
 <li><strong>双花问题的计算机本质 = 分布式并发竞争与全局定序</strong>
-   - <strong>是什么</strong>：在数据库（DB）里，如果两个事务同时读取余额 <code>100</code> 元并各自扣 <code>100</code> 元，就会出现经典的<strong>丢失更新 / 竞态条件（Race Condition）</strong>。
-   - <strong>中心化怎么解</strong>：MySQL 用行级排他锁（<code>SELECT ... FOR UPDATE</code>）或事务隔离级别，把两个请求排个先后队，第 1 个扣成 0，第 2 个失败。
-   - <strong>区块链怎么解</strong>：没有单台锁服务器，所以通过<strong>区块打包 + 最长链全局时间戳顺序</strong>，强制全网对哪笔交易排在前面达成一致——排前面的生效，排后面的因为引用的钱已经花光而直接拒收。</li>
+<ul>
+<li><strong>是什么</strong>：在数据库（DB）里，如果两个事务同时读取余额 <code>100</code> 元并各自扣 <code>100</code> 元，就会出现经典的<strong>丢失更新 / 竞态条件（Race Condition）</strong>。</li>
+<li><strong>中心化怎么解</strong>：MySQL 用行级排他锁（<code>SELECT ... FOR UPDATE</code>）或事务隔离级别，把两个请求排个先后队，第 1 个扣成 0，第 2 个失败。</li>
+<li><strong>区块链怎么解</strong>：没有单台锁服务器，所以通过<strong>区块打包 + 最长链全局时间戳顺序</strong>，强制全网对哪笔交易排在前面达成一致——排前面的生效，排后面的因为引用的钱已经花光而直接拒收。</li>
+</ul></li>
 <li><strong>协议更改的计算机本质 = 分布式状态机版本兼容（向前/向后兼容）</strong>
-   - 普通 App 升级，服务器停服维护 10 分钟、客户端弹窗“请升级到最新版才能登录”即可。
-   - 比特币没有中心开关，节点遍布全球，不可能要求所有人同一秒重启更新。如果新旧节点校验规则打架，账本就会分裂——这就是后面第 3.6 节要重点讲的<strong>软分叉（Soft Fork）与硬分叉（Hard Fork）</strong>。</li>
+<ul>
+<li>普通 App 升级，服务器停服维护 10 分钟、客户端弹窗“请升级到最新版才能登录”即可。</li>
+<li>比特币没有中心开关，节点遍布全球，不可能要求所有人同一秒重启更新。如果新旧节点校验规则打架，账本就会分裂——这就是后面第 3.6 节要重点讲的<strong>软分叉（Soft Fork）与硬分叉（Hard Fork）</strong>。</li>
+</ul></li>
 </ol>
 <div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
     Q[&quot;无中介支付体系的 6 大基础考题&quot;]
@@ -293,13 +301,13 @@
 </div>
 <hr>
 <h2 id="p1-s8">P08 · 过渡页：3. 比特币实现原理</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>导读</strong>：前面提完了 6 道大题，接下来正式揭晓中本聪交出的工程答卷——从宏观架构到每一个字节的数据结构，逐层拆解比特币的运行原理。</p>
 </blockquote>
 <hr>
 <h2 id="p1-s9">P09 · 公有链的三大核心组成部分</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -318,7 +326,7 @@
 <p>在“Rust + TS 加密记忆私链”项目中，底层同样拆分为“链式账本存储层（区块与加密记忆条目）+ 网络同步/接口层”；因为是私链而非开放公链，不需要靠发币维持安全，因此不引入原生代币激励层。</p>
 <hr>
 <h2 id="p1-s10">P10 · 电子现金系统与只增底账（Ledger）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -337,7 +345,7 @@
 </div>
 <hr>
 <h2 id="p1-s11">P11 · 分布式对等网络、PoW 矿工与发行安全一体化</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_11.webp" alt="P11 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P11）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_11.webp" alt="P11 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P11）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -349,17 +357,23 @@
 <h3>二、计算机技术（408 + 分布式共识 + 密码学经济）</h3>
 <ol>
 <li><strong>无须许可（Permissionless）与女巫攻击防御</strong>
-   - <strong>为什么不能“一人一票”？</strong> 在开放的互联网（CN）上，注册 10 万个虚拟账号或 IP 地址几乎零成本（这叫<strong>女巫攻击 Sybil Attack</strong>）。如果按节点数投票，黑客租几台云服务器开 10 万个进程就能操纵全网。
-   - <strong>PoW 的破解之道</strong>：把投票权从“账号数（免费）”绑定到<strong>物理世界的算力与电力（极贵）</strong>——你有多少算力，就有多大概率抢到记账权，从物理层面封死了低成本刷票。</li>
+<ul>
+<li><strong>为什么不能“一人一票”？</strong> 在开放的互联网（CN）上，注册 10 万个虚拟账号或 IP 地址几乎零成本（这叫<strong>女巫攻击 Sybil Attack</strong>）。如果按节点数投票，黑客租几台云服务器开 10 万个进程就能操纵全网。</li>
+<li><strong>PoW 的破解之道</strong>：把投票权从“账号数（免费）”绑定到<strong>物理世界的算力与电力（极贵）</strong>——你有多少算力，就有多大概率抢到记账权，从物理层面封死了低成本刷票。</li>
+</ul></li>
 <li><strong>只追加（Append-Only）特性</strong>
-   - 课件特别强调：<code>账本维护和更改（对区块链账本来说仅是添加）</code>。在操作系统文件系统和数据库里，追加写（Sequential Append）不仅最利于审计防篡改，在磁盘 I/O 上也比随机写更友好。</li>
+<ul>
+<li>课件特别强调：<code>账本维护和更改（对区块链账本来说仅是添加）</code>。在操作系统文件系统和数据库里，追加写（Sequential Append）不仅最利于审计防篡改，在磁盘 I/O 上也比随机写更友好。</li>
+</ul></li>
 <li><strong>发行机制与安全机制合二为一</strong>
-   - 新币通过 <strong>铸币（Coinbase）奖励</strong> 公平流向付出真实电费算力的矿工，同时正是这笔奖励吸引了海量算力聚集，把攻击全网的硬件门槛抬高到了几十亿美元级别。</li>
+<ul>
+<li>新币通过 <strong>铸币（Coinbase）奖励</strong> 公平流向付出真实电费算力的矿工，同时正是这笔奖励吸引了海量算力聚集，把攻击全网的硬件门槛抬高到了几十亿美元级别。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p1-s12">P12 · 比特币的链式数据结构与 SHA-256 雪崩效应</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_12.webp" alt="P12 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P12）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_12.webp" alt="P12 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P12）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -371,13 +385,17 @@
 <h3>二、计算机技术（408 数据结构：哈希指针链表 + SHA-256）</h3>
 <ol>
 <li><strong>哈希指针（Hash Pointer） vs C/C++ 普通指针（DS 核心对比！）</strong>
-   - <strong>普通链表指针</strong>（<code>struct Node* prev;</code>）：只存一个<strong>内存地址</strong>，告诉你“上一个节点在哪”，但不管里面的数据有没有被偷偷篡改。
-   - <strong>哈希指针</strong>（图 4-1 所示）：既能定位上一个区块，还存着<strong>上一整个区块头的 SHA-256 哈希值</strong>！
-   - <strong>底层防篡改传导链</strong>：如果黑客改了第 10 号区块里的 1 笔交易 → 第 10 号区块的 <strong>Merkle 根</strong> 剧变 → 第 10 号区块头的哈希剧变 → 第 11 号区块头里存的“父区块哈希”立刻对不上！黑客想圆谎就必须把 11、12、13……直到最新区块全部重新挖一遍，算力上完全不可能。</li>
+<ul>
+<li><strong>普通链表指针</strong>（<code>struct Node* prev;</code>）：只存一个<strong>内存地址</strong>，告诉你“上一个节点在哪”，但不管里面的数据有没有被偷偷篡改。</li>
+<li><strong>哈希指针</strong>（图 4-1 所示）：既能定位上一个区块，还存着<strong>上一整个区块头的 SHA-256 哈希值</strong>！</li>
+<li><strong>底层防篡改传导链</strong>：如果黑客改了第 10 号区块里的 1 笔交易 → 第 10 号区块的 <strong>Merkle 根</strong> 剧变 → 第 10 号区块头的哈希剧变 → 第 11 号区块头里存的“父区块哈希”立刻对不上！黑客想圆谎就必须把 11、12、13……直到最新区块全部重新挖一遍，算力上完全不可能。</li>
+</ul></li>
 <li><strong>SHA-256 哈希函数到底怎么跑？</strong>
-   - <strong>是什么</strong>：美国国家安全局（NSA）设计的密码学安全散列算法，输出固定 <strong>256 比特 = 32 字节 = 64 个十六进制字符</strong>。
-   - <strong>三大铁律</strong>：① <strong>单向不可逆</strong>（看指纹推不出原文）；② <strong>抗碰撞</strong>（找不到两段不同原文算出同一指纹，暴力碰的概率约 $2^{-128}$）；③ <strong>雪崩效应</strong>（输入改 1 bit，输出平均有 50% 的 bit 翻转）。
-   - <strong>注意细节</strong>：比特币中区块头哈希和 Merkle 树节点实际常用 <strong>双 SHA-256</strong>（即 <code>SHA256(SHA256(data))</code>），防止长度扩展攻击。</li>
+<ul>
+<li><strong>是什么</strong>：美国国家安全局（NSA）设计的密码学安全散列算法，输出固定 <strong>256 比特 = 32 字节 = 64 个十六进制字符</strong>。</li>
+<li><strong>三大铁律</strong>：① <strong>单向不可逆</strong>（看指纹推不出原文）；② <strong>抗碰撞</strong>（找不到两段不同原文算出同一指纹，暴力碰的概率约 $2^{-128}$）；③ <strong>雪崩效应</strong>（输入改 1 bit，输出平均有 50% 的 bit 翻转）。</li>
+<li><strong>注意细节</strong>：比特币中区块头哈希和 Merkle 树节点实际常用 <strong>双 SHA-256</strong>（即 <code>SHA256(SHA256(data))</code>），防止长度扩展攻击。</li>
+</ul></li>
 </ol>
 <div class="bc-mermaid-wrap"><div class="mermaid">flowchart LR
     subgraph B0[&quot;创世区块 (高度 0)&quot;]
@@ -402,7 +420,7 @@
 <p>在“Rust + TS 加密记忆私链”项目中，这正是核心链式结构模块（<code>BlockHeader</code> 保存 <code>prev_hash</code> 与 <code>merkle_root</code>），用于确保每一条存入私链的加密记忆一经落块即不可被后台静默篡改。</p>
 <hr>
 <h2 id="p1-s13">P13 · 比特币 vs 以太坊：底层密码学与树结构对比</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_13.webp" alt="P13 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P13）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_13.webp" alt="P13 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P13）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -415,22 +433,28 @@
 <p>精准解读图中的 <strong>表 4-1 比特币与以太坊的部分异同点比较</strong>：</p>
 <ol>
 <li><strong>哈希函数：<code>SHA-256</code> vs <code>Keccak-256</code></strong>
-   - 比特币诞生于 2009 年，选用当时最成熟的 SHA-2 家族中的 <code>SHA-256</code>；
-   - 以太坊诞生于 2015 年，选用更新一代、结构完全不同（海绵结构，天生免疫长度扩展攻击）的 <code>Keccak-256</code>（SHA-3 标准的前身）。</li>
+<ul>
+<li>比特币诞生于 2009 年，选用当时最成熟的 SHA-2 家族中的 <code>SHA-256</code>；</li>
+<li>以太坊诞生于 2015 年，选用更新一代、结构完全不同（海绵结构，天生免疫长度扩展攻击）的 <code>Keccak-256</code>（SHA-3 标准的前身）。</li>
+</ul></li>
 <li><strong>全局状态数据结构：<code>1 棵 Merkle 树</code> vs <code>3 棵 Merkle Patricia 树（MPT）</code></strong>
-   - <strong>比特币的 Merkle 树</strong>：普通二叉树，按区块里交易出现的顺序从左到右排列，适合验证“某笔交易在不在这个区块里”（复杂度 $O(\log_2 N)$），但<strong>不能直接按账户地址快速查余额</strong>。
-   - <strong>以太坊的 MPT（默克尔帕特里夏树）</strong>：把 <strong>408 字符串算法里的压缩前缀树（Radix/Patricia Trie）</strong> 和 <strong>Merkle 哈希树</strong> 缝合在一起！<ul>
+<ul>
+<li><strong>比特币的 Merkle 树</strong>：普通二叉树，按区块里交易出现的顺序从左到右排列，适合验证“某笔交易在不在这个区块里”（复杂度 $O(\log_2 N)$），但<strong>不能直接按账户地址快速查余额</strong>。</li>
+<li><strong>以太坊的 MPT（默克尔帕特里夏树）</strong>：把 <strong>408 字符串算法里的压缩前缀树（Radix/Patricia Trie）</strong> 和 <strong>Merkle 哈希树</strong> 缝合在一起！<ul></li>
+</ul>
 <li><strong>有什么用？</strong> 既支持按地址键（Key）在 $O(k)$（$k$ 为地址长度）内精准增删改查账户余额和合约变量，又能算出一个唯一的树根哈希锁进区块头！</li>
 <li><strong>哪 3 棵树？</strong> 分别是：<strong>状态树（State Trie，存所有账户余额与合约状态）</strong>、<strong>交易树（Transactions Trie）</strong>、<strong>收据树（Receipts Trie，存交易日志与 Gas 消耗）</strong>。</li>
 </ul>
 </li>
 <li><strong>椭圆曲线加密算法：两者都用 <code>secp256k1</code></strong>
-   - 为什么不用更常见的 <code>secp256r1</code>？因为 <code>secp256k1</code> 的曲线参数 $y^2 = x^3 + 7$ 极其简洁透明，避免外界怀疑标准组织（NIST）在复杂随机参数里暗藏“后门”，而且计算速度比同类曲线快约 30%。</li>
+<ul>
+<li>为什么不用更常见的 <code>secp256r1</code>？因为 <code>secp256k1</code> 的曲线参数 $y^2 = x^3 + 7$ 极其简洁透明，避免外界怀疑标准组织（NIST）在复杂随机参数里暗藏“后门”，而且计算速度比同类曲线快约 30%。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p1-s14">P14 · 比特币区块的物理组成与 80 字节区块头</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_14.webp" alt="P14 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P14）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_14.webp" alt="P14 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P14）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -487,7 +511,7 @@
 <p>在“Rust + TS 加密记忆私链”项目中，设计区块二进制序列化/JSON 结构时，同样把固定元信息（版本号、前块哈希、Merkle 根、时间戳）收拢在精简的 <code>BlockHeader</code> 中，与变长的记忆条目数组 <code>Entries</code> 分离，便于轻客户端快速同步和验链。</p>
 <hr>
 <h2 id="p1-s15">P15 · 真实区块解剖（高度 628,888）与内存池排队</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_15.webp" alt="P15 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P15）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_15.webp" alt="P15 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P15）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -500,21 +524,29 @@
 <p>看原图右侧 <strong>表 4-3 高度为 628,888 的比特币区块信息</strong>（2020-05-04，恰好在第三次减半前一周），每一个数字都藏着硬核知识点：</p>
 <ol>
 <li><strong>为什么大小是 <code>1,285,235 Bytes</code>（约 1.28 MB），超过了“1MB 上限”？</strong>
-   - 因为 2017 年比特币激活了<strong>隔离见证（SegWit）软分叉</strong>，把交易里的签名（见证数据）拆出单独按权重计算，实际物理字节数可以略超 1MB（最高约 2~4 MB）。</li>
+<ul>
+<li>因为 2017 年比特币激活了<strong>隔离见证（SegWit）软分叉</strong>，把交易里的签名（见证数据）拆出单独按权重计算，实际物理字节数可以略超 1MB（最高约 2~4 MB）。</li>
+</ul></li>
 <li><strong>注意看表底部的“会计恒等式”（超强实证！）</strong>：
-   - <code>块内输入数量</code> = <code>12,984.59182638 BTC</code>
-   - <code>块内输出数量</code> = <code>12,997.09182638 BTC</code>
-   - 拿输出减去输入：$12,997.09182638 - 12,984.59182638 = \mathbf{12.50000000\text{ BTC}}$！
-   - 多出来的这 <strong>12.5 BTC</strong> 刚好就是表里写的 <strong><code>出块奖励 = 12.50000000 BTC</code></strong>（凭空新铸的币）！至于 <code>交易手续费 = 0.78215093 BTC</code>，它并不是凭空变出来的，而是原本就包含在用户的输入里、由矿工打包收走转移到矿工输出里的！</li>
+<ul>
+<li><code>块内输入数量</code> = <code>12,984.59182638 BTC</code></li>
+<li><code>块内输出数量</code> = <code>12,997.09182638 BTC</code></li>
+<li>拿输出减去输入：$12,997.09182638 - 12,984.59182638 = \mathbf{12.50000000\text{ BTC}}$！</li>
+<li>多出来的这 <strong>12.5 BTC</strong> 刚好就是表里写的 <strong><code>出块奖励 = 12.50000000 BTC</code></strong>（凭空新铸的币）！至于 <code>交易手续费 = 0.78215093 BTC</code>，它并不是凭空变出来的，而是原本就包含在用户的输入里、由矿工打包收走转移到矿工输出里的！</li>
+</ul></li>
 <li><strong>内存池（Mempool）与优先级队列（408 数据结构）</strong>
-   - 没被打包的交易存在全网节点的内存缓存区——<strong>内存池（Mempool）</strong> 中。矿工打包时按 <strong>“单位字节手续费率（sat/vByte）”</strong> 从高到低排序（本质类似一个<strong>最大堆 / 优先队列</strong>），挑出收益最高的一批交易填满区块，剩余的继续留在池里排队。</li>
+<ul>
+<li>没被打包的交易存在全网节点的内存缓存区——<strong>内存池（Mempool）</strong> 中。矿工打包时按 <strong>“单位字节手续费率（sat/vByte）”</strong> 从高到低排序（本质类似一个<strong>最大堆 / 优先队列</strong>），挑出收益最高的一批交易填满区块，剩余的继续留在池里排队。</li>
+</ul></li>
 <li><strong>“反复的哈希计算”与两个随机数</strong>：
-   - 矿工先调整区块头 4 字节的 <strong>头部随机数（<code>Nonce</code>，表中为 <code>0xc2e41c9c</code>）</strong>；如果 $2^{32}$（约 42.9 亿）种组合全试完还没中奖，再去改第一笔交易里的 <strong>币基交易随机数（<code>Extra Nonce</code>）</strong>，触发 Merkle 根刷新后继续新一轮猛算。</li>
+<ul>
+<li>矿工先调整区块头 4 字节的 <strong>头部随机数（<code>Nonce</code>，表中为 <code>0xc2e41c9c</code>）</strong>；如果 $2^{32}$（约 42.9 亿）种组合全试完还没中奖，再去改第一笔交易里的 <strong>币基交易随机数（<code>Extra Nonce</code>）</strong>，触发 Merkle 根刷新后继续新一轮猛算。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p1-s16">P16 · 区块链 P2P 网络基本结构</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_16.webp" alt="P16 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P16）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_16.webp" alt="P16 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P16）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -533,7 +565,7 @@
 </div>
 <hr>
 <h2 id="p1-s17">P17 · 节点四大功能模块与 SPV 轻钱包原理</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_17.webp" alt="P17 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P17）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_17.webp" alt="P17 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P17）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -557,7 +589,7 @@
 </div>
 <hr>
 <h2 id="p1-s18">P18 · 比特币普通交易的整体数据结构</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_18.webp" alt="P18 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P18）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_18.webp" alt="P18 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P18）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -620,7 +652,7 @@
 </div>
 <hr>
 <h2 id="p1-s19">P19 · 普通交易核心解剖：输入结构（解锁）与输出结构（锁定）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_19.webp" alt="P19 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P19）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_19.webp" alt="P19 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P19）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -668,7 +700,7 @@
 </div>
 <hr>
 <h2 id="p1-s20">P20 · 比特币铸币交易（Coinbase Transaction）结构</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_20.webp" alt="P20 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P20）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_20.webp" alt="P20 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P20）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -686,7 +718,7 @@
 </div>
 <hr>
 <h2 id="p1-s21">P21 · Coinbase 数据的妙用与 100 区块成熟期规定</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_21.webp" alt="P21 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P21）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_21.webp" alt="P21 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P21）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -698,12 +730,16 @@
 <h3>二、计算机技术（安全工程 + 分布式回滚灾难隔离）</h3>
 <ol>
 <li><strong>Coinbase 数据域的 3 个工程用途</strong>：
-   - <strong>前几个字节存区块高度（BIP-34 规范）</strong>：早期没强制写高度时，曾出现两笔不同区块的铸币交易内容完全一模一样导致 TXID 撞车的 Bug，后来软分叉强制在 Coinbase 开头写入区块高度，彻底保证每笔铸币交易的哈希全网唯一。
-   - <strong>存放外部随机数（Extra Nonce）</strong>：区块头 <code>Nonce</code> 只有 32 位（最多试 $2^{32} \approx 42.9$ 亿次），现在一台专业 ASIC 矿机不到 0.0001 秒就试完了！必须把额外的计数器塞进 Coinbase 留言板里，扩大搜索空间。
-   - <strong>矿池签名/历史刻字</strong>：矿池常在这里写上自己名字（如 <code>/AntPool/</code>），中本聪则在这里留下了著名的创世宣言。</li>
+<ul>
+<li><strong>前几个字节存区块高度（BIP-34 规范）</strong>：早期没强制写高度时，曾出现两笔不同区块的铸币交易内容完全一模一样导致 TXID 撞车的 Bug，后来软分叉强制在 Coinbase 开头写入区块高度，彻底保证每笔铸币交易的哈希全网唯一。</li>
+<li><strong>存放外部随机数（Extra Nonce）</strong>：区块头 <code>Nonce</code> 只有 32 位（最多试 $2^{32} \approx 42.9$ 亿次），现在一台专业 ASIC 矿机不到 0.0001 秒就试完了！必须把额外的计数器塞进 Coinbase 留言板里，扩大搜索空间。</li>
+<li><strong>矿池签名/历史刻字</strong>：矿池常在这里写上自己名字（如 <code>/AntPool/</code>），中本聪则在这里留下了著名的创世宣言。</li>
+</ul></li>
 <li><strong>为什么要强制等待 <code>100 个区块</code>（Coinbase Maturity）才允许花费？</strong>
-   - <strong>痛点场景</strong>：假设矿工 A 和矿工 B 几乎同时挖出高度 <code>#500</code> 的区块发生临时分叉。如果允许 A 在 <code>#501</code> 立刻把 <code>#500</code> 的挖矿奖励转给 C、C 又在 <code>#502</code> 转给 D……一旦后来 B 那条分支胜出成为最长链，A 的 <code>#500</code> 区块变成<strong>孤块（Orphan Block）</strong>，里面的铸币奖励凭空消失，<strong>紧跟着 C、D、E 一整串下游合法交易全都会像多米诺骨牌一样崩塌失效</strong>！
-   - <strong>工程隔离</strong>：硬规定铸币输出必须沉睡 <strong>100 个区块确认</strong>（约 $100 \times 10\text{ 分钟} \approx 16.7\text{ 小时}$）才解冻。100 个块之后主链早已经彻底稳固，绝不可能再被意外分叉推翻，从而把分叉带来的连环回滚风险降到了零。</li>
+<ul>
+<li><strong>痛点场景</strong>：假设矿工 A 和矿工 B 几乎同时挖出高度 <code>#500</code> 的区块发生临时分叉。如果允许 A 在 <code>#501</code> 立刻把 <code>#500</code> 的挖矿奖励转给 C、C 又在 <code>#502</code> 转给 D……一旦后来 B 那条分支胜出成为最长链，A 的 <code>#500</code> 区块变成<strong>孤块（Orphan Block）</strong>，里面的铸币奖励凭空消失，<strong>紧跟着 C、D、E 一整串下游合法交易全都会像多米诺骨牌一样崩塌失效</strong>！</li>
+<li><strong>工程隔离</strong>：硬规定铸币输出必须沉睡 <strong>100 个区块确认</strong>（约 $100 \times 10\text{ 分钟} \approx 16.7\text{ 小时}$）才解冻。100 个块之后主链早已经彻底稳固，绝不可能再被意外分叉推翻，从而把分叉带来的连环回滚风险降到了零。</li>
+</ul></li>
 </ol><div class="bc-section-divider" id="part-2"><h2>Part 2 · UTXO 记账与 PoW 挖矿 (P22–P37)</h2></div>
 <blockquote>
 <p><strong>本节导读</strong>：这一篇一口气攻克比特币最硬核的两大引擎——<strong>怎么记账（UTXO 模型）</strong> 和 <strong>谁来记账（PoW 工作量证明 + 最长链 + 难度动态调整）</strong>。我们会把小白最容易懵的 <strong>UTXO 找零机制、为什么不直接存余额、矿工双层循环（Nonce vs Extra Nonce）、Bits 十六进制目标值解码、2016 区块心跳负反馈公式</strong> 全部掰开揉碎、配上手算和流程图讲透。
@@ -712,7 +748,7 @@
 </div>
 <hr>
 <h2 id="p2-s1">P22 · 支付宝 vs 比特币：中心化记账与开放公链的三大差异</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_22.webp" alt="P22 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P22）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_22.webp" alt="P22 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P22）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -752,7 +788,7 @@
 </div>
 <hr>
 <h2 id="p2-s2">P23 · UTXO 思想本质：“电子货币 = 数字签名的一条链”</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_23.webp" alt="P23 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P23）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_23.webp" alt="P23 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P23）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -766,17 +802,21 @@
 <ol>
 <li><strong>交易单 1</strong>：所有者 0 把币转给所有者 1 → 交易里写明了 <strong>收款人（所有者 1）的公钥</strong>，并由所有者 0 签字确认。</li>
 <li><strong>交易单 2（虚线框重点）</strong>：现在所有者 1 想把这笔钱花给所有者 2，怎么操作？
-   - 先把 <strong>“交易单 1 的哈希（TXID）+ 新收款人（所有者 2）的公钥”</strong> 拼在一起做一次 <code>hash</code> 摘要；
-   - 然后用 <strong>所有者 1 的私钥</strong> 对这个 <code>hash</code> 进行数字签名，填在交易单 2 底部；
-   - <strong>全网节点如何“检验”？</strong> 顺着图中的虚线箭头看：节点从上一笔交易（交易单 1）里取出 <strong>所有者 1 的公钥</strong>，去验证交易单 2 底部 <strong>所有者 1 的签名</strong>！</li>
+<ul>
+<li>先把 <strong>“交易单 1 的哈希（TXID）+ 新收款人（所有者 2）的公钥”</strong> 拼在一起做一次 <code>hash</code> 摘要；</li>
+<li>然后用 <strong>所有者 1 的私钥</strong> 对这个 <code>hash</code> 进行数字签名，填在交易单 2 底部；</li>
+<li><strong>全网节点如何“检验”？</strong> 顺着图中的虚线箭头看：节点从上一笔交易（交易单 1）里取出 <strong>所有者 1 的公钥</strong>，去验证交易单 2 底部 <strong>所有者 1 的签名</strong>！</li>
+</ul></li>
 <li><strong>底层为什么安全？</strong>
-   - 只有真正掌握所有者 1 私钥的人，才能造出能被交易单 1 公钥验过的合法签名（防冒领）；
-   - 因为签名是对 <code>hash(上一笔TXID + 新收款人公钥)</code> 签的，黑客中途哪怕想把收款人改成自己公钥，哈希一变，签名立刻作废（防篡改）。</li>
+<ul>
+<li>只有真正掌握所有者 1 私钥的人，才能造出能被交易单 1 公钥验过的合法签名（防冒领）；</li>
+<li>因为签名是对 <code>hash(上一笔TXID + 新收款人公钥)</code> 签的，黑客中途哪怕想把收款人改成自己公钥，哈希一变，签名立刻作废（防篡改）。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p2-s3">P24 · UTXO 转账与“找零”实战手算（含教材小笔误勘误）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_24.webp" alt="P24 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P24）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_24.webp" alt="P24 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P24）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -789,12 +829,16 @@
 <p>让我们逐笔追踪课件中的 3 笔交易：
 - <strong><code>TX0</code>（铸币交易）</strong>：输入为 <code>0</code>（无输入），产出输出 <code>TX0[0] = 25 BTC -&gt; A</code>。此时全网 UTXO 池里只有 <code>{TX0[0]: A的25 BTC}</code>。
 - <strong><code>TX1</code>（A 给 B 转 17 BTC）</strong>：
-  - <strong>输入</strong>：把 <code>TX0[0]</code>（A 的 25 BTC）<strong>整个消费掉</strong>（<code>TX0[0]</code> 从 UTXO 池里永久删除！）；
-  - <strong>输出 0（<code>TX1[0]</code>）</strong>：<code>17 BTC -&gt; B</code>；
-  - <strong>输出 1（<code>TX1[1]</code>）</strong>：<code>8 BTC -&gt; A</code>（注意表格里特意强调“<strong>A 给 A，不是留下</strong>”，因为旧的 25 BTC 已经彻底注销，这 8 BTC 是全新生成的一笔输出！）。
+<ul>
+<li><strong>输入</strong>：把 <code>TX0[0]</code>（A 的 25 BTC）<strong>整个消费掉</strong>（<code>TX0[0]</code> 从 UTXO 池里永久删除！）；</li>
+<li><strong>输出 0（<code>TX1[0]</code>）</strong>：<code>17 BTC -&gt; B</code>；</li>
+<li><strong>输出 1（<code>TX1[1]</code>）</strong>：<code>8 BTC -&gt; A</code>（注意表格里特意强调“<strong>A 给 A，不是留下</strong>”，因为旧的 25 BTC 已经彻底注销，这 8 BTC 是全新生成的一笔输出！）。</li>
+</ul>
 - <strong><code>TX2</code>（B 给 C 转 17 BTC）</strong>：
-  - <strong>输入</strong>：消费掉 B 刚才收到的 <code>17 BTC</code>；
-  - <strong>输出 0（<code>TX2[0]</code>）</strong>：<code>17 BTC -&gt; C</code>（B 余额归 0，无需找零）。</p>
+<ul>
+<li><strong>输入</strong>：消费掉 B 刚才收到的 <code>17 BTC</code>；</li>
+<li><strong>输出 0（<code>TX2[0]</code>）</strong>：<code>17 BTC -&gt; C</code>（B 余额归 0，无需找零）。</p></li>
+</ul>
 <blockquote>
 <p>[!NOTE]
 <strong>助教贴心勘误提示</strong>：细心的同学一定发现了，原图上方蓝色表格第 3 行（TX2）的“输入”一栏写着 <code>17BTC（TX1的输出1）</code>，但对照上一行以及下方 <strong>图 4-4</strong> 可以清楚看到：<code>TX1[0]</code> 才是给 B 的 <code>17 BTC</code>，<code>TX1[1]</code> 是找零给 A 的 <code>8 BTC</code>！所以表格那一格是教材排版笔误，<strong>正确引用应以下方图 4-4 为准：<code>TX1[0]</code></strong>！</p>
@@ -818,7 +862,7 @@
 </div>
 <hr>
 <h2 id="p2-s4">P25 · UTXO 记账法则与以太坊“账户模型”的深层对比</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_25.webp" alt="P25 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P25）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_25.webp" alt="P25 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P25）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -832,18 +876,22 @@
 <ol>
 <li><strong>UTXO 模型的原子性铁律</strong>：一笔 UTXO 状态只有两种——<strong>未使用（Unspent）</strong> 或 <strong>已使用（Spent）</strong>，绝对不允许“只花一半、剩一半继续留在原输出里”。</li>
 <li><strong>全节点是怎么快速防双花的？（内存/LevelDB 里的 UTXO 集）</strong>
-   - 如果每次收到新交易都要从 2009 年创世块开始把几百 GB 历史扫一遍查“这笔钱花过没有”，复杂度高达 $O(N)$，节点早卡死了！
-   - <strong>真实工程实现</strong>：每个全节点在本地高速键值数据库（LevelDB）和内存里维护一张专门的 <strong>UTXO 集合哈希表（<code>Chainstate</code>）</strong>，只存目前全网“还活着没被花掉”的所有 UTXO（目前仅占几 GB）。
-   - 验证一笔交易的输入时，直接拿 <code>(TXID, index)</code> 去哈希表查一次——<strong>时间复杂度 $O(1)$</strong>！查得到且签名合法，就从表里删掉它（标记已花），再把新输出插进去；查不到说明要么压根不存在、要么早被花过（双花），当场拒收！</li>
+<ul>
+<li>如果每次收到新交易都要从 2009 年创世块开始把几百 GB 历史扫一遍查“这笔钱花过没有”，复杂度高达 $O(N)$，节点早卡死了！</li>
+<li><strong>真实工程实现</strong>：每个全节点在本地高速键值数据库（LevelDB）和内存里维护一张专门的 <strong>UTXO 集合哈希表（<code>Chainstate</code>）</strong>，只存目前全网“还活着没被花掉”的所有 UTXO（目前仅占几 GB）。</li>
+<li>验证一笔交易的输入时，直接拿 <code>(TXID, index)</code> 去哈希表查一次——<strong>时间复杂度 $O(1)$</strong>！查得到且签名合法，就从表里删掉它（标记已花），再把新输出插进去；查不到说明要么压根不存在、要么早被花过（双花），当场拒收！</li>
+</ul></li>
 <li><strong>UTXO vs 账户模型（以太坊）核心差异</strong>：
-   - <strong>并行验证能力</strong>：UTXO 每笔交易互相独立（像函数式编程里的不可变对象），互不依赖的交易天生适合多线程并发验签；账户模型共享同一个 <code>balance</code> 状态变量，必须严格串行排队（需要引入 <code>nonce</code> 递增序号防重放攻击）。
-   - <strong>隐私性</strong>：UTXO 每次找零都可以生成全新地址，让外人很难串联你的总资产；账户模型地址复用多，余额一眼看穿。
-   - <strong>智能合约友好度</strong>：UTXO 表达复杂全局状态很别扭；以太坊在底层签名链的基础上抽象出“账户余额 + 合约存储状态”，大幅降低了编写 DeFi、游戏等智能合约的门槛。</li>
+<ul>
+<li><strong>并行验证能力</strong>：UTXO 每笔交易互相独立（像函数式编程里的不可变对象），互不依赖的交易天生适合多线程并发验签；账户模型共享同一个 <code>balance</code> 状态变量，必须严格串行排队（需要引入 <code>nonce</code> 递增序号防重放攻击）。</li>
+<li><strong>隐私性</strong>：UTXO 每次找零都可以生成全新地址，让外人很难串联你的总资产；账户模型地址复用多，余额一眼看穿。</li>
+<li><strong>智能合约友好度</strong>：UTXO 表达复杂全局状态很别扭；以太坊在底层签名链的基础上抽象出“账户余额 + 合约存储状态”，大幅降低了编写 DeFi、游戏等智能合约的门槛。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p2-s5">P26 · 区块奖励：所有比特币的唯一合法出生证明</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_26.webp" alt="P26 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P26）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_26.webp" alt="P26 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P26）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -863,7 +911,7 @@
 </div>
 <hr>
 <h2 id="p2-s6">P27 · 公有链的经济激励共性：从无到有的区块奖励</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_27.webp" alt="P27 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P27）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_27.webp" alt="P27 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P27）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -882,7 +930,7 @@
 </div>
 <hr>
 <h2 id="p2-s7">P28 · 比特币的两层混合数据结构：块间链表 + 块内 Merkle 树</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_28.webp" alt="P28 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P28）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_28.webp" alt="P28 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P28）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -897,13 +945,15 @@
    - 每个区块头只存“前一个区块头”的 32 字节哈希，<strong>不需要把前面所有区块数据重新哈希一遍</strong>！新块上链校验链接关系只需 $O(1)$ 时间。
 2. <strong>纵向（区块内部）= Merkle 完全二叉树</strong>：
    - 底部叶子节点是一笔笔交易（含币基交易），两两拼接做双 SHA-256 往上收敛，最终得出唯一的 <strong>Merkle 根</strong>写进区块头（如果某层节点数为奇数，比特币协议会把最后一个节点复制一份凑成偶数再两两哈希）。
-   - <strong>效率优势</strong>：如果区块内有 $N$ 笔交易，验证单笔交易存在性只需要沿树高爬 $\lceil \log_2 N \rceil$ 层（$N=4096$ 时只需 12 次哈希），且一旦最底下的币基交易改了 1 比特，从它到树根的那一条 $O(\log_2 N)$ 路径上的所有哈希节点全部联动改变，树根立刻不同。</p>
+<ul>
+<li><strong>效率优势</strong>：如果区块内有 $N$ 笔交易，验证单笔交易存在性只需要沿树高爬 $\lceil \log_2 N \rceil$ 层（$N=4096$ 时只需 12 次哈希），且一旦最底下的币基交易改了 1 比特，从它到树根的那一条 $O(\log_2 N)$ 路径上的所有哈希节点全部联动改变，树根立刻不同。</p></li>
+</ul>
 </div>
 <h3>三、私链关联</h3>
 <p>在“Rust + TS 加密记忆私链”项目中，区块底层存储正是复用了这套经典的“块间哈希链表 + 块内 Merkle 树”混合数据结构，既保证历史记忆顺序不可倒改，又能为前端提供单条加密记忆的轻量化存在性证明。</p>
 <hr>
 <h2 id="p2-s8">P29 · 10 分钟出块节奏、记账奖励构成与四年“减半”表</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_29.webp" alt="P29 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P29）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_29.webp" alt="P29 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P29）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -915,10 +965,14 @@
 <h3>二、计算机技术（代码级减半实现与时间换算）</h3>
 <ol>
 <li><strong>为什么周期是 <code>210,000</code> 个区块 ≈ 4 年？手算核对！</strong>
-   - 1 年约有 $365.25 \times 24 \times 6 = 52,596$ 个 10 分钟；
-   - $210,000 \div 52,596 \approx 3.9927$ 年（所以表格里写“略小于 4 年”，再加上全网算力长期处于上涨通道、实际平均出块略快于 10 分钟，历史上每次减半间隔大约是 3 年 9~11 个月）。</li>
+<ul>
+<li>1 年约有 $365.25 \times 24 \times 6 = 52,596$ 个 10 分钟；</li>
+<li>$210,000 \div 52,596 \approx 3.9927$ 年（所以表格里写“略小于 4 年”，再加上全网算力长期处于上涨通道、实际平均出块略快于 10 分钟，历史上每次减半间隔大约是 3 年 9~11 个月）。</li>
+</ul></li>
 <li><strong>比特币源码里怎么写减半？（计组位运算 <code>&gt;&gt;</code>）</strong>
-   - 在 Bitcoin Core 的 C++ 源码 <code>GetBlockSubsidy()</code> 里，减半逻辑简洁到令人拍案叫绝：</li>
+<ul>
+<li>在 Bitcoin Core 的 C++ 源码 <code>GetBlockSubsidy()</code> 里，减半逻辑简洁到令人拍案叫绝：</li>
+</ul></li>
 </ol>
 <pre><code class="language-cpp">     int halvings = nHeight / 210000;
      if (halvings &gt;= 64) return 0;
@@ -938,7 +992,7 @@
 </div>
 <hr>
 <h2 id="p2-s9">P30 · 2140 年发行终局：2100 万封顶与纯手续费时代</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_30.webp" alt="P30 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P30）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_30.webp" alt="P30 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P30）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -950,18 +1004,22 @@
 <h3>二、计算机技术（精度截断手算 + 远期安全预算问题）</h3>
 <ol>
 <li><strong>为什么恰好是第 693 万个区块归零？</strong>
-   - 初始奖励 = $50\text{ BTC} = 5 \times 10^9\text{ 聪}$；
-   - 计算 $2^{32} = 4,294,967,296 &lt; 5 \times 10^9 &lt; 2^{33} = 8,589,934,592$；
-   - 也就是说：经过 32 次右移（减半）后，奖励变成 $\lfloor 5 \times 10^9 / 2^{32} \rfloor = 1\text{ 聪}$；再经过第 <strong>33 次减半</strong>，整数右移直接归 <code>0</code>！
-   - 对应区块高度：$33 \times 210,000 = \mathbf{6,930,000}$（刚好就是课件写的 <strong>第 693 万个区块</strong>！），时间大约是 $2009 + 33 \times 4 \approx \mathbf{2140}$ 年。</li>
+<ul>
+<li>初始奖励 = $50\text{ BTC} = 5 \times 10^9\text{ 聪}$；</li>
+<li>计算 $2^{32} = 4,294,967,296 &lt; 5 \times 10^9 &lt; 2^{33} = 8,589,934,592$；</li>
+<li>也就是说：经过 32 次右移（减半）后，奖励变成 $\lfloor 5 \times 10^9 / 2^{32} \rfloor = 1\text{ 聪}$；再经过第 <strong>33 次减半</strong>，整数右移直接归 <code>0</code>！</li>
+<li>对应区块高度：$33 \times 210,000 = \mathbf{6,930,000}$（刚好就是课件写的 <strong>第 693 万个区块</strong>！），时间大约是 $2009 + 33 \times 4 \approx \mathbf{2140}$ 年。</li>
+</ul></li>
 <li><strong>交易费的本质与远期挑战（安全预算 Security Budget）</strong>：
-   - 区块奖励是“增发”，交易手续费只是“存量转移”（不增加比特币总量）。
-   - 学术界目前非常关注的一个长期问题：2140 年（甚至未来几轮减半后）当区块补贴微乎其微时，如果链上交易手续费不够高，矿工收益下降可能导致部分矿机关机、全网算力下滑，从而降低 51% 攻击的成本。这也是比特币生态探索扩容、铭文/二层结算费用的核心原因之一。</li>
+<ul>
+<li>区块奖励是“增发”，交易手续费只是“存量转移”（不增加比特币总量）。</li>
+<li>学术界目前非常关注的一个长期问题：2140 年（甚至未来几轮减半后）当区块补贴微乎其微时，如果链上交易手续费不够高，矿工收益下降可能导致部分矿机关机、全网算力下滑，从而降低 51% 攻击的成本。这也是比特币生态探索扩容、铭文/二层结算费用的核心原因之一。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p2-s10">P31 · 争夺记账权：免许可网络与分布式共识协议定义</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_31.webp" alt="P31 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P31）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_31.webp" alt="P31 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P31）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -973,17 +1031,21 @@
 <h3>二、计算机技术（分布式系统皇冠明珠：共识协议两属性 + BFT 演进）</h3>
 <ol>
 <li><strong>传统分布式共识（如 Paxos、Raft） vs 区块链共识（中本聪共识）</strong>：
-   - <strong>数据库集群常用 Raft/Paxos（如 etcd、ZooKeeper、Redis 哨兵）</strong>：只防<strong>崩溃故障（Crash Fault，如机器断电、网线被挖断）</strong>，但默认机房里没有“蓄意撒谎的叛徒”，而且节点名单是提前写死在配置文件里的（闭环许可）。
-   - <strong>拜占庭容错共识（PBFT 等）</strong>：能防蓄意撒谎的<strong>恶意节点（拜占庭故障，要求坏人 $&lt; 1/3$）</strong>，但依然要求节点名单固定且两两广播通信复杂度高达 $O(N^2)$（1000 个节点一轮投票就要发 100 万条消息，网线直接堵死）。
-   - <strong>比特币中本聪共识（PoW + 最长链）</strong>：突破性地放开门槛（免许可、上万节点任意进出），用<strong>经济激励 + 算力抽签</strong>解决了大规模开放网络的拜占庭容错问题（只要诚实算力 $&gt; 50\%$ 即可安全收敛）！</li>
+<ul>
+<li><strong>数据库集群常用 Raft/Paxos（如 etcd、ZooKeeper、Redis 哨兵）</strong>：只防<strong>崩溃故障（Crash Fault，如机器断电、网线被挖断）</strong>，但默认机房里没有“蓄意撒谎的叛徒”，而且节点名单是提前写死在配置文件里的（闭环许可）。</li>
+<li><strong>拜占庭容错共识（PBFT 等）</strong>：能防蓄意撒谎的<strong>恶意节点（拜占庭故障，要求坏人 $&lt; 1/3$）</strong>，但依然要求节点名单固定且两两广播通信复杂度高达 $O(N^2)$（1000 个节点一轮投票就要发 100 万条消息，网线直接堵死）。</li>
+<li><strong>比特币中本聪共识（PoW + 最长链）</strong>：突破性地放开门槛（免许可、上万节点任意进出），用<strong>经济激励 + 算力抽签</strong>解决了大规模开放网络的拜占庭容错问题（只要诚实算力 $&gt; 50\%$ 即可安全收敛）！</li>
+</ul></li>
 <li><strong>背牢课件里的分布式共识两条经典学术属性</strong>：
-   - <strong>一致性（Agreement）</strong>：输入值的最终决定须经所有诚实节点共同确定（大家最后认同一个结果，不各说各话）；
-   - <strong>有效性（Validity）</strong>：这个最终被采纳的值必须由诚实节点生成（不能大家都一致同意了一个坏人伪造的无效账本）。</li>
+<ul>
+<li><strong>一致性（Agreement）</strong>：输入值的最终决定须经所有诚实节点共同确定（大家最后认同一个结果，不各说各话）；</li>
+<li><strong>有效性（Validity）</strong>：这个最终被采纳的值必须由诚实节点生成（不能大家都一致同意了一个坏人伪造的无效账本）。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p2-s11">P32 · 争夺记账权前奏：原生的经济激励设计</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_32.webp" alt="P32 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P32）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_32.webp" alt="P32 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P32）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1000,7 +1062,7 @@
 </div>
 <hr>
 <h2 id="p2-s12">P33 · 争夺记账权核心：PoW 挖矿的“双层随机数”计算差距</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_33.webp" alt="P33 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P33）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_33.webp" alt="P33 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P33）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1013,10 +1075,14 @@
 <p>结合原图右侧的逻辑图和左侧文字，把底层计算量差距算清楚：</p>
 <ol>
 <li><strong>为什么要暴力穷举？（密码学原语特性）</strong>
-   - 图中左上蓝圆：<code>用户想有意地选择一个输入去获得给定的哈希值是不可能的</code>（哈希的<strong>原像不可逆 / 伪随机性</strong>，没有任何数学捷径可走）；
-   - 图中左下蓝圆：<code>区块的哈希值要小于目标值（Target）</code>（相当于把 256 位哈希当成一个巨大整数，要求它足够小，直观表现就是开头连续有很多个 <code>0</code>）。</li>
+<ul>
+<li>图中左上蓝圆：<code>用户想有意地选择一个输入去获得给定的哈希值是不可能的</code>（哈希的<strong>原像不可逆 / 伪随机性</strong>，没有任何数学捷径可走）；</li>
+<li>图中左下蓝圆：<code>区块的哈希值要小于目标值（Target）</code>（相当于把 256 位哈希当成一个巨大整数，要求它足够小，直观表现就是开头连续有很多个 <code>0</code>）。</li>
+</ul></li>
 <li><strong>两个随机数的精确算力开销对比</strong>：
-   - <strong>内层循环 —— 区块头 <code>Nonce</code>（32 位无符号整数，取值 $0 \sim 2^{32}-1 \approx 4.29 \times 10^9$）</strong>：<ul>
+<ul>
+<li><strong>内层循环 —— 区块头 <code>Nonce</code>（32 位无符号整数，取值 $0 \sim 2^{32}-1 \approx 4.29 \times 10^9$）</strong>：<ul></li>
+</ul>
 <li>区块头总共才 80 字节，改一次 <code>Nonce</code>，不需要碰交易区，直接对 80 字节区块头算 <strong>1 次双 SHA-256</strong>，复杂度 <strong>$O(1)$</strong>！</li>
 <li><strong>外层循环 —— 铸币交易 <code>Extra Nonce</code>（放在 Coinbase 2~100 字节数据区）</strong>：</li>
 <li>为什么不能只靠 32 位 <code>Nonce</code>？如今一台普通家用级 ASIC 矿机每秒就能算 <strong>100 万亿次（100 TH/s）</strong> 哈希，42.9 亿次仅仅 <strong>0.00004 秒</strong> 就试完了！</li>
@@ -1038,7 +1104,7 @@
 </div>
 <hr>
 <h2 id="p2-s13">P34 · 争夺记账权后续：最长链原则与“6 区块确认”</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_34.webp" alt="P34 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P34）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_34.webp" alt="P34 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P34）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1050,7 +1116,9 @@
 <h3>二、计算机技术（概率性终局性 + 博弈论收敛）</h3>
 <ol>
 <li><strong>为什么“最长链”其实准确说是“累计工作量最大链”？</strong>
-   - 每个合法区块都凝结了真金白银的哈希计算量。节点永远追随累计难度最高（通常也是最长）的那条链，是因为<strong>在落后的短链上继续挖矿，挖出来的区块奖励会被主链抛弃变成废纸</strong>——所有理性矿工都会在经济利益驱动下迅速向最长链汇聚。</li>
+<ul>
+<li>每个合法区块都凝结了真金白银的哈希计算量。节点永远追随累计难度最高（通常也是最长）的那条链，是因为<strong>在落后的短链上继续挖矿，挖出来的区块奖励会被主链抛弃变成废纸</strong>——所有理性矿工都会在经济利益驱动下迅速向最长链汇聚。</li>
+</ul></li>
 <li><strong>为什么是“等待 6 个区块（约 1 小时）”？（泊松分布与赌徒破产模型）</strong>
    - 比特币属于<strong>概率性终局性（Probabilistic Finality）</strong>，理论上只要攻击者算力不为 0，永远存在极微小的反超概率。
    - 中本聪在白皮书第 11 节专门用数学公式算过：假设恶意攻击者掌握全网 <strong>10%</strong> 的算力，想偷偷在暗处挖一条更长的假链来推翻你的收款交易：<ul>
@@ -1064,7 +1132,7 @@
 </div>
 <hr>
 <h2 id="p2-s14">P35 · 挖矿难度、Bits 十六进制编码与全网算力解析</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_35.webp" alt="P35 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P35）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_35.webp" alt="P35 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P35）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1075,8 +1143,10 @@
 <h3>二、计算机科班视角（计组浮点科学计数法思想：<code>Bits</code> 解码手算！）</h3>
 <ol>
 <li><strong>区块头 4 字节（8 位十六进制）<code>Bits</code> 如何还原 256 位目标值 <code>Target</code>？</strong>
-   - <strong>是什么</strong>：为了不白白在 80 字节区块头里浪费 32 字节存完整的 <code>Target</code>，中本聪发明了一种类似计组浮点数的紧缩格式——<strong>前 2 位（1 字节）存指数 <code>exponent</code>，后 6 位（3 字节）存系数 <code>coefficient</code></strong>！
-   - <strong>还原公式</strong>：</li>
+<ul>
+<li><strong>是什么</strong>：为了不白白在 80 字节区块头里浪费 32 字节存完整的 <code>Target</code>，中本聪发明了一种类似计组浮点数的紧缩格式——<strong>前 2 位（1 字节）存指数 <code>exponent</code>，后 6 位（3 字节）存系数 <code>coefficient</code></strong>！</li>
+<li><strong>还原公式</strong>：</li>
+</ul></li>
 </ol>
 <div class="bc-math-block">$$\text{Target} = \text{coefficient} \times 2^{8 \times (\text{exponent} - 3)}$$</div>
 <ul>
@@ -1096,7 +1166,7 @@
 </ul>
 <hr>
 <h2 id="p2-s15">P36 · 10 分钟“心跳”的奥秘：2016 区块动态难度调整公式</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_36.webp" alt="P36 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P36）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_36.webp" alt="P36 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P36）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1132,7 +1202,7 @@
 </div>
 <hr>
 <h2 id="p2-s16">P37 · 本节全景总结：比特币记账方式的三大支柱</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_37.webp" alt="P37 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P37）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_37.webp" alt="P37 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P37）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1155,7 +1225,7 @@
 </blockquote>
 <hr>
 <h2 id="p3-s1">P38 · 3.3 比特币钱包与比特币地址：无中介账户体系总览</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_38.webp" alt="P38 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P38）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_38.webp" alt="P38 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P38）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1179,7 +1249,7 @@
 </ul>
 <hr>
 <h2 id="p3-s2">P39 · 私钥所有权与公开可验的数字签名</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_39.webp" alt="P39 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P39）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_39.webp" alt="P39 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P39）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1200,7 +1270,7 @@
 </ul>
 <hr>
 <h2 id="p3-s3">P40 · 私钥的绝对责任：遗失不可找回</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_40.webp" alt="P40 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P40）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_40.webp" alt="P40 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P40）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1220,7 +1290,7 @@
 </div>
 <hr>
 <h2 id="p3-s4">P41 · 非对称密码学基石：椭圆曲线乘法（<code>secp256k1</code>）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_41.webp" alt="P41 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P41）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_41.webp" alt="P41 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P41）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1249,7 +1319,7 @@
 </ul>
 <hr>
 <h2 id="p3-s5">P42 · 单向派生链：私钥 → 公钥 → 比特币地址</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_42.webp" alt="P42 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P42）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_42.webp" alt="P42 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P42）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1268,7 +1338,7 @@
 </div>
 <hr>
 <h2 id="p3-s6">P43 · 私钥的本质：256 位真随机数与宇宙原子级的碰撞概率</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_43.webp" alt="P43 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P43）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_43.webp" alt="P43 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P43）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1292,7 +1362,7 @@
 </ul>
 <hr>
 <h2 id="p3-s7">P44 · 视觉拆解：由公钥生成比特币地址的完整算法（图 4-11）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_44.webp" alt="P44 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P44）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_44.webp" alt="P44 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P44）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1329,7 +1399,7 @@
 </div>
 <hr>
 <h2 id="p3-s8">P45 · 钱包、地址与助记词：钱包里到底存了什么？</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_45.webp" alt="P45 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P45）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_45.webp" alt="P45 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P45）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1354,7 +1424,7 @@
 </ul>
 <hr>
 <h2 id="p3-s9">P46 · 热钱包 vs 冷钱包：便捷性与物理隔离的博弈</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_46.webp" alt="P46 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P46）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_46.webp" alt="P46 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P46）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1380,7 +1450,7 @@
 </div>
 <hr>
 <h2 id="p3-s10">P47 · 非确定性钱包 vs 确定性钱包（种子密钥钱包）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_47.webp" alt="P47 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P47）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_47.webp" alt="P47 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P47）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1415,7 +1485,7 @@
 </ul>
 <hr>
 <h2 id="p3-s11">P48 · 3.4 比特币的转账交易：一笔交易的完整生命周期（图 4-12）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_48.webp" alt="P48 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P48）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_48.webp" alt="P48 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P48）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1452,7 +1522,7 @@
 </div>
 <hr>
 <h2 id="p3-s12">P49 · 交易确认与意外分叉：为什么全网不可能瞬间完全一致？</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_49.webp" alt="P49 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P49）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_49.webp" alt="P49 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P49）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1475,7 +1545,7 @@
 </div>
 <hr>
 <h2 id="p3-s13">P50 · 意外分叉的自动收敛与孤块淘汰（图 4-14）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_50.webp" alt="P50 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P50）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_50.webp" alt="P50 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P50）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1507,7 +1577,7 @@
 </blockquote>
 <hr>
 <h2 id="p4-s1">P51 · 3.5 比特币成功解决双花问题：最初步的电子纸条方案</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_51.webp" alt="P51 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P51）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_51.webp" alt="P51 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P51）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1526,7 +1596,7 @@
 </div>
 <hr>
 <h2 id="p4-s2">P52 · 改进方案之一：序列号与中心化在线验证</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_52.webp" alt="P52 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P52）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_52.webp" alt="P52 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P52）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1544,7 +1614,7 @@
 </ul>
 <hr>
 <h2 id="p4-s3">P53 · 改进方案之二：盲签（Blind Signature）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_53.webp" alt="P53 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P53）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_53.webp" alt="P53 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P53）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1568,7 +1638,7 @@
 </div>
 <hr>
 <h2 id="p4-s4">P54 · 改进方案之三：加密机制与事后惩罚（秘密分割）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_54.webp" alt="P54 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P54）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_54.webp" alt="P54 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P54）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1588,7 +1658,7 @@
 </ul>
 <hr>
 <h2 id="p4-s5">P55 · 视觉拆解：从“上帝协议”到“三式记账法”的思想跃迁</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_55.webp" alt="P55 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P55）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_55.webp" alt="P55 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P55）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1622,7 +1692,7 @@
 </ul>
 <hr>
 <h2 id="p4-s6">P56 · 视觉拆解：比特币破解防双花与去中心化的三大核心问答</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_56.webp" alt="P56 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P56）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_56.webp" alt="P56 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P56）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1635,19 +1705,25 @@
 <p>看 PPT 原图左栏三问与右栏三答，背后严丝合缝地耦合着三大计算机与经济学机制：</p>
 <ol>
 <li><strong>防篡改 + 节点激励动力（右栏框 1）</strong>：
-   - <strong>机制</strong>：<code>区块奖励（Coinbase + 手续费）</code> + <code>工作量证明（PoW）</code> + <code>哈希链指针</code>。
-   - <strong>原理</strong>：想改写历史区块，必须把该区块及之后所有区块的 PoW 全部重算并追平全网最长链，算力与电费成本高到破产（呼应《第一课》<strong>逻辑 04 验证便宜、造假极贵</strong>与<strong>逻辑 05 开放网络靠激励</strong>）；同时真金白银的出块奖励让矿工有持续动机购买矿机、保持在线并诚实记账。</li>
+<ul>
+<li><strong>机制</strong>：<code>区块奖励（Coinbase + 手续费）</code> + <code>工作量证明（PoW）</code> + <code>哈希链指针</code>。</li>
+<li><strong>原理</strong>：想改写历史区块，必须把该区块及之后所有区块的 PoW 全部重算并追平全网最长链，算力与电费成本高到破产（呼应《第一课》<strong>逻辑 04 验证便宜、造假极贵</strong>与<strong>逻辑 05 开放网络靠激励</strong>）；同时真金白银的出块奖励让矿工有持续动机购买矿机、保持在线并诚实记账。</li>
+</ul></li>
 <li><strong>交易安全性的双重原子动作（右栏框 2）</strong>：
-   - <strong>机制</strong>：<code>UTXO 模型</code> + <code>非对称加密数字签名</code>。
-   - <strong>原理</strong>：A 对一个 UTXO 签名付给 B，这<strong>一个原子动作</strong>同时完成了两件事：① <strong>证明所有权</strong>（只有对应私钥能解开原 UTXO 锁定脚本）；② <strong>完成状态转移</strong>（原 UTXO 立刻消费作废，生成锁定在 B 地址下的新 UTXO，从机制上杜绝同一 UTXO 被再次引用）。</li>
+<ul>
+<li><strong>机制</strong>：<code>UTXO 模型</code> + <code>非对称加密数字签名</code>。</li>
+<li><strong>原理</strong>：A 对一个 UTXO 签名付给 B，这<strong>一个原子动作</strong>同时完成了两件事：① <strong>证明所有权</strong>（只有对应私钥能解开原 UTXO 锁定脚本）；② <strong>完成状态转移</strong>（原 UTXO 立刻消费作废，生成锁定在 B 地址下的新 UTXO，从机制上杜绝同一 UTXO 被再次引用）。</li>
+</ul></li>
 <li><strong>透明账本下的“半匿名 / 假名（Pseudonymity）”隐私方案（右栏框 3）</strong>：
-   - <strong>机制</strong>：非对称密钥派生 + 地址与现实身份脱钩 + HD 钱包单次换新地址。
-   - <strong>注意区分“真匿名”与“半匿名”</strong>：比特币所有交易金额和地址流向在链上<strong>100% 公开可查</strong>，并不是绝对隐身；只要你每次收款和找零都换全新地址，且不把地址和实名信息（如实名交易所 KYC、IP 地址）关联起来，外界就极难追踪到现实中的你；反之，一旦某地址实名暴露，整条资金聚类图谱就可能被链上分析工具顺藤摸瓜！</li>
+<ul>
+<li><strong>机制</strong>：非对称密钥派生 + 地址与现实身份脱钩 + HD 钱包单次换新地址。</li>
+<li><strong>注意区分“真匿名”与“半匿名”</strong>：比特币所有交易金额和地址流向在链上<strong>100% 公开可查</strong>，并不是绝对隐身；只要你每次收款和找零都换全新地址，且不把地址和实名信息（如实名交易所 KYC、IP 地址）关联起来，外界就极难追踪到现实中的你；反之，一旦某地址实名暴露，整条资金聚类图谱就可能被链上分析工具顺藤摸瓜！</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p4-s7">P57 · 工程上的完美破局：区块链成为数字价值转移的基石</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_57.webp" alt="P57 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P57）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_57.webp" alt="P57 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P57）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1666,7 +1742,7 @@
 </div>
 <hr>
 <h2 id="p4-s8">P58 · 3.6 比特币协议的升级：去中心化网络的治理难题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_58.webp" alt="P58 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P58）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_58.webp" alt="P58 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P58）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1689,7 +1765,7 @@
 </ul>
 <hr>
 <h2 id="p4-s9">P59 · 三大核心分叉对比：意外分叉 vs 软分叉 vs 硬分叉</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_59.webp" alt="P59 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P59）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_59.webp" alt="P59 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P59）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1730,7 +1806,7 @@
 </div>
 <hr>
 <h2 id="p4-s10">P60 · 硬分叉的“一分为二”效应与 1MB 扩容之争</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_60.webp" alt="P60 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P60）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_60.webp" alt="P60 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P60）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1755,7 +1831,7 @@
 </div>
 <hr>
 <h2 id="p4-s11">P61 · 硬分叉实战历史：BTC → BCH（8MB）→ BSV（128MB / 2GB）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_61.webp" alt="P61 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P61）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_61.webp" alt="P61 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P61）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -1780,7 +1856,7 @@
 </div>
 <hr>
 <h2 id="p4-s12">P62 · 本章结语（谢谢）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_62.webp" alt="P62 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P62）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_62.webp" alt="P62 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P62）· 点击可放大查看</figcaption></figure>
 <blockquote>
 <p><strong>本页导读</strong>：至此，第 4 章《比特币》全部 62 页知识点已完整通关！从创世区块、Merkle 树、UTXO、PoW 挖矿、公私钥钱包，到防双花演进与软硬分叉升级，你已经亲手拆解完了人类历史上第一套真正跑通的去中心化电子现金系统；下面用 4 道高频自测题趁热打铁巩固核心考点！</p>
 </blockquote>
@@ -1794,8 +1870,10 @@
 <div class="bc-details-body">
 <ol>
 <li><strong>比特币总发行量计算</strong>：
-   - 第 1 个减半周期产出：$210,000 \times 50 = 1,050$ 万枚；
-   - 后续周期依次为 $525$ 万、$262.5$ 万、……，构成公比 $q = \frac{1}{2}$ 的等比数列：</li>
+<ul>
+<li>第 1 个减半周期产出：$210,000 \times 50 = 1,050$ 万枚；</li>
+<li>后续周期依次为 $525$ 万、$262.5$ 万、……，构成公比 $q = \frac{1}{2}$ 的等比数列：</li>
+</ul></li>
 </ol>
 <div class="bc-math-block">$$\text{总量} = 21\text{万} \times \left(50 + 25 + 12.5 + \cdots\right) = 21\text{万} \times \frac{50}{1 - 1/2} = 21\text{万} \times 100 = 2100\text{ 万枚}$$</div>
 <ul>
@@ -1852,11 +1930,17 @@
 <div class="bc-details-body">
 <ol>
 <li><strong>场景 1 -&gt; 意外分叉（Accidental Fork）</strong>：
-   - 协议规则完全没变，纯属网络传播延迟导致的同时出块。按照<strong>最长链（最大累计工作量）原则</strong>，随着 <code>#800,001</code> 在冰岛分支上出现，四川分支的矿工立刻抛弃短链、触发区块重组（Reorg）切换回冰岛分支，全网自动收敛为唯一一条链。</li>
+<ul>
+<li>协议规则完全没变，纯属网络传播延迟导致的同时出块。按照<strong>最长链（最大累计工作量）原则</strong>，随着 <code>#800,001</code> 在冰岛分支上出现，四川分支的矿工立刻抛弃短链、触发区块重组（Reorg）切换回冰岛分支，全网自动收敛为唯一一条链。</li>
+</ul></li>
 <li><strong>场景 2 -&gt; 硬分叉（Hard-fork）</strong>：
-   - 区块上限从 <code>1MB -&gt; 8MB</code> 属于<strong>规则放宽（不向前兼容）</strong>。新节点挖出大于 <code>1MB</code> 的区块后，未升级的 40% 老节点判定其违规并直接拒收，于是账本<strong>永久分裂成两条互不兼容的独立链</strong>（历史上 2017 年 BTC 与 BCH 的分裂正是如此）。</li>
+<ul>
+<li>区块上限从 <code>1MB -&gt; 8MB</code> 属于<strong>规则放宽（不向前兼容）</strong>。新节点挖出大于 <code>1MB</code> 的区块后，未升级的 40% 老节点判定其违规并直接拒收，于是账本<strong>永久分裂成两条互不兼容的独立链</strong>（历史上 2017 年 BTC 与 BCH 的分裂正是如此）。</li>
+</ul></li>
 <li><strong>场景 3 -&gt; 软分叉（Soft-fork）</strong>：
-   - 区块上限从 <code>1MB -&gt; 0.5MB</code> 属于<strong>规则收紧（向前兼容，$V_{\text{new}} \subset V_{\text{old}}$）</strong>。70% 多数新算力挖出的 <code>&lt;=0.5MB</code> 区块，在 30% 未升级的老节点看来“完全满足 <code>&lt;=1MB</code> 的旧规矩”，老节点照常验真接受并同步；哪怕老节点偶尔挖出 <code>0.8MB</code> 的块也会被 70% 新算力拒收并被更长的新链淘汰，因此<strong>全网依然只有唯一一条主链，无需所有节点同时升级</strong>。
+<ul>
+<li>区块上限从 <code>1MB -&gt; 0.5MB</code> 属于<strong>规则收紧（向前兼容，$V_{\text{new}} \subset V_{\text{old}}$）</strong>。70% 多数新算力挖出的 <code>&lt;=0.5MB</code> 区块，在 30% 未升级的老节点看来“完全满足 <code>&lt;=1MB</code> 的旧规矩”，老节点照常验真接受并同步；哪怕老节点偶尔挖出 <code>0.8MB</code> 的块也会被 70% 新算力拒收并被更长的新链淘汰，因此<strong>全网依然只有唯一一条主链，无需所有节点同时升级</strong>。</li>
+</ul>
 - <strong>呼应《第一课》基本逻辑</strong>：<strong>逻辑 06（没有免费午餐，一切设计都是权衡）</strong>——扩容大区块提升了 TPS 却抬高了节点硬件门槛、削弱去中心化，路线分歧最终演变为社区治理硬分叉。</li>
 </ol>
 </div>

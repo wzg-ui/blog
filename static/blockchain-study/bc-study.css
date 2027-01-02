@@ -498,6 +498,9 @@
 .bc-page[data-active-lens="algo"] .bc-lens-block:not([data-bc-lens="algo"]) {
   display: none;
 }
+
+.bc-quiz-head h3 {
+  margin: 0;
   font-size: 1.05rem;
 }
 
@@ -756,12 +759,30 @@
   width: 100%;
   max-width: 900px;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   margin: 0 auto;
   border-radius: 6px;
   border: 1px solid var(--border);
   cursor: zoom-in;
-  background: #fff;
+  background: #f8faf8;
   transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.bc-slide-retry {
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bc-slide-retry:hover {
+  background: var(--bg-soft);
 }
 
 .bc-slide-fig img:hover {

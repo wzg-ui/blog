@@ -70,15 +70,15 @@
 </blockquote>
 <hr>
 <h2 id="p1-s1">P01 · 教材封面（《区块链导论》）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_01.webp" alt="P01 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P01）· 点击可放大查看</figcaption></figure>
 <p>本页为新一代信息技术系列教材《区块链导论》课程标准封面（主编：陈钟、单志广；副主编：袁煜明；组编：火链科技研究院），由此正式进入第八章的安全专题学习。</p>
 <hr>
 <h2 id="p1-s2">P02 · 第八章封面：《区块链的安全问题》</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_02.webp" alt="P02 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P02）· 点击可放大查看</figcaption></figure>
 <p>本章聚焦“区块链到底安全在哪里、又脆弱在哪里”，将打破“上链即绝对安全”的神话，系统剖析区块链全生命周期的攻防逻辑。</p>
 <hr>
 <h2 id="p1-s3">P03 · 本章目录（五大安全板块）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_03.webp" alt="P03 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P03）· 点击可放大查看</figcaption></figure>
 <p>本章按“<strong>总策略 → 数据层 → 密钥层 → 系统层 → 代码层</strong>”的纵深结构展开五大核心模块：
 1. <strong>安全保障的总体思路</strong>：先搭“技术自查 + 社区外审 + 治理纠错”三道防线；
 2. <strong>链上数据的安全问题</strong>：防越权访问、防弱密码、防隐私明文上链泄露；
@@ -87,11 +87,11 @@
 5. <strong>底层开发安全问题</strong>：用 38 万条真实合约漏洞数据，定位程序员最常踩的致命代码深坑。</p>
 <hr>
 <h2 id="p1-s4">P04 · 过渡页：1 安全保障的总体思路</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_04.webp" alt="P04 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P04）· 点击可放大查看</figcaption></figure>
 <p>在看具体黑客怎么攻击之前，本节先从顶层视角建立区块链安全的“三道防线”全局观。</p>
 <hr>
 <h2 id="p1-s5">P05 · 区块链安全保障的总体思路（三支柱清单）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_05.webp" alt="P05 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P05）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -107,7 +107,9 @@
 <p>图中列出的十几项专业术语，正是工业界软件安全测试（DevSecOps）的核心工具箱，下面逐个拆透：</p>
 <ol>
 <li><strong>静态分析 vs 动态分析 vs 模糊测试（Fuzzing）——代码体检三板斧</strong>
-   - <strong>静态分析（Static Analysis）</strong>：<ul>
+<ul>
+<li><strong>静态分析（Static Analysis）</strong>：<ul></li>
+</ul>
 <li><strong>是什么</strong>：<strong>不运行程序</strong>，直接扫源代码或编译后的字节码来抓 Bug。</li>
 <li><strong>底层原理</strong>：利用编译原理中的词法/语法分析，把代码转成<strong>抽象语法树（AST）</strong> 和<strong>控制流图（CFG）</strong>，按安全规则搜索“未检查返回值”“整数溢出”“权限校验缺失”等固定病灶。</li>
 <li><strong>特点</strong>：速度快、覆盖率 100%（连平时很少走到的冷门分支都能扫到），但容易产生<strong>误报（False Positive）</strong>。</li>
@@ -121,10 +123,14 @@
 </ul>
 </li>
 <li><strong>安全开发库（如 Solidity 的 OpenZeppelin、Rust 的成熟加密库）</strong>
-   - <strong>核心铁律</strong>：“<strong>永远不要自己手写密码学原语和基础权限轮子</strong>（Don't roll your own crypto）”。安全开发库里的代码经过全球顶级安全团队审计和数年百亿美元真金白银的实战考验，直接复用能避开 80% 的低级编码错误。</li>
+<ul>
+<li><strong>核心铁律</strong>：“<strong>永远不要自己手写密码学原语和基础权限轮子</strong>（Don't roll your own crypto）”。安全开发库里的代码经过全球顶级安全团队审计和数年百亿美元真金白银的实战考验，直接复用能避开 80% 的低级编码错误。</li>
+</ul></li>
 <li><strong>软分叉（Soft Fork） vs 硬分叉（Hard Fork）——协议急救与升级</strong>
-   - <strong>软分叉（收紧规则，向后兼容）</strong>：新版本节点增加了更严格的规定，旧节点依然认新节点出的块（就像交规把限速从 120 降到 100，按 100 开的新车在只认 120 的老交警眼里依然合法）。全网不会裂成两条链。
-   - <strong>硬分叉（放宽或颠覆规则，彻底不兼容）</strong>：新版本认可旧版本视为“非法”的区块（例如 2016 年 The DAO 被黑后，以太坊社区强行通过硬分叉修改账本把被盗资金退回原主）。如果老节点死活不升级，一条链就会彻底劈成两条互不承认的平行链（于是诞生了 ETH 和 ETC）。</li>
+<ul>
+<li><strong>软分叉（收紧规则，向后兼容）</strong>：新版本节点增加了更严格的规定，旧节点依然认新节点出的块（就像交规把限速从 120 降到 100，按 100 开的新车在只认 120 的老交警眼里依然合法）。全网不会裂成两条链。</li>
+<li><strong>硬分叉（放宽或颠覆规则，彻底不兼容）</strong>：新版本认可旧版本视为“非法”的区块（例如 2016 年 The DAO 被黑后，以太坊社区强行通过硬分叉修改账本把被盗资金退回原主）。如果老节点死活不升级，一条链就会彻底劈成两条互不承认的平行链（于是诞生了 ETH 和 ETC）。</li>
+</ul></li>
 </ol>
 <div class="bc-mermaid-wrap"><div class="mermaid">flowchart TD
     Root[&quot;区块链安全保障总体思路\n(三道纵深防御体系)&quot;]
@@ -156,7 +162,7 @@
 </div>
 <hr>
 <h2 id="p1-s6">P06 · 区块链安全保障的总体思路（内审、外审与治理）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_06.webp" alt="P06 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P06）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -168,10 +174,14 @@
 <h3>二、计算机技术（开源安全哲学 + 博弈论激励相容）</h3>
 <ol>
 <li><strong>为什么区块链极度依赖“外部审查（社区验证）”？——对比传统闭源银行系统</strong>
-   - <strong>传统中心化软件</strong>常依赖“隐蔽即安全（Security by Obscurity）”——代码藏在机房不让人看，指望黑客猜不到内部逻辑。
-   - <strong>区块链核心代码与智能合约大多开源</strong>，黑客把代码看得一清二楚，且链上直接躺着真金白银（没有银行柜台拦截）。这正符合计算机安全领域的 <strong>Kerckhoffs 原则</strong>（系统的安全性只能依赖密钥，不能依赖算法保密）与开源界的 <strong>Linus 定律</strong>（“只要看代码的眼球足够多，所有 Bug 都会浮出水面”）。</li>
+<ul>
+<li><strong>传统中心化软件</strong>常依赖“隐蔽即安全（Security by Obscurity）”——代码藏在机房不让人看，指望黑客猜不到内部逻辑。</li>
+<li><strong>区块链核心代码与智能合约大多开源</strong>，黑客把代码看得一清二楚，且链上直接躺着真金白银（没有银行柜台拦截）。这正符合计算机安全领域的 <strong>Kerckhoffs 原则</strong>（系统的安全性只能依赖密钥，不能依赖算法保密）与开源界的 <strong>Linus 定律</strong>（“只要看代码的眼球足够多，所有 Bug 都会浮出水面”）。</li>
+</ul></li>
 <li><strong>什么是“适宜的激励机制”？——博弈论中的“激励相容”</strong>
-   - <strong>底层逻辑</strong>：当一位顶尖白帽黑客发现了一个能盗走 1000 万美元的漏洞时，他面临一个现实博弈：<ul>
+<ul>
+<li><strong>底层逻辑</strong>：当一位顶尖白帽黑客发现了一个能盗走 1000 万美元的漏洞时，他面临一个现实博弈：<ul></li>
+</ul>
 <li>选黑路：直接盗币洗钱，收益高但面临全球通缉与牢狱风险；</li>
 <li>选白路：提交给漏洞悬赏平台（Bug Bounty），合法拿走比如 10%（100 万美元）的赏金，名利双收且零法律风险。</li>
 <li>如果项目方抠门只给 500 块赏金，就会把白帽逼成黑帽；<strong>适宜的激励机制就是通过合理的经济设计，让“诚实维护系统”成为理性人的最优解</strong>。</li>
@@ -183,11 +193,11 @@
 <p>在“<strong>Rust + TS 加密记忆私链</strong>”项目中，虽然不需要公链的匿名矿工代币激励，但同样必须贯彻这三道防线：底层密码学与存储严格选用经过审计的 Rust 标准安全开发库（如 <code>ed25519-dalek</code>、<code>aes-gcm</code>），绝不手搓加密算法；并在治理层内置<strong>节点准入审批、审计日志与 &gt;50% 共识紧急处置机制</strong>，确保出现安全事件时有明确的纠错通道。</p>
 <hr>
 <h2 id="p1-s7">P07 · 过渡页：2 链上数据的安全问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_07.webp" alt="P07 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P07）· 点击可放大查看</figcaption></figure>
 <p>搭建完总体安全框架后，本节深入最直观的一层——<strong>存放在区块链上的数据本身</strong>面临哪些泄露与越权风险。</p>
 <hr>
 <h2 id="p1-s8">P08 · 链上数据安全问题（6 大风险清单）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_08.webp" alt="P08 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P08）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -238,11 +248,11 @@
 2. 针对“不可篡改导致的隐私合规冲突”（如《民法典》中的意思表示撤回权/隐私撤回诉求），私链通过<strong>链上状态作废 + &gt;50% 共识销毁（毁钥/移除密文索引）</strong>，在保障存证防篡改的同时保留了受控的隐私撤回能力。</p>
 <hr>
 <h2 id="p1-s9">P09 · 过渡页：3 私钥保存安全问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_09.webp" alt="P09 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P09）· 点击可放大查看</figcaption></figure>
 <p>“谁掌握私钥，谁就拥有资产。”本节聚焦普通用户与机构最容易翻车的环节——私钥怎么存才不会被黑客偷、也不会被自己弄丢。</p>
 <hr>
 <h2 id="p1-s10">P10 · 私钥保存安全问题与冷/硬件/纸/脑钱包</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_10.webp" alt="P10 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P10）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -259,9 +269,11 @@
 <p>很多小白看到课件里说“<strong>冷钱包不需要联网，也可完成交易</strong>”，满脑子问号：“不联网怎么把转账发给全网矿工？”下面从底层拆透 3 个核心机制：</p>
 <ol>
 <li><strong>核心解密：冷钱包“不联网也能完成交易”到底怎么跑？（离线签名 Air-Gap 原理）</strong>
-   - 区块链发一笔交易其实拆成两个独立动作：<strong>① 构造并广播交易（需要联网，但不需要私钥）</strong>；<strong>② 对交易盖数字签名（需要私钥，但完全不需要联网！）</strong>。
-   - <strong>完整流程</strong>：一台联网的普通手机（只保存你的公开地址，叫“观察钱包”）先拼好交易草稿（“转 1 个币给小红”），转成二维码让<strong>永不联网的冷钱包</strong>扫描；冷钱包在彻底物理断网（Air-Gap，空气隔离）的环境中，用本地私钥算出一串数字签名，再把签完名的二维码展示出来；最后由联网手机扫码把这串<strong>已经签好名的合法交易</strong>广播到区块链网络。
-   - <strong>安全本质</strong>：在整个过程中，<strong>私钥从未接触过互联网、操作系统网络栈或任何联网内存</strong>，木马病毒根本无从下手！</li>
+<ul>
+<li>区块链发一笔交易其实拆成两个独立动作：<strong>① 构造并广播交易（需要联网，但不需要私钥）</strong>；<strong>② 对交易盖数字签名（需要私钥，但完全不需要联网！）</strong>。</li>
+<li><strong>完整流程</strong>：一台联网的普通手机（只保存你的公开地址，叫“观察钱包”）先拼好交易草稿（“转 1 个币给小红”），转成二维码让<strong>永不联网的冷钱包</strong>扫描；冷钱包在彻底物理断网（Air-Gap，空气隔离）的环境中，用本地私钥算出一串数字签名，再把签完名的二维码展示出来；最后由联网手机扫码把这串<strong>已经签好名的合法交易</strong>广播到区块链网络。</li>
+<li><strong>安全本质</strong>：在整个过程中，<strong>私钥从未接触过互联网、操作系统网络栈或任何联网内存</strong>，木马病毒根本无从下手！</li>
+</ul></li>
 </ol>
 <div class="bc-mermaid-wrap"><div class="mermaid">sequenceDiagram
     participant Online as 联网观察设备(无私钥)
@@ -276,21 +288,25 @@
     Chain--&gt;&gt;Online: 6. 全网用公钥验签通过并打包上链</div></div>
 <ol start="2">
 <li><strong>硬件钱包凭什么比电脑软件钱包安全？（408 计组 + OS 视角）</strong>
-   - <strong>普通电脑/手机（热钱包）的隐患</strong>：程序运行时，私钥必须解密加载到操作系统的通用内存（RAM）中。一旦电脑中了木马、恶意浏览器插件或遭提权攻击，黑客可以直接读取进程内存（Memory Dump）、记录键盘敲击，或者在你复制粘贴收款地址时偷偷把剪贴板替换成黑客地址。
-   - <strong>硬件钱包的安全元件（SE, Secure Element）</strong>：它内部是一块专门的<strong>防篡改硬件加密芯片</strong>（和银行芯片卡、手机指纹安全区同源）。这块芯片拥有独立的物理隔离存储和专用运算单元，<strong>接口设计为“只进不出”</strong>——外部电脑只能把“待签名的交易哈希”送进去，芯片算完只吐出“签名结果”，<strong>哪怕你把 USB 插在满是病毒的网吧电脑上，病毒也绝对读不出芯片里的私钥</strong>！</li>
+<ul>
+<li><strong>普通电脑/手机（热钱包）的隐患</strong>：程序运行时，私钥必须解密加载到操作系统的通用内存（RAM）中。一旦电脑中了木马、恶意浏览器插件或遭提权攻击，黑客可以直接读取进程内存（Memory Dump）、记录键盘敲击，或者在你复制粘贴收款地址时偷偷把剪贴板替换成黑客地址。</li>
+<li><strong>硬件钱包的安全元件（SE, Secure Element）</strong>：它内部是一块专门的<strong>防篡改硬件加密芯片</strong>（和银行芯片卡、手机指纹安全区同源）。这块芯片拥有独立的物理隔离存储和专用运算单元，<strong>接口设计为“只进不出”</strong>——外部电脑只能把“待签名的交易哈希”送进去，芯片算完只吐出“签名结果”，<strong>哪怕你把 USB 插在满是病毒的网吧电脑上，病毒也绝对读不出芯片里的私钥</strong>！</li>
+</ul></li>
 <li><strong>纸钱包与“脑钱包”的致命坑（密码学熵值视角）</strong>
-   - <strong>纸钱包</strong>：完全免疫网络黑客，但存在<strong>单点物理损毁风险</strong>（水浸、火灾、墨水褪色）以及打印机缓存残留/摄像头偷拍风险。
-   - <strong>脑钱包（Brain Wallet）为什么在现代密码学中被强烈淘汰？</strong> 很多人以为自己编一句生僻诗词做 SHA-256 哈希当私钥很酷，但<strong>人类大脑是极差的随机数生成器</strong>！黑客早就把维基百科、古诗文、歌词、常见英文短语全部提前跑了一遍哈希放进碰撞库，只要你用人类有意义的句子生成脑钱包，币存进去几分钟内就会被自动化爬虫扫空！
-   - <strong>现代工程标准</strong>：采用 <strong>BIP-39 助记词</strong>（由真随机数生成器产生 128~256 位高熵随机数，再映射为 12 或 24 个英文单词），抄写在防火防水的金属助记词板上离线保存；机构大额资产更进一步采用<strong>多签（Multi-Sig，如 3/5 签名才生效）</strong> 或 <strong>MPC 门限签名（把私钥拆成多份碎片分散保管，永远不拼回完整私钥）</strong>，彻底消除单点丢失或单人监守自盗。</li>
+<ul>
+<li><strong>纸钱包</strong>：完全免疫网络黑客，但存在<strong>单点物理损毁风险</strong>（水浸、火灾、墨水褪色）以及打印机缓存残留/摄像头偷拍风险。</li>
+<li><strong>脑钱包（Brain Wallet）为什么在现代密码学中被强烈淘汰？</strong> 很多人以为自己编一句生僻诗词做 SHA-256 哈希当私钥很酷，但<strong>人类大脑是极差的随机数生成器</strong>！黑客早就把维基百科、古诗文、歌词、常见英文短语全部提前跑了一遍哈希放进碰撞库，只要你用人类有意义的句子生成脑钱包，币存进去几分钟内就会被自动化爬虫扫空！</li>
+<li><strong>现代工程标准</strong>：采用 <strong>BIP-39 助记词</strong>（由真随机数生成器产生 128~256 位高熵随机数，再映射为 12 或 24 个英文单词），抄写在防火防水的金属助记词板上离线保存；机构大额资产更进一步采用<strong>多签（Multi-Sig，如 3/5 签名才生效）</strong> 或 <strong>MPC 门限签名（把私钥拆成多份碎片分散保管，永远不拼回完整私钥）</strong>，彻底消除单点丢失或单人监守自盗。</li>
+</ul></li>
 </ol>
 </div>
 <hr>
 <h2 id="p1-s11">P11 · 过渡页：4 系统机制安全问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_11.webp" alt="P11 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P11）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_11.webp" alt="P11 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P11）· 点击可放大查看</figcaption></figure>
 <p>就算用户把私钥保护得滴水不漏、数据也做了加密，如果区块链<strong>底层的网络传输、密码学算法实现或共识机制</strong>被黑客攻破，整座大厦依然会地动山摇。本节进入最硬核的“系统攻防战”。</p>
 <hr>
 <h2 id="p1-s12">P12 · 系统机制安全问题（网络存储、算法结构与四大共识攻击）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_12.webp" alt="P12 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P12）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_12.webp" alt="P12 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P12）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -387,11 +403,11 @@
 - 但系统依然必须重点防两件事：① 节点间数据同步开启 TLS 加密，防局域网/公网监听与中间人伪造；② 项目的敏感记忆撤销采用 <strong>&gt;50% 共识销毁</strong>机制，在数学上等价于私链的“51% 多数决”，因此必须确保各授权节点的控制权与私钥物理分散，防止单一管理员被攻破后同时控制超过半数节点发起恶意批量销毁。</p>
 <hr>
 <h2 id="p1-s13">P13 · 过渡页：5 底层开发安全问题</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_13.webp" alt="P13 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P13）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_13.webp" alt="P13 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P13）· 点击可放大查看</figcaption></figure>
 <p>前面讲的都是密码学、私钥和网络共识；如果底层一切都坚如磐石，<strong>最后一个最容易溃堤的短板，就是程序员亲手写出来的智能合约代码</strong>。本节用真实统计数据揭开智能合约漏洞的残酷真相。</p>
 <hr>
 <h2 id="p1-s14">P14 · 底层开发安全问题（38 万起智能合约漏洞分布图深挖）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_14.webp" alt="P14 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P14）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_14.webp" alt="P14 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P14）· 点击可放大查看</figcaption></figure>
 <div class="bc-lens-block" data-bc-lens="plain">
 <h3>一、大白话</h3>
 <ul>
@@ -508,7 +524,7 @@
 - 工程落地对策：利用 Rust 的强类型系统将“未鉴权请求”与“已通过 DID/签名校验的上下文”隔离，在唯一底层状态写入入口统一做权限校验与 CEI 顺序约束，从代码架构上消灭这 46.97% 的头号风险。</p>
 <hr>
 <h2 id="p1-s15">P15 · 结束页：谢谢（第八章）</h2>
-<figure class="bc-slide-fig"><img src="slides/slide_15.webp" alt="P15 PPT 原图" loading="lazy" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P15）· 点击可放大查看</figcaption></figure>
+<figure class="bc-slide-fig"><img src="slides/slide_15.webp" alt="P15 PPT 原图" loading="eager" decoding="async" data-bc-lightbox="1"><figcaption>本页对应课件原图（P15）· 点击可放大查看</figcaption></figure>
 <p>第八章完结！请牢记本章的核心安全观：<strong>区块链的数学很难被正面攻破，真正的失守几乎永远发生在“人（弱密码与私钥保管）、机制（P2P 路由与多数合谋）和代码（权限校验与合约逻辑）”这三个最薄弱的短板上。</strong></p>
 <hr>
 <h2 id="p1-s16">📝 本章高频自测与复习（先自测，再展开看答案）</h2>
@@ -553,9 +569,13 @@
 <h4>✅ 题目 2 答案与解析</h4>
 <ol>
 <li><strong>冷钱包离线签名流程（呼应《第一课》逻辑 01：资产即记录 &amp; 逻辑 03：信任会迁移）</strong>：
-   - 转账拆分为“构造广播（需联网，无需私钥）”和“数字签名（需私钥，无需联网）”两步：联网观察设备拼好未签名交易草稿 → 通过二维码/USB 传给断网的冷钱包 → 冷钱包在物理隔离环境（硬件钱包则在防篡改安全芯片 SE 内）用私钥完成签名 → <strong>仅将签名后的交易结果</strong>回传给联网设备广播上链。<strong>私钥全程从未触网，也不会离开安全芯片。</strong></li>
+<ul>
+<li>转账拆分为“构造广播（需联网，无需私钥）”和“数字签名（需私钥，无需联网）”两步：联网观察设备拼好未签名交易草稿 → 通过二维码/USB 传给断网的冷钱包 → 冷钱包在物理隔离环境（硬件钱包则在防篡改安全芯片 SE 内）用私钥完成签名 → <strong>仅将签名后的交易结果</strong>回传给联网设备广播上链。<strong>私钥全程从未触网，也不会离开安全芯片。</strong></li>
+</ul></li>
 <li><strong>脑钱包为何极不安全</strong>：
-   - 密码学安全性依赖<strong>高信息熵（不可预测性）</strong>。人类背诵的古诗、名言、短语虽然经过了 SHA-256 哈希，但原始输入空间极小、高度可预测；黑客提前把常见词典、诗词库全部算好哈希建库扫描，几秒内就能撞库反查出对应私钥。正确做法是使用真随机数生成的 <strong>BIP-39 助记词</strong> 离线物理备份。</li>
+<ul>
+<li>密码学安全性依赖<strong>高信息熵（不可预测性）</strong>。人类背诵的古诗、名言、短语虽然经过了 SHA-256 哈希，但原始输入空间极小、高度可预测；黑客提前把常见词典、诗词库全部算好哈希建库扫描，几秒内就能撞库反查出对应私钥。正确做法是使用真随机数生成的 <strong>BIP-39 助记词</strong> 离线物理备份。</li>
+</ul></li>
 </ol>
 <hr>
 <h4>✅ 题目 3 答案与解析</h4>
@@ -569,12 +589,16 @@
 <h4>✅ 题目 4 答案与解析</h4>
 <ol>
 <li><strong>前两大漏洞与随机数陷阱</strong>：
-   - 第 1 名：<strong>权限控制</strong>（<code>178,925</code> 起，占比 <strong>46.97%</strong>）；
-   - 第 2 名：<strong>错误使用随机数</strong>（<code>71,529</code> 起，占比 <strong>18.78%</strong>）。
-   - <strong>为何不能用 <code>block.timestamp</code></strong>：区块链是全网节点必须算出完全一致结果的<strong>确定性状态机</strong>（呼应《第一课》逻辑 02“全局确定排序与状态一致”）。区块时间戳既公开可见（同一区块内的攻击合约可直接读取算出相同结果），又允许出块矿工在一定范围内微调操纵，因此毫无随机性和公平性可言。应改用 <strong>Commit-Reveal（承诺-揭示）</strong> 或 <strong>VRF（可验证随机函数）</strong>。</li>
+<ul>
+<li>第 1 名：<strong>权限控制</strong>（<code>178,925</code> 起，占比 <strong>46.97%</strong>）；</li>
+<li>第 2 名：<strong>错误使用随机数</strong>（<code>71,529</code> 起，占比 <strong>18.78%</strong>）。</li>
+<li><strong>为何不能用 <code>block.timestamp</code></strong>：区块链是全网节点必须算出完全一致结果的<strong>确定性状态机</strong>（呼应《第一课》逻辑 02“全局确定排序与状态一致”）。区块时间戳既公开可见（同一区块内的攻击合约可直接读取算出相同结果），又允许出块矿工在一定范围内微调操纵，因此毫无随机性和公平性可言。应改用 <strong>Commit-Reveal（承诺-揭示）</strong> 或 <strong>VRF（可验证随机函数）</strong>。</li>
+</ul></li>
 <li><strong>隐私保护与可撤回架构设计（呼应《第一课》逻辑 06：设计皆权衡）</strong>：
-   - 绝对不可将敏感原文直接明文写入链上；应采用 <strong>“敏感数据端侧加密 / 链下存储 + 链上仅存哈希指纹或密文索引”</strong>，并配合许可链权限控制与审计节点防越权；
-   - 为了兼顾防篡改与法律撤回权（如“加密记忆私链”的场景），可设计 <strong>&gt;50% 多方共识销毁机制（销毁解密密钥或置链上状态为作废）</strong>，在“绝对不可改”与“合规可纠错/隐私撤回”之间做出明确的工程权衡。</li>
+<ul>
+<li>绝对不可将敏感原文直接明文写入链上；应采用 <strong>“敏感数据端侧加密 / 链下存储 + 链上仅存哈希指纹或密文索引”</strong>，并配合许可链权限控制与审计节点防越权；</li>
+<li>为了兼顾防篡改与法律撤回权（如“加密记忆私链”的场景），可设计 <strong>&gt;50% 多方共识销毁机制（销毁解密密钥或置链上状态为作废）</strong>，在“绝对不可改”与“合规可纠错/隐私撤回”之间做出明确的工程权衡。</li>
+</ul></li>
 </ol>
 </div>
 </details>

@@ -397,6 +397,34 @@
     }
 
     imgs.forEach((img) => {
+      const baseSrc = img.getAttribute("src");
+      let retries = 0;
+
+      img.addEventListener("error", () => {
+        if (retries < 2) {
+          retries++;
+          setTimeout(() => {
+            const sep = baseSrc.includes("?") ? "&" : "?";
+            img.src = `${baseSrc}${sep}retry=${retries}`;
+          }, 500 * retries);
+          return;
+        }
+        const fig = img.closest(".bc-slide-fig");
+        if (!fig || fig.querySelector(".bc-slide-retry")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bc-slide-retry";
+        btn.textContent = "图片加载失败，点击重试加载";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          retries = 0;
+          const sep = baseSrc.includes("?") ? "&" : "?";
+          img.src = `${baseSrc}${sep}t=${Date.now()}`;
+          btn.remove();
+        });
+        fig.appendChild(btn);
+      });
+
       img.addEventListener("click", () => {
         bigImg.src = img.currentSrc || img.src;
         bigImg.alt = img.alt || "PPT 原图";
